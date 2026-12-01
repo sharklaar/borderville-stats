@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Next match · Borderville Stats</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/fixture.css">
+  <link rel="icon" href="./images/favicon.png" type="image/png">
+</head>
+<body>
+  <header class="topbar"><div class="topbar__inner"><a class="topbar__brand" href="index.html">Borderville Stats</a><nav class="topbar__links"><a href="index.html">Players</a><a href="results.html">Results</a></nav></div></header>
+  <main class="fixture-wrap">
+    <a class="back-link" href="index.html">← Back to players</a>
+    <p class="fixture-eyebrow">BORDERVILLE TNF</p>
+    <h1>The teams are in.</h1>
+    <p id="fixture-date" class="fixture-date">Loading the teams…</p>
+    <section id="fixture-content" hidden>
+      <div class="teams">
+        <section class="team team--pink"><h2>Pink</h2><ul id="team-pink"></ul></section>
+        <section class="team team--blue"><h2>Blue</h2><ul id="team-blue"></ul></section>
+      </div>
+      <section class="prediction" aria-labelledby="prediction-title">
+        <p class="fixture-eyebrow">HAVE YOUR SAY</p>
+        <h2 id="prediction-title">Who’s taking the points?</h2>
+        <p id="prediction-help">Make your prediction to reveal the current standings.</p>
+        <div id="vote-buttons" class="vote-buttons"><button data-choice="pink">Pink win</button><button data-choice="draw">Draw</button><button data-choice="blue">Blue win</button></div>
+        <p id="vote-status" role="status" aria-live="polite"></p>
+        <div id="vote-results" class="vote-results" hidden></div>
+      </section>
+    </section>
+  </main>
+  <script src="./scripts/fixture.js"></script>
+</body>
+</html>

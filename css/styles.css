@@ -2135,3 +2135,6 @@ body { scroll-padding-top: 60px; } /* helps anchor links etc */
     height: 38px;
   }
 }
+
+/* The fixture link is revealed only when a fixture is available. */
+#fixture-link[hidden] { display: none; }

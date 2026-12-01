@@ -1,0 +1,12 @@
+.fixture-wrap { max-width: 880px; margin: 0 auto; padding: 36px 20px 80px; }
+.back-link { color: inherit; }
+.fixture-eyebrow { font-size: .75rem; font-weight: 800; letter-spacing: .15em; margin-top: 42px; }
+.fixture-wrap h1 { font-size: clamp(2.4rem, 8vw, 4.5rem); line-height: 1; margin: 12px 0; }
+.fixture-date { opacity: .75; margin-bottom: 28px; }
+.teams { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.team { border-radius: 16px; padding: clamp(18px, 4vw, 32px); color: #172239; }
+.team--pink { background: #f5b4ce; }.team--blue { background: #a9d7f5; }
+.team h2 { margin: 0 0 18px; font-size: 1.8rem; }.team ul { list-style: none; margin: 0; padding: 0; }.team li { padding: 8px 0; border-top: 1px solid #17223933; overflow-wrap: anywhere; }
+.prediction { margin-top: 40px; }.prediction h2 { margin: 8px 0; }.prediction .fixture-eyebrow { margin-top: 0; }
+.vote-buttons, .vote-results { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }.vote-buttons button, .vote-results span { flex: 1; min-width: 90px; border: 1px solid #8792a0; border-radius: 9px; padding: 14px 10px; font: inherit; font-weight: bold; text-align: center; }.vote-buttons button { cursor: pointer; }.vote-buttons button:disabled { cursor: default; opacity: .55; }.vote-buttons button[data-choice=pink] { background: #f5b4ce; color: #172239; }.vote-buttons button[data-choice=blue] { background: #a9d7f5; color: #172239; }
+[hidden] { display: none !important; }

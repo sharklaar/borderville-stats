@@ -344,6 +344,7 @@ async function main() {
   // ----------------------------
   // Matches
   // ----------------------------
+  const goalMatchIds = new Set(goalsRaw.flatMap((r) => asArray(r.fields?.[FIELDS.GOAL_MATCH])));
   const matches = matchesRaw.map((r) => {
     const f = r.fields || {};
     return {
@@ -375,6 +376,8 @@ async function main() {
       pinkGoals: asNumber(f[FIELDS.PINK_GOALS]),
       blueGoals: asNumber(f[FIELDS.BLUE_GOALS]),
 
+      isFixture: asArray(f[FIELDS.PINK_PLAYERS]).length > 0 && asArray(f[FIELDS.BLUE_PLAYERS]).length > 0 &&
+        !f[FIELDS.WINNING_TEAM] && f[FIELDS.PINK_GOALS] == null && f[FIELDS.BLUE_GOALS] == null && !goalMatchIds.has(r.id),
       countsForStats: f[FIELDS.COUNTS_FOR_STATS] ?? true,
     };
   });
@@ -395,7 +398,7 @@ async function main() {
   let matchesNonStatInYear = 0;
 
   for (const m of matches) {
-    if (!m.date || !inYear(m.date, YEAR)) continue;
+    if (!m.date || !inYear(m.date, YEAR) || m.isFixture) continue;
     matchesInYear++;
 
     const pink = new Set(m.pink);
@@ -639,7 +642,7 @@ async function main() {
     if (!matchId || !scorerId) continue;
 
     const m = matchById[matchId];
-    if (!m || !m.date || !inYear(m.date, YEAR)) continue;
+    if (!m || !m.date || !inYear(m.date, YEAR) || m.isFixture) continue;
     if (!m.countsForStats) continue;
 
     goalEvents.push({ id: r.id, matchId, scorerId, assistId, isOwnGoal });
@@ -684,7 +687,7 @@ async function main() {
   // FORM arrays (last 10 stat matches in-year; most recent first)
   // ----------------------------
   const formMatches = matches
-    .filter((m) => m.date && inYear(m.date, YEAR) && m.countsForStats)
+    .filter((m) => m.date && inYear(m.date, YEAR) && m.countsForStats && !m.isFixture)
     .sort((a, b) => (b.date?.getTime() ?? 0) - (a.date?.getTime() ?? 0))
     .slice(0, 10);
 
@@ -843,7 +846,7 @@ for (const [pid, p] of Object.entries(outPlayers)) {
     .sort((a, b) => (a.gaPerMatch ?? 999) - (b.gaPerMatch ?? 999));
 
   const outMatches = matches
-    .filter((m) => m.date)
+    .filter((m) => m.date && !m.isFixture)
     .sort((a, b) => (b.date?.getTime() ?? 0) - (a.date?.getTime() ?? 0))
     .map((m) => ({
       id: m.id,

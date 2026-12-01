@@ -1,8 +1,14 @@
+const MATCHES_TABLE_ID = "tbl4EwCT6YXa1TyWs";
+const GOALS_TABLE_ID = "tblOF43XjjpmpkY2Q";
 const PLAYERS_TABLE_ID = "tbl58HHS5mKXWlAby";
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (url.pathname === "/api/fixture" && request.method === "GET") return fixtureApi(env);
+    if (url.pathname === "/api/predictions" && request.method === "POST") return voteApi(request, env);
+    if (url.pathname === "/api/prediction-results" && request.method === "POST") return predictionResultsApi(request, env);
 
     if (request.method === "GET" && url.pathname === "/api/players") {
       return getPlayers(env);
@@ -122,6 +128,90 @@ async function getPlayers(env) {
       500
     );
   }
+}
+
+
+async function readTable(env, table) {
+  if (!env.AIRTABLE_TOKEN || !env.AIRTABLE_BASE_ID) throw new Error("Airtable is not configured");
+  const records = [];
+  let offset;
+  do {
+    const url = new URL(`https://api.airtable.com/v0/${env.AIRTABLE_BASE_ID}/${table}`);
+    url.searchParams.set("pageSize", "100");
+    if (offset) url.searchParams.set("offset", offset);
+    const response = await fetch(url, { headers: { Authorization: `Bearer ${env.AIRTABLE_TOKEN}` } });
+    if (!response.ok) throw new Error("Unable to read Airtable");
+    const data = await response.json();
+    records.push(...(data.records || []));
+    offset = data.offset;
+  } while (offset);
+  return records;
+}
+
+async function fixtureData(env) {
+  const [matches, players, goals] = await Promise.all([
+    readTable(env, MATCHES_TABLE_ID), readTable(env, PLAYERS_TABLE_ID), readTable(env, GOALS_TABLE_ID)
+  ]);
+  const names = Object.fromEntries(players.map(p => [p.id, p.fields?.Name || "Unknown player"]));
+  const goalMatches = new Set(goals.flatMap(g => g.fields?.Match || []));
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const candidates = matches.map(record => {
+    const f = record.fields || {};
+    const pink = f["Pink Team Players"] || [], blue = f["Blue Team Players"] || [];
+    const confirmed = ["PINK", "BLUE", "DRAW"].includes(f["Winning Team"]);
+    const fixture = !f["Winning Team"] && f["Pink Goals"] == null && f["Blue Goals"] == null && !goalMatches.has(record.id);
+    return { id: record.id, date: f["Date Played"], pink, blue, confirmed, fixture };
+  }).filter(m => m.date && m.pink.length && m.blue.length && (m.fixture || m.confirmed));
+  // Keep a confirmed game visible for seven days, unless a newer fixture is available.
+  const recent = new Date(); recent.setUTCDate(recent.getUTCDate() - 7);
+  const cutoff = recent.toISOString().slice(0, 10);
+  const upcoming = candidates.filter(m => m.fixture && m.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+  const completed = candidates.filter(m => m.confirmed && m.date <= today && m.date >= cutoff).sort((a, b) => b.date.localeCompare(a.date));
+  const m = upcoming[0] || completed[0];
+  if (!m) return null;
+  return { id: m.id, date: m.date, confirmed: m.confirmed,
+    pink: m.pink.map(id => names[id] || "Unknown player"), blue: m.blue.map(id => names[id] || "Unknown player") };
+}
+
+async function predictionTotals(env, matchId) {
+  const { results } = await env.PREDICTIONS_DB.prepare("SELECT choice, COUNT(*) AS total FROM predictions WHERE match_id = ? GROUP BY choice").bind(matchId).all();
+  return Object.fromEntries(results.map(row => [row.choice, row.total]));
+}
+
+async function fixtureApi(env) {
+  try {
+    if (!env.PREDICTIONS_DB) throw new Error("Predictions database is not configured");
+    const fixture = await fixtureData(env);
+    if (fixture?.confirmed) {
+      fixture.totals = await predictionTotals(env, fixture.id);
+    }
+    return jsonResponse({ fixture });
+  } catch (error) { console.error(error); return jsonResponse({ error: "Fixture service unavailable" }, 503); }
+}
+
+async function voteApi(request, env) {
+  try {
+    if (!env.PREDICTIONS_DB) throw new Error("Predictions database is not configured");
+    const body = await request.json();
+    if (!body || !["pink", "draw", "blue"].includes(body.choice) || !/^[0-9a-f-]{36}$/i.test(body.voter || "")) return jsonResponse({ error: "Invalid prediction" }, 400);
+    const fixture = await fixtureData(env);
+    if (!fixture || fixture.confirmed || fixture.id !== body.matchId) return jsonResponse({ error: "Voting is closed for this match" }, 409);
+    const result = await env.PREDICTIONS_DB.prepare("INSERT OR IGNORE INTO predictions (match_id, voter_id, choice) VALUES (?, ?, ?)").bind(fixture.id, body.voter, body.choice).run();
+    return jsonResponse({ ok: true, alreadyVoted: !result.meta.changes, totals: await predictionTotals(env, fixture.id) });
+  } catch (error) { console.error(error); return jsonResponse({ error: "Prediction could not be saved" }, 503); }
+}
+
+async function predictionResultsApi(request, env) {
+  try {
+    if (!env.PREDICTIONS_DB) throw new Error("Predictions database is not configured");
+    const body = await request.json();
+    if (!body || !/^[0-9a-f-]{36}$/i.test(body.voter || "")) return jsonResponse({ error: "Invalid voter" }, 400);
+    const fixture = await fixtureData(env);
+    if (!fixture || fixture.id !== body.matchId) return jsonResponse({ error: "Match unavailable" }, 404);
+    const vote = await env.PREDICTIONS_DB.prepare("SELECT 1 AS voted FROM predictions WHERE match_id = ? AND voter_id = ?").bind(fixture.id, body.voter).first();
+    if (!vote && !fixture.confirmed) return jsonResponse({ error: "Vote to see the standings" }, 403);
+    return jsonResponse({ totals: await predictionTotals(env, fixture.id) });
+  } catch (error) { console.error(error); return jsonResponse({ error: "Standings unavailable" }, 503); }
 }
 
 function homePage() {

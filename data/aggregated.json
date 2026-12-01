@@ -61,8 +61,6 @@
       },
       "meta": {
         "position": "FWD",
-        "dob": "1971-11-10",
-        "profilePhoto": null,
         "excluded": true,
         "nicknames": ""
       }
@@ -118,45 +116,16 @@
           "X",
           "X",
           "X",
-          "X",
           "W",
           "W",
           "X",
+          "D",
           "X",
-          "D"
+          "X"
         ]
       },
       "meta": {
         "position": "MID",
-        "dob": "1983-08-17",
-        "profilePhoto": [
-          {
-            "id": "att7fijhP0pFGdYC7",
-            "width": 433,
-            "height": 427,
-            "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/nQjscNb9acabak1vbEAPHg/SZBBMpKBbZ3zYue-OIm_1knbuFZbE5o61_26MJeWgccCb5P5d0uJL15fvjmsUu7VRT24Ry-HuTPo0UdiMgU_KBlciJMg01b0Ip9pBRiZ22izWeXQtESaag670UwVKZ4nmN2xDwOTmkZlMsTQzsV7SIRym4c4y7Cua0Z3Epv9OQk/hpuUtWbMwhEV3b8ynn4CE8KAIUv5EKatj6JokqK4sHw",
-            "filename": "Sam_Sinclair.png",
-            "size": 149998,
-            "type": "image/png",
-            "thumbnails": {
-              "small": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/1ZXV5gIWH-jzVrsaSh8jGA/JGGawRNzXbSDH80OMMaT1rbaqnnjvoNr_j1u_j-2US6gUKOFmEsaw3mUP7ORyP9fBvHMdjqtyQ_NumpDthPlb_42PUhzDBVhJ4t6xKCFQ7M4Qp_pYI-XfXqCO8UZuIswcMcKTXyBe7uzNZmuPRRdlA/6yKVXPjxYPoxyOHeTFidfyTTq6f0Ums_CX3ig0KKZFo",
-                "width": 37,
-                "height": 36
-              },
-              "large": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/JWpUmHXwM5gt0wkoP2EVlw/Fy5auuqDjzXUdTZaHHJNqZ7-UjpM1VQ1ladrlSHzAP-zVUabKllCC8BlKEBbyCgY2KL0jnrO5CYKCynprV2EWzroT4K-afDQvOq8hQGZAQk2ZeOX2K4qbmu8ORTylnoSXU-JOTrJzoV-MoiHqxv5sg/3OBlCDS8zKoTZcCBBuU5PM3fiRlvhZ3IfHXxP6zvx9E",
-                "width": 433,
-                "height": 427
-              },
-              "full": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/7kBfiEoEUPtA2OEzOumfEg/7v76JzGkzUrx2P5n5roUbL9JRPJfQoOBSRbRn8ns4gpESsLVVZ7yFULVQrnRekh-yWf8VUZXVa0lvKZ3wV13GCVGuAiomkOBLHfxlO9BowowGU94ehXfZ6BBRxHT4hh5BE7qNiE02RWn2C_QceLA-w/k2lNC49luUDk0TijTY6HfHJ2JERA5ozSSj2kvFehoYA",
-                "width": 433,
-                "height": 427
-              }
-            }
-          }
-        ],
         "excluded": false,
         "nicknames": ""
       }
@@ -222,8 +191,6 @@
       },
       "meta": {
         "position": "DEF",
-        "dob": "1976-04-11",
-        "profilePhoto": null,
         "excluded": false,
         "nicknames": "Crofty OG"
       }
@@ -243,31 +210,31 @@
         "otfs": 3,
         "honourableMentions": 3,
         "conceded2026": 96,
-        "concededExactlyOneMatches2026": 2,
+        "concededExactlyOneMatches2026": 3,
         "concededExactlyTwoMatches2026": 5,
         "winningCaptain2026": 2,
         "motmCaptain2026": 0,
-        "subs": 5,
-        "caps": 215,
-        "caps2026": 39,
+        "subs": 7,
+        "caps": 213,
+        "caps2026": 37,
         "motm": 9,
         "motm2026": 1,
-        "captain": 5,
-        "captain2026": 5,
+        "captain": 4,
+        "captain2026": 4,
         "playedLast10": 10,
-        "ovr": 81,
-        "ovrRawSeason": 137,
+        "ovr": 83,
+        "ovrRawSeason": 140,
         "ovrPenalty": 0,
-        "ovrCombined": 137,
+        "ovrCombined": 140,
         "fantasyRoleApps": {
           "GK": 0,
-          "DEF": 19,
-          "OTHER": 20
+          "DEF": 20,
+          "OTHER": 17
         },
         "fantasyRoleWins": {
           "GK": 0,
-          "DEF": 6,
-          "OTHER": 8
+          "DEF": 7,
+          "OTHER": 7
         },
         "fantasyRoleGoals": {
           "GK": 0,
@@ -281,43 +248,14 @@
           "W",
           "L",
           "L",
-          "L",
-          "CL",
           "D",
-          "D"
+          "D",
+          "L",
+          "L"
         ]
       },
       "meta": {
         "position": "MID",
-        "dob": "1976-06-13",
-        "profilePhoto": [
-          {
-            "id": "attmIR2DT9t2IRFgS",
-            "width": 433,
-            "height": 427,
-            "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/17Kc3wjWZ6v3MUNl84wA7g/Tt-0qErETNA-fyfA27iRr4jRr5Vhe-hrI94IcilhloKaOQ316asaaMLmCGx9Ep1Zc4PbRuB205CnL723yDVWxV4A5v4-RrSN5-2t5XY_dYVHHrRlbQlpT_kLtaErGRjGHecf4hkOha3Rv1qttcGGLyZbMd1hfEcjXb0KSgu3yYc/lsXbprpxxYaZRIVXPn6oDy9VgTMjOeV9lg6JzPkMn6c",
-            "filename": "Mike_Doyle.png",
-            "size": 151661,
-            "type": "image/png",
-            "thumbnails": {
-              "small": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/xeLWfTNQT8GQhd6o1_DpYw/xsESSSfO-CCQ7QGpOzfwakr8OzHp0xaYZxaxocBzof5QOY1ogRrCjkiCgDbIU0gwa1c7gU56J3rlclIhYh6XI7fuTaTw5b1Bg6RPtuQhDqaM28dNrP2nIzzchK6kidbOihkcRDAouDEFuv_PdD-log/Fwd258RdXkxjxMNJHjk39iBCbYf1YEoT9SxP_s892AQ",
-                "width": 37,
-                "height": 36
-              },
-              "large": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/L6aMw2cczi8wn1VANRMiFw/nG4rBnqf-AaQ0h-AiWny-T1JqpxIYhTje02v4dyWW6Ltu-Yp2iYkYVW4uv_tYfGIi-gFGvDE-9Tv1caxijJyCTyRWzwShuZ42NSPvrh-O-LPkTU4hmCEk9-0GbO0X3IOLh6IedfyS_7m11T-yJpIxg/DROfHJKztSf43FKDnZQTPSL1x1JEth79UOWBwioFI0k",
-                "width": 433,
-                "height": 427
-              },
-              "full": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/WX7t5SyGeovVBFMPuAfavA/Jbzb1t8GCReOr7tIaMsKHZkBvTXcXpM1o1-gZtMTpeM-ieSdE1eROR7VJnqN4CHtz17iRFUrek916ejf7JjQPQpBPvWmDxvyuQAb4qK87n8CJ9pObQnOYsl6bAtAwSBkc4o4fdlDT9urvHuhcwdo0A/IqkjT-s7SvWc6Bb1FRDeBxvKS4zlZI5tBLJowmiI3Qg",
-                "width": 433,
-                "height": 427
-              }
-            }
-          }
-        ],
         "excluded": false,
         "nicknames": ""
       }
@@ -383,8 +321,6 @@
       },
       "meta": {
         "position": null,
-        "dob": null,
-        "profilePhoto": null,
         "excluded": true,
         "nicknames": ""
       }
@@ -408,22 +344,22 @@
         "concededExactlyTwoMatches2026": 0,
         "winningCaptain2026": 2,
         "motmCaptain2026": 2,
-        "subs": -4,
-        "caps": 177,
-        "caps2026": 40,
+        "subs": -3,
+        "caps": 176,
+        "caps2026": 39,
         "motm": 15,
         "motm2026": 5,
         "captain": 4,
         "captain2026": 4,
-        "playedLast10": 8,
+        "playedLast10": 9,
         "ovr": 91,
-        "ovrRawSeason": 217,
+        "ovrRawSeason": 216,
         "ovrPenalty": 0,
-        "ovrCombined": 217,
+        "ovrCombined": 216,
         "fantasyRoleApps": {
           "GK": 0,
           "DEF": 0,
-          "OTHER": 40
+          "OTHER": 39
         },
         "fantasyRoleWins": {
           "GK": 0,
@@ -440,45 +376,16 @@
           "W",
           "W",
           "L",
-          "L",
           "MCW",
           "X",
-          "X",
           "D",
-          "D"
+          "D",
+          "W",
+          "W"
         ]
       },
       "meta": {
         "position": "6/8/10",
-        "dob": "1981-06-26",
-        "profilePhoto": [
-          {
-            "id": "attE5EYS2CNkmlH4Q",
-            "width": 433,
-            "height": 427,
-            "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/p52sDxhen3Ut1ZWfAr5k-A/9344f8vJAoetPWRkD0MPHnGfirUD2FTlmUkHL0wN3J-at8of-VTzHEZnc60Y57zhnZNSeGWuxPbYHyihvO0mtlmWVR4llvlEbn-3yKGFzSfeoStGiZZ6t3k5LhcX76L2vitxYcz_5rfgY18JKGVJKjyrAI-6biuDMYa-s9t1kQQ/rNF_IYVEkd4ecnjixHGfWzko_azsNyJf8ZCGWI3rAiI",
-            "filename": "Jon_Doughty.png",
-            "size": 188992,
-            "type": "image/png",
-            "thumbnails": {
-              "small": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/90iorrdMLBr9RVJ33ITrJw/njPfwKu31ECxN0GqrKgPIDfqaUNWUWE9O6jNpHLWn44eiWsS2GNNTkvZT-_yHVG_NYf7lyrMaUAeI34QuAN8ue0AOaCBJzKQ6JraIVXErBKwK3j17WaeJtY9pRsWsAWXIUCKuChS1Mc4Z7EfsToS-Q/g4C896W2iUxQt_EDG1ekXYdWllcPJdcoLDSElPWY3j8",
-                "width": 37,
-                "height": 36
-              },
-              "large": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/wG9Tq1EB2ZUcKkjCpA3sGQ/kfI8WUGeCTlqC_EMLFRaQ3LYQIuXP-w_z74V9tV69m77vsdXdR3WwmKoZJ5w4PR2oINmfYDU-fxZEDYJ7-Kzr-FWSH3PGXOXihlCGW6FyMzP-oHkemWBenahcrNEkci5uphZGFEBTCwxI6zGE6u1zg/PjBwRlHPJbX5ika10yWGZMPFmrBqetXKyJ2_7r-sY5Q",
-                "width": 433,
-                "height": 427
-              },
-              "full": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/dwee6soviMWwu5KSqJFRig/k144y3NTGUlkvK7ZMMS2TrF0FJ6HXRYdDftFIsLEF-nMSkx0sAkY0GHbWsnKwRE0UXh_VQ6RAJ-bAZ5at3rXpfLOdEHEbfAM5pbM5zSK3_tAK6AbbLENhWKfnPtuyF2ZteEQtwXan9G3QNdKTGTAPw/2Y150hGfplYtmFCrcpyx2el6et9EmjYl-B-B6mkldXA",
-                "width": 433,
-                "height": 427
-              }
-            }
-          }
-        ],
         "excluded": false,
         "nicknames": "jd"
       }
@@ -509,7 +416,7 @@
         "motm2026": 0,
         "captain": 1,
         "captain2026": 1,
-        "playedLast10": 5,
+        "playedLast10": 6,
         "ovr": 12,
         "ovrRawSeason": 18,
         "ovrPenalty": 0,
@@ -534,18 +441,16 @@
           "L",
           "W",
           "L",
-          "X",
           "W",
           "L",
           "X",
           "X",
+          "CL",
           "X"
         ]
       },
       "meta": {
         "position": null,
-        "dob": null,
-        "profilePhoto": null,
         "excluded": false,
         "nicknames": ""
       }
@@ -611,35 +516,6 @@
       },
       "meta": {
         "position": "MID",
-        "dob": "1981-11-09",
-        "profilePhoto": [
-          {
-            "id": "atttkbhwO99JrzXKX",
-            "width": 433,
-            "height": 427,
-            "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/IcbDPHLdv-1HNbn7BwWYJQ/SeJp0TV8cav-QbOsvdgfcdGQyChmu9ShnF1btyAFjKFYfr4LVM018TBmPbKEH51bLTcXRquCoyz7mLjH6PomNWIjB1wWWfiqKyuxA3bx3sZn9pICJsCJI4vlBORjiJjdmZ-OeojP5tnE0fbxrYd1gJTFwGuHfixx6rs9eF2m4pk/nh4j2O48ZPe-A0cpxpAUrcmaKizDxQUTY8vdRNl8Pxg",
-            "filename": "Tom_Turner.png",
-            "size": 225230,
-            "type": "image/png",
-            "thumbnails": {
-              "small": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/PnyhZ0-CmpPnuEC13UtvMw/BODln3JfaQzCcEbpqtD7xQSNHDHxfZvNTNr2emhFOuqKuZxyrYRgQcKUINB7j3YJVpCl9vPatubGgI7PjrHxdDY53HWjPPH_OZWtwRySn7KhXi_P-XCgMa_4KjE5VnAL_xJYIMgv7Vwipaj0kJevqw/hsCgYmJf1E9j7O_eDWFkYJDcyzvixeWKz4reF9tn3PQ",
-                "width": 37,
-                "height": 36
-              },
-              "large": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/OwxVlPtd_VRpiYAb8h68-g/W8gJ0UTKYLj0Za0cDTTF35HqICYlQWcuT49VJ9-BISZyFVfFxr8mN_hKFjyxY4BenOKhmA2xreCVdh2Q87TNF9jn1IGCb8NyVPrSXHPL4vSew1QDAwBAlYP9lHnRrQwrcyta0L-lQjc0X5wEU0J8jQ/52aR1rtHpLGdjFAX0UnHEbTkyz_REFMFS7U1HvK6WOs",
-                "width": 433,
-                "height": 427
-              },
-              "full": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/ShgAbz5hWCEv0sndAhcfhA/dXaf3YKLlkAmMxQukPNyiuMZEruNAvCkS4NJciekwIFkvFBy4Vq9SGrJEcp8qexMhB9Ym1dFQ4MVcgKl_KK6bPk16nQ7PDm4T7REbDrgTCC9o_dk-0Pxl8sZdZZH69RoCmLG1M7qXgdil3BH_TjjyA/RPXx2AfyhR5DqqPXULKiDFLm-ce2fx6c_CjTAkQnOFo",
-                "width": 433,
-                "height": 427
-              }
-            }
-          }
-        ],
         "excluded": false,
         "nicknames": "tt"
       }
@@ -663,22 +539,22 @@
         "concededExactlyTwoMatches2026": 3,
         "winningCaptain2026": 3,
         "motmCaptain2026": 0,
-        "subs": 1,
-        "caps": 135,
-        "caps2026": 22,
+        "subs": 2,
+        "caps": 134,
+        "caps2026": 21,
         "motm": 5,
         "motm2026": 1,
         "captain": 3,
         "captain2026": 3,
-        "playedLast10": 7,
-        "ovr": 58,
-        "ovrRawSeason": 96,
+        "playedLast10": 6,
+        "ovr": 57,
+        "ovrRawSeason": 95,
         "ovrPenalty": 0,
-        "ovrCombined": 96,
+        "ovrCombined": 95,
         "fantasyRoleApps": {
           "GK": 0,
           "DEF": 10,
-          "OTHER": 12
+          "OTHER": 11
         },
         "fantasyRoleWins": {
           "GK": 0,
@@ -695,45 +571,16 @@
           "X",
           "L",
           "CW",
-          "X",
-          "L",
           "L",
           "L",
           "D",
+          "X",
+          "X",
           "X"
         ]
       },
       "meta": {
         "position": "DEF",
-        "dob": "1980-03-26",
-        "profilePhoto": [
-          {
-            "id": "attUGtkbs7ocisTIL",
-            "width": 433,
-            "height": 427,
-            "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/2V6D8dGLQKR1bpThW3oVXA/MvSkmg7pXU9A8c2d6VEnASnSaGhBCW7YngYmXHdNmU7CYwSl1lcAu_RV6EZbbR32Lvx2SiEyMg9ebODrG25sUqEqdyfVko-U25B94IrZstwm1DVeHnvU3981o3MLg2AQ4KRC50zTaeyplczTK2jf2ktke1Swb5paOEoH9Q4HtxU/BN5qXRIz0C8AsJL6KbfIMrOk5bELtdaxSXWH-j3fKJ0",
-            "filename": "Dan_Medd.png",
-            "size": 134565,
-            "type": "image/png",
-            "thumbnails": {
-              "small": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/Sp1SardqDMP5BMYfenfoPg/HRvkVR-60DOTk3Bqh7lIthExw4TE6ExpM6EMNmBTBG2olu6DrWHQQ2psPvfciIKc5tMbJoUjV4HwRsvb4GPPS-yGKjvT83ucQzw9q5XFpoqN8_GBifhochz5wt2Pj7jmjlLYAfmrYrCbMISrYpe1OA/_ehHsigmoLp47T4o2tY6iLim7VM3TH-z7O0nm6hZbyk",
-                "width": 37,
-                "height": 36
-              },
-              "large": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/Fi4oqXZwRA7JtrfVIgdVQA/yBOqq1PkqnywBftk-VeV7H_1Mfetwycvakyp5Tzvv0vfcGU-8-tRfHQEYl8tuIEoKwuS0VLaUbR5UAacOCNmw7RUSo7cw0nCVoReGD74GjHhpPTRiJ-F6F6XbbCLyNZGnp1Z-DUJxFTSh_WSJJwwag/ejOk5_-yD8MHcMIbIiF_ViSkNTYDux90lgJL0-zKV6k",
-                "width": 433,
-                "height": 427
-              },
-              "full": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/QRRc01xFvK_dd_v2XJtphg/r9shE3QCtcspLgpy0r3oA5swquT7y3NPyRNelynwYLcQ_gSrui92M1rA-9tonXRld2nIGlSA06MSyF69-Wjvm4oyOGCmeBmyA3N-3q-KxKdPz2p6Qdcczqb-TtaXNnbsQalGrL-jI6nJ6tzpvQ7ptA/egKwk-uNYKBH6sMFMkv_sdzR22Rs5qH_y9KiSDF-tKI",
-                "width": 433,
-                "height": 427
-              }
-            }
-          }
-        ],
         "excluded": false,
         "nicknames": ""
       }
@@ -757,22 +604,22 @@
         "concededExactlyTwoMatches2026": 1,
         "winningCaptain2026": 1,
         "motmCaptain2026": 0,
-        "subs": -13,
-        "caps": 105,
-        "caps2026": 22,
+        "subs": -12,
+        "caps": 104,
+        "caps2026": 21,
         "motm": 6,
         "motm2026": 0,
         "captain": 3,
         "captain2026": 3,
-        "playedLast10": 5,
-        "ovr": 47,
-        "ovrRawSeason": 76,
+        "playedLast10": 4,
+        "ovr": 46,
+        "ovrRawSeason": 75,
         "ovrPenalty": 0,
-        "ovrCombined": 76,
+        "ovrCombined": 75,
         "fantasyRoleApps": {
           "GK": 2,
           "DEF": 1,
-          "OTHER": 19
+          "OTHER": 18
         },
         "fantasyRoleWins": {
           "GK": 1,
@@ -789,45 +636,16 @@
           "L",
           "L",
           "X",
-          "X",
           "W",
           "CL",
-          "L",
+          "X",
+          "X",
           "X",
           "X"
         ]
       },
       "meta": {
         "position": "MID",
-        "dob": "1981-12-19",
-        "profilePhoto": [
-          {
-            "id": "attDVPxKECkJ31erU",
-            "width": 433,
-            "height": 427,
-            "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/Kud7B1WXLYBQsSyt0H1Dsw/ILy6NXzxB7wFK4lQx1Qcxey-G9w04AYEYUJgxkrzOmkuIwyy4dHLhI_gz1qbBXPkUxtLGdek3KEmQ9DuK0YSeiAJvWBEAP1VVjDs8Vgsmm3hT1bb1m9U6qJ6oPx9VVKaoTIMbmfExxb00z3igmDcl3b90AcWqzlRoi_DwC0pfIk/P89TdoiBhfVzrx4Ge4Y1HHl5dZIKvMTHie37L3b0MV0",
-            "filename": "Oli_Roberts.png",
-            "size": 158194,
-            "type": "image/png",
-            "thumbnails": {
-              "small": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/G3eXFo5TXE4c2TuTf9EEHw/rwgBrI3Lnxb6CqytbkeVeql-Q49LwqxKlCUSNCgx4YajjTRQ_xjxUY0BkuWpN6lXrBocHNvy-SKX_Jy9VJz-2PtC-fAaOjmeHkcrl_qV5x23Kh_E-1KwGZIWzdqg-avTqtlNIcOb7THBS6glMrN8Ww/Fyxe3qv13LdgqawV9GHos7F67aNb56zg9SvkY6jpLVY",
-                "width": 37,
-                "height": 36
-              },
-              "large": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/FPQc_la6t2_Fqi5rnpBoJg/vVfzb2lTpEur9IfFPuYCxu1thLGHRoPGpUnxKaX5rhkSCSv0f1oL537RgecjnTBq87GJeXKqaSRk4BphB1r0MF8u4sHyqNqvwvRCS_1yELMoVshJ-csKF0h7cb-xUSVYmgJqm8TrBZvdBgEddxpFpA/Rkqbzvu8G7EiTfA-H88C7kjXT6imexyH-eqMyWBRkF0",
-                "width": 433,
-                "height": 427
-              },
-              "full": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/KdRG5UP2CpBJ6qCTU_cXOA/a3jViUqywsSkmgIZx_P9tnIaTUVpMgemf1b6ZeaCHoIb9jSaPPQ3OeOzuNW-I2IrZ38yyhncfrW1T6ZWCc6MCL3CDj-iMWzp2dAcx5cfxn0zyFGxyx-J0wrvhRENeG1QQRmWbZjBctceMYCZ9yN8SQ/ukPDiSEeF4QrixfQ_fFPl4GIvv6D4QTjjNcYNdrUYqI",
-                "width": 433,
-                "height": 427
-              }
-            }
-          }
-        ],
         "excluded": false,
         "nicknames": ""
       }
@@ -893,8 +711,6 @@
       },
       "meta": {
         "position": "MID",
-        "dob": "1986-05-01",
-        "profilePhoto": null,
         "excluded": false,
         "nicknames": ""
       }
@@ -960,8 +776,6 @@
       },
       "meta": {
         "position": "MID",
-        "dob": "1984-10-03",
-        "profilePhoto": null,
         "excluded": false,
         "nicknames": ""
       }
@@ -992,7 +806,7 @@
         "motm2026": 3,
         "captain": 3,
         "captain2026": 3,
-        "playedLast10": 7,
+        "playedLast10": 8,
         "ovr": 96,
         "ovrRawSeason": 229,
         "ovrPenalty": 0,
@@ -1017,45 +831,16 @@
           "W",
           "L",
           "W",
-          "X",
           "W",
           "X",
-          "X",
           "MD",
-          "CD"
+          "CD",
+          "W",
+          "X"
         ]
       },
       "meta": {
         "position": "MID",
-        "dob": "1982-11-05",
-        "profilePhoto": [
-          {
-            "id": "attAmNyNatpT4e680",
-            "width": 433,
-            "height": 427,
-            "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/WiCNmhe42eII-SLkQD65GQ/QJGrk6Qqj-Z2eGUu2_af8SBaIan6G1TXl_VWBvwT-MlsoDRLncivWO5C3r_yDzp3awBWGS9y9hdrWLki-hFky6qSZQCszIo1LazXFlswnn_wn8BnJ5xiSKEcEwxaW57ovMWHB-qgK_yuv1SuJl19xrPeYw_ZCCNdnNGF99hE5tE/jfwARRd-jyKiDy7qJsI60l9dZQ45YJ4WNqpSzbbwa6o",
-            "filename": "Dan_Dring.png",
-            "size": 161089,
-            "type": "image/png",
-            "thumbnails": {
-              "small": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/4Wst9R4tzFDafD-VZAN7ZA/2MTNe9EhgefTJStYzbiiVLCysZVW2JxOx8OXqDYzyJCFBcAljJNfWms9x0hC_cjN6WUe9VAhPaq0ydqaLXwMBvy3rZPRM9FN1qe5yHY7_ihOivsYR31YG627niTPXckYSjM15WdNwuaCzU5pCM8DgQ/o1kPWqm9BgF6s7MHIpunLjovQCj1jMYFMM5V_um1tfU",
-                "width": 37,
-                "height": 36
-              },
-              "large": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/2XaKXL92qyeA-aZbcf0aUQ/OaH8v5Y8EySKLyNNTYfJ3taxmmiksaA4ceL2usa5YWnyRGalSHF7zFn6O9tRsJckswbYgtvvQZSks7e-ykmRXPHPS11DYi6iDdB6YcXFC8fQ9X9C1EXuNEmjGu7HEBUnGzbtuBZ35lNUgi0rDDVp7A/onbVZREaxNt2cSxF2e8Lc7xa1WwoDiQwkZYTb94YZz0",
-                "width": 433,
-                "height": 427
-              },
-              "full": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/4HcfaIg_hE_liN0xz33uIw/Kyx9SOKHfxIKRzVn2bpJjvjeUhD3Ik_5fXNszbZwfxQiSYBSQsFqRCBws7RbStlhfXma09kmBVTvLLJyNrVsuC2eL3TcPkaw1Y1IpDB2cRPSGoyjWZjO2Aw3xYelDsilfkLnf0v58rCM7bjGnOIosA/Tnugq2ilYMKXUCRIksADi7fLD02H1NVzMi392IpEoAU",
-                "width": 433,
-                "height": 427
-              }
-            }
-          }
-        ],
         "excluded": false,
         "nicknames": ""
       }
@@ -1075,25 +860,25 @@
         "otfs": 1,
         "honourableMentions": 2,
         "conceded2026": 82,
-        "concededExactlyOneMatches2026": 8,
+        "concededExactlyOneMatches2026": 7,
         "concededExactlyTwoMatches2026": 5,
         "winningCaptain2026": 2,
         "motmCaptain2026": 0,
-        "subs": -6,
-        "caps": 131,
-        "caps2026": 31,
+        "subs": -5,
+        "caps": 130,
+        "caps2026": 30,
         "motm": 7,
         "motm2026": 2,
         "captain": 3,
         "captain2026": 3,
-        "playedLast10": 6,
-        "ovr": 99,
-        "ovrRawSeason": 169,
+        "playedLast10": 7,
+        "ovr": 97,
+        "ovrRawSeason": 165,
         "ovrPenalty": 0,
-        "ovrCombined": 169,
+        "ovrCombined": 165,
         "fantasyRoleApps": {
           "GK": 0,
-          "DEF": 25,
+          "DEF": 24,
           "OTHER": 6
         },
         "fantasyRoleWins": {
@@ -1111,45 +896,16 @@
           "MW",
           "W",
           "X",
-          "L",
           "W",
           "X",
-          "X",
           "D",
-          "D"
+          "D",
+          "W",
+          "W"
         ]
       },
       "meta": {
         "position": "DEF",
-        "dob": "1981-09-19",
-        "profilePhoto": [
-          {
-            "id": "att9HQdlM2X9RWZEH",
-            "width": 433,
-            "height": 427,
-            "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/WW6ammYDA4sSxs56qIr8fQ/FFb-1PbLFLhQPrDZz--upvh2Wg8E6rRrKbq9Cud7xnOO1-KhCy-XaqLjDUnU9IzyA5Y6PyQ9Ou0SlLGHol3zIFgNWWQaHvypr8EU1PMEl4qbD1OGw-jg4Svpl499PzA7YFLlr6gF5bXXlO9ELpnXPzB6tNlLpzLyvdHJXZB-HnE/iEn45zSfUsvtdYpRoCogbmyQ1FzgPUCIVFPZWIx6vzA",
-            "filename": "Sean_Knight.png",
-            "size": 206524,
-            "type": "image/png",
-            "thumbnails": {
-              "small": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/uuvDjrBgNB9qFmMHBsa1FQ/_ql1pkYDuJTO-f1Q0BzJz7TnhQmeF6WUWRGC2vHKpxsD26eg-7I7i8mlr1_WGRD5kcsze0yXT3r0OTypHjm9kUvfLIwSrX0-iJexQ2_wqIpGF2Pnbb5QavkDL9CHZ2Q5Pl4zyGJxe18lsOP9vBvx0w/rJUYg0KZiRvduOTa3lKIJE3UV3fIhU3kMUZ8zrUr9pI",
-                "width": 37,
-                "height": 36
-              },
-              "large": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/QcZ8KYrLcDhOQwszmEPTSQ/OnA-5S_s9BlabKQfpu2b78VDiBKCZ00LhgyokZBrtbUKu94zP2jWvzQY7j-F8eCCBbFlAB647dExeTVWo2P69tvDffLYOhegRvHfBokHjMws_yEy602rNOd0CUe8Fu0RKkLzLsJ7BjgVRusscbiY0g/RtDqhYxwagnYgTMnOz8Uin8V2UPGxZCrZ9xdiHSGKlM",
-                "width": 433,
-                "height": 427
-              },
-              "full": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/FVGBaizuv7t7FZCmTJ-W2Q/40NQzyhh5zBO44aw-Iw3ENIMyAfsTJynl0Z9DVW4eiUfIHFvrxPoqi3I5FTy6SfGZGF8VmDtzu8MU46a2f7T0UCsDcgtR3jri7zFfqOMAyyGB3XaRecbk04ajO7qjNKQyIB2vQoWiri9vt1xedhTrA/UGNLuQ4BExS_V4464bqnPdSGbd5sg5M2sS9c9tZnJR4",
-                "width": 433,
-                "height": 427
-              }
-            }
-          }
-        ],
         "excluded": false,
         "nicknames": ""
       }
@@ -1215,8 +971,6 @@
       },
       "meta": {
         "position": "FWD",
-        "dob": null,
-        "profilePhoto": null,
         "excluded": true,
         "nicknames": ""
       }
@@ -1282,8 +1036,6 @@
       },
       "meta": {
         "position": null,
-        "dob": null,
-        "profilePhoto": null,
         "excluded": true,
         "nicknames": ""
       }
@@ -1349,35 +1101,6 @@
       },
       "meta": {
         "position": "FWD",
-        "dob": "1981-06-13",
-        "profilePhoto": [
-          {
-            "id": "attHJzrIPTECjjjYf",
-            "width": 433,
-            "height": 427,
-            "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/QXDFhS3mFc4P6M51MMYbsQ/Ww7rmctQS1eNI8fejy_3eyHoZGtfaFFZm_N8nfJ-qqr45WYVqH16JANun2psjR5LJYCAx16kqBa0v91qMhElrGbQ7ytlRWr5SgaUH2ObsWc2x2oF4Ufz4Eam8enkUxXTyXU2gVs1kGru-T_xCsG6Ig/KS6n9A2D8Vh3KO8fkkMcULY6FI5ZaHgK_a3XWgOTY-E",
-            "filename": "Shark.png",
-            "size": 166361,
-            "type": "image/png",
-            "thumbnails": {
-              "small": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/j4vSToXYAjeHbty6-VeJcA/t8dmuKkcKH-aeAfbTiMgcSNwcXdrmhjqYxvSiRhDb_PmuCKqwxuVwOQ0C5v9hVRCoub2o_GxFTqc0VBrXP-wMDgs11t9H1B_jmcGpV2u7PDSBz-g4ruh77diRGFsUpyNq7JpsPa6UtBiKt81cQ7Gsw/A9GvuA1ib9Tur79tzDWbo2PYWe7cTIpA6Lx-2Ai_ygM",
-                "width": 37,
-                "height": 36
-              },
-              "large": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/kZWwTd9qw1BXw35c_JLtBA/OSi8LpYKOUfPEie7a0xalaxJ6wPg-RFkwElkzZhvfljGSZeUcC80GjEpd9ukzh5dPdqnFWvGrnXuU25KlgLSKL9VDBrqjRHonsWNbgNGj2sR1M9eY4y82yKrdAVOSKzAm0t9hxmhWp0152A_T6nwfg/17lsTyi-PdiKF2-_RQHk3p2PJkwaca4s0Ej28OfJyzE",
-                "width": 433,
-                "height": 427
-              },
-              "full": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/vU0YHkzHOcZwUvCyQekmQQ/-7y2oWrdZd_IGSK6aW-nTk1Nxa2WQOLpjVRgAIypxHKa2ppwreaj2G3i36u8lOc7WsT-jLcWnKsYp1tb8K9sK4GPbOjOxa96vcevsr1iGkIobp3DxMCLis3hdR8-6cVFQWCzmHILDXJHe4vpV7DILw/uoRZ2M2AdbF3a_2POMWRe1xeCHi03xgdrPlUgeLzjE8",
-                "width": 433,
-                "height": 427
-              }
-            }
-          }
-        ],
         "excluded": false,
         "nicknames": "shark, sharky"
       }
@@ -1443,35 +1166,6 @@
       },
       "meta": {
         "position": "DEF",
-        "dob": "1981-02-17",
-        "profilePhoto": [
-          {
-            "id": "attGzAJLabVFUBSYf",
-            "width": 433,
-            "height": 427,
-            "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/JHw1HOmWB8fpyNDy4GHW4g/W9N3oBQUrrsrsWw2NI4aizsVP7asGuzym5DNcmmMiMIAnoF2Mp8Oc2dY9RrXmVcL6-8jICf-sTx330kpaiNoqglTA2ytbbabVWnUGlksmlByw3WlGlKC8ZJr9CCxfrX0nLlDTA9nQa7cpgRE3gFg_j8ZVhLC4RN1WWtshctjy6E/EpgeMJEMqrAX0IlzpZVRzfcNBABJTDbQs2rrcEjmhRE",
-            "filename": "Andrew_Twell.png",
-            "size": 204406,
-            "type": "image/png",
-            "thumbnails": {
-              "small": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/Koyh7VC7wL6pQYhSz5iOOg/RgrjG3buS0XZrk0XPyT-hnSpzlBpz2FR9eaMZorzMvhrdYoEsCAQxcP84Vzv40LiCrq4T_9cWZHwDfXyn1Z-h9cd4XntsVwqFyq4SlX2dZ7b790J_cs0jlyTRQotYQrGc5VWnxBwqW6SLFHsL3MDnw/dSWNpaNJZwjTh-ocH4Iz5AlxutSPWa6A3naxs5pJg6U",
-                "width": 37,
-                "height": 36
-              },
-              "large": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/XG0T4UMgyaba5Mizy_tPAg/tSr8bobhdUEF_THbrvLPEJgsUygmIYbN0IfBM8lLR2QVaSoJ3lmKLWCBNNmQNwowe5TogFVNJVHifdJGbfaRiJ0qamRGsU2hXIwoQLjUlP-96WVsp1Z2KwcmEjKLNKwzbExCPUm12Pya7P3rC1jatw/3_NhX83Jyi_f_7bTx0ik-MDFt_18ZyqLHWfQR5Pwa5o",
-                "width": 433,
-                "height": 427
-              },
-              "full": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/jUxLe_khn_p9moR12x7bDw/ZDciOzEtipEXoSVmUJhWM_sbubm7_ZDKxcn17IbF_6m3ofcImBr5zquoQbpk7PYid6v9JCwtWiOE3xO6_Woxb_FGBFkqyofdhqlS-N0EKUSTK8LxyF_KjVl8J-jaUrLtc6e9R7OK1Q0gdGj_cswoog/DrLcKplBvEWnpeUPz0CjOzCvpoS7mNTi___gUZ2JD7g",
-                "width": 433,
-                "height": 427
-              }
-            }
-          }
-        ],
         "excluded": false,
         "nicknames": "Twelly"
       }
@@ -1495,22 +1189,22 @@
         "concededExactlyTwoMatches2026": 2,
         "winningCaptain2026": 1,
         "motmCaptain2026": 2,
-        "subs": 0,
-        "caps": 11,
-        "caps2026": 11,
+        "subs": 1,
+        "caps": 10,
+        "caps2026": 10,
         "motm": 2,
         "motm2026": 2,
         "captain": 2,
         "captain2026": 2,
-        "playedLast10": 5,
-        "ovr": 29,
-        "ovrRawSeason": 44,
+        "playedLast10": 6,
+        "ovr": 28,
+        "ovrRawSeason": 43,
         "ovrPenalty": 0,
-        "ovrCombined": 44,
+        "ovrCombined": 43,
         "fantasyRoleApps": {
           "GK": 4,
           "DEF": 0,
-          "OTHER": 7
+          "OTHER": 6
         },
         "fantasyRoleWins": {
           "GK": 3,
@@ -1528,17 +1222,15 @@
           "X",
           "L",
           "X",
-          "X",
-          "L",
           "L",
           "X",
-          "X"
+          "X",
+          "MCW",
+          "L"
         ]
       },
       "meta": {
         "position": null,
-        "dob": null,
-        "profilePhoto": null,
         "excluded": false,
         "nicknames": ""
       }
@@ -1604,8 +1296,6 @@
       },
       "meta": {
         "position": null,
-        "dob": null,
-        "profilePhoto": null,
         "excluded": true,
         "nicknames": ""
       }
@@ -1671,8 +1361,6 @@
       },
       "meta": {
         "position": null,
-        "dob": null,
-        "profilePhoto": null,
         "excluded": true,
         "nicknames": ""
       }
@@ -1703,7 +1391,7 @@
         "motm2026": 4,
         "captain": 3,
         "captain2026": 3,
-        "playedLast10": 7,
+        "playedLast10": 8,
         "ovr": 100,
         "ovrRawSeason": 239,
         "ovrPenalty": 0,
@@ -1728,18 +1416,16 @@
           "L",
           "X",
           "W",
-          "X",
           "L",
           "L",
-          "X",
           "D",
-          "D"
+          "D",
+          "X",
+          "L"
         ]
       },
       "meta": {
         "position": "FWD",
-        "dob": null,
-        "profilePhoto": null,
         "excluded": false,
         "nicknames": ""
       }
@@ -1805,8 +1491,6 @@
       },
       "meta": {
         "position": "FWD",
-        "dob": null,
-        "profilePhoto": null,
         "excluded": false,
         "nicknames": "Keeno"
       }
@@ -1872,8 +1556,6 @@
       },
       "meta": {
         "position": null,
-        "dob": null,
-        "profilePhoto": null,
         "excluded": true,
         "nicknames": ""
       }
@@ -1894,7 +1576,7 @@
         "honourableMentions": 1,
         "conceded2026": 44,
         "concededExactlyOneMatches2026": 6,
-        "concededExactlyTwoMatches2026": 6,
+        "concededExactlyTwoMatches2026": 5,
         "winningCaptain2026": 1,
         "motmCaptain2026": 0,
         "subs": 0,
@@ -1904,11 +1586,11 @@
         "motm2026": 2,
         "captain": 2,
         "captain2026": 2,
-        "playedLast10": 7,
-        "ovr": 64,
-        "ovrRawSeason": 107,
+        "playedLast10": 8,
+        "ovr": 63,
+        "ovrRawSeason": 105,
         "ovrPenalty": 0,
-        "ovrCombined": 107,
+        "ovrCombined": 105,
         "fantasyRoleApps": {
           "GK": 0,
           "DEF": 17,
@@ -1929,18 +1611,81 @@
           "L",
           "X",
           "L",
-          "X",
           "W",
           "CW",
-          "X",
           "D",
-          "D"
+          "D",
+          "L",
+          "X"
         ]
       },
       "meta": {
         "position": "DEF",
-        "dob": null,
-        "profilePhoto": null,
+        "excluded": false,
+        "nicknames": ""
+      }
+    },
+    "recRJoZKDoEDXCBGB": {
+      "id": "recRJoZKDoEDXCBGB",
+      "name": "ross",
+      "stats": {
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "goals": 0,
+        "assists": 0,
+        "ogs": 0,
+        "cleanSheets": 0,
+        "gkCleanSheets": 0,
+        "otfs": 0,
+        "honourableMentions": 0,
+        "conceded2026": 0,
+        "concededExactlyOneMatches2026": 0,
+        "concededExactlyTwoMatches2026": 0,
+        "winningCaptain2026": 0,
+        "motmCaptain2026": 0,
+        "subs": 0,
+        "caps": 0,
+        "caps2026": 0,
+        "motm": 0,
+        "motm2026": 0,
+        "captain": 0,
+        "captain2026": 0,
+        "playedLast10": 0,
+        "ovr": 0,
+        "ovrRawSeason": 0,
+        "ovrPenalty": 12,
+        "ovrCombined": -12,
+        "fantasyRoleApps": {
+          "GK": 0,
+          "DEF": 0,
+          "OTHER": 0
+        },
+        "fantasyRoleWins": {
+          "GK": 0,
+          "DEF": 0,
+          "OTHER": 0
+        },
+        "fantasyRoleGoals": {
+          "GK": 0,
+          "DEF": 0,
+          "OTHER": 0
+        },
+        "form": [
+          "X",
+          "X",
+          "X",
+          "X",
+          "X",
+          "X",
+          "X",
+          "X",
+          "X",
+          "X"
+        ]
+      },
+      "meta": {
+        "position": null,
         "excluded": false,
         "nicknames": ""
       }
@@ -2006,8 +1751,6 @@
       },
       "meta": {
         "position": null,
-        "dob": null,
-        "profilePhoto": null,
         "excluded": true,
         "nicknames": ""
       }
@@ -2073,8 +1816,6 @@
       },
       "meta": {
         "position": null,
-        "dob": null,
-        "profilePhoto": null,
         "excluded": false,
         "nicknames": ""
       }
@@ -2098,22 +1839,22 @@
         "concededExactlyTwoMatches2026": 0,
         "winningCaptain2026": 4,
         "motmCaptain2026": 0,
-        "subs": -7,
-        "caps": 81,
-        "caps2026": 29,
+        "subs": -6,
+        "caps": 80,
+        "caps2026": 28,
         "motm": 9,
         "motm2026": 4,
         "captain": 4,
         "captain2026": 4,
-        "playedLast10": 6,
+        "playedLast10": 7,
         "ovr": 59,
-        "ovrRawSeason": 137,
+        "ovrRawSeason": 136,
         "ovrPenalty": 0,
-        "ovrCombined": 137,
+        "ovrCombined": 136,
         "fantasyRoleApps": {
           "GK": 0,
           "DEF": 0,
-          "OTHER": 29
+          "OTHER": 28
         },
         "fantasyRoleWins": {
           "GK": 0,
@@ -2130,45 +1871,16 @@
           "CW",
           "L",
           "L",
+          "W",
+          "W",
           "X",
-          "W",
-          "W",
+          "X",
           "L",
-          "X",
-          "X"
+          "W"
         ]
       },
       "meta": {
         "position": "MID",
-        "dob": "1987-09-18",
-        "profilePhoto": [
-          {
-            "id": "attsm9cKh3pfuvQmK",
-            "width": 433,
-            "height": 427,
-            "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/uCGnYIt3FNch4QIR_pm2jA/a7k1wUTSzkfWlTyUCXnq8Fp-YUKOfayww7zoAxXjBBcFLguAwMO_2U0MB8Oj5FzcUdyqHv7VDOpnPQac_8mKxwcez0EJZ9UUrqjCSYBi_j0PcCM743XDII29RBvMV7zIBGpBwJJbdNyyGT94G3NNGm7dHQghFVy1YfxSWIA4e8w/knWingqlO3ApyLgUSAib_ljK1JzlFk7o0NPuxLdMteQ",
-            "filename": "Sam__Jones.png",
-            "size": 155632,
-            "type": "image/png",
-            "thumbnails": {
-              "small": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/dvXK-YmogeQdiB-t3pSVlg/NoEA7LCWVfA3nHuozXe7q_8xQShQhMQYytpOBLblB4GWUXO88FSLYr_1kAHi3gfCTFMMOqF-ShoW8I2FG7AnKxIIZmC5WftlsmSVpgrdB3wlaqrevWapmktfs4xvMAueewm-utnsTSsgB7BodG1CSA/5XFVvTw31DRuHNIPcR-KeWbDWKGMzJ866h-ALShU9Hw",
-                "width": 37,
-                "height": 36
-              },
-              "large": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/z6plxZcVLE5wXeJs0EDgtA/Ov4rFiAbKTLfwHM_Iwkk8jDMaCKO1Yfg15m_VkpknAKu7rbRf4I423kKZq_Uhitkyxx9ltM6yohzH0DvY3JFtEk2E2CcKyCUpGemBF2-lNHm93aUI8WkM9J3sptd2gz0ku3CrdT5_kE2zdefZIw80w/zW2xA-pM0Z6AFrcKDg3TvcKyH41GAmQENnTYMEbhxDk",
-                "width": 433,
-                "height": 427
-              },
-              "full": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/JoqRkYyshAtmxjnNL4764w/bFOCjBLVLfiTslHqE0Fh0rnonNKd11_bpXpVli4ObNrAqyftTQ6_2Vd5XRFxd_eLO0CH3aqghWuDeJ2vYjvmUkJk_WImOixAZsxfUO1j9U01fbHI_AeVfuztnN_hJaNkQbuzPOzI0JlBGVx4cthp8w/tXTlJWIcVeJ1NJwr0KTRbTtlMpxR_tPCrHI_ABK_HDY",
-                "width": 433,
-                "height": 427
-              }
-            }
-          }
-        ],
         "excluded": false,
         "nicknames": ""
       }
@@ -2234,8 +1946,6 @@
       },
       "meta": {
         "position": null,
-        "dob": null,
-        "profilePhoto": null,
         "excluded": true,
         "nicknames": ""
       }
@@ -2301,8 +2011,6 @@
       },
       "meta": {
         "position": "FWD",
-        "dob": null,
-        "profilePhoto": null,
         "excluded": false,
         "nicknames": ""
       }
@@ -2368,8 +2076,6 @@
       },
       "meta": {
         "position": "DEF",
-        "dob": "1978-01-26",
-        "profilePhoto": null,
         "excluded": false,
         "nicknames": "big rich"
       }
@@ -2393,22 +2099,22 @@
         "concededExactlyTwoMatches2026": 0,
         "winningCaptain2026": 0,
         "motmCaptain2026": 0,
-        "subs": 5,
-        "caps": 114,
-        "caps2026": 16,
+        "subs": 7,
+        "caps": 112,
+        "caps2026": 14,
         "motm": 10,
         "motm2026": 1,
         "captain": 0,
         "captain2026": 0,
-        "playedLast10": 7,
-        "ovr": 40,
-        "ovrRawSeason": 65,
+        "playedLast10": 6,
+        "ovr": 39,
+        "ovrRawSeason": 63,
         "ovrPenalty": 0,
-        "ovrCombined": 65,
+        "ovrCombined": 63,
         "fantasyRoleApps": {
           "GK": 0,
           "DEF": 3,
-          "OTHER": 13
+          "OTHER": 11
         },
         "fantasyRoleWins": {
           "GK": 0,
@@ -2425,45 +2131,16 @@
           "X",
           "W",
           "X",
-          "L",
           "X",
           "L",
-          "L",
           "D",
-          "D"
+          "D",
+          "X",
+          "MW"
         ]
       },
       "meta": {
         "position": "MID",
-        "dob": "1984-06-27",
-        "profilePhoto": [
-          {
-            "id": "att0YQzaixUcptxP4",
-            "width": 433,
-            "height": 427,
-            "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/d7LZOx3yoJS_FX5tc8eTPg/f1jPiDfaaugYJDZxBU4Uuniu1WDCzb-5_MHcre-z3U5oGWAK9pDlxHB08FVZMxFb2zwnFrXJ281QDUZGh2s_XhNk3NVMtr30k8rYUC0EVbSYj6pnLsMdu693YoTSjUkJ97hC4HKuMkb6mbr4wFfaLBRPmGg-TIDMpalclHB5tiw/DBSXJwsDxPtiOZTYHwJeyp4caX3lAK1ExIr8ZfMMFUY",
-            "filename": "Matt_Glen.png",
-            "size": 175510,
-            "type": "image/png",
-            "thumbnails": {
-              "small": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/acv3nnWxtJRoIFuDD5BlZg/Tko5YH3e8CEFNMfaN0WDXALOJDIckxrzzzcVspHgHq1XbqQEklMY4KWwNFuc6domnfqPVPcu8vt7DHCzO9C2aX_IGTDlD2B2slA-KqHVYzOi6kHcBM3gtl6BDQeqyNrz2DqzwlexlTX8e7ahT9-jWw/wlmWXIfMan-SU12H5B_urRbBXPejLErkq3rvq5zzhro",
-                "width": 37,
-                "height": 36
-              },
-              "large": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/BrbvqazasJ8rtgHKk-vt3Q/G1gpZyv9wk6nwjul5qdpQQ-0LE0jB_RYZCzszREiwE_zVGhHsFD6P1tpJEF63ifwg9mJiOAr_sEKHA7RxJ_o7DV6OZM2F3YU8vGduuTB3JdxydIAhjDbNCUZ1vvwd6gHhPu1eK85FVFKJp2v3BwRag/oSutjSuJMNgQn23lhp-k3p9OyYtq_v2NnXkjzPGvJpk",
-                "width": 433,
-                "height": 427
-              },
-              "full": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/tntrxMDh-kP_Jxc5bNwgfQ/9ItTgBvRrmUAVYi8WXc-_9in4WN-bJR6a2zkXvpzKhIM2adRVrN6EZ6_z_7ZkVHPlBwrzmkG9cMiDUeQCeALCNMvY1igAtRSJmd9U1-izM3zgsQef7an4VNWOABC4mbsgZtuzGg88d0q3qHsa2JlFQ/3tvL4g5HO73W4FSXCsEuTI3m9n85OpDUTajMwAr5wJk",
-                "width": 433,
-                "height": 427
-              }
-            }
-          }
-        ],
         "excluded": false,
         "nicknames": "jagger, jaggs, jaggz"
       }
@@ -2529,8 +2206,6 @@
       },
       "meta": {
         "position": null,
-        "dob": null,
-        "profilePhoto": null,
         "excluded": true,
         "nicknames": ""
       }
@@ -2596,8 +2271,6 @@
       },
       "meta": {
         "position": null,
-        "dob": null,
-        "profilePhoto": null,
         "excluded": true,
         "nicknames": ""
       }
@@ -2628,7 +2301,7 @@
         "motm2026": 1,
         "captain": 4,
         "captain2026": 4,
-        "playedLast10": 4,
+        "playedLast10": 6,
         "ovr": 71,
         "ovrRawSeason": 120,
         "ovrPenalty": 0,
@@ -2654,44 +2327,15 @@
           "CL",
           "MW",
           "X",
-          "X",
           "W",
           "X",
           "X",
-          "X"
+          "W",
+          "CL"
         ]
       },
       "meta": {
         "position": "DEF",
-        "dob": "1976-09-24",
-        "profilePhoto": [
-          {
-            "id": "attmBK4QsHSGD9Lcj",
-            "width": 433,
-            "height": 427,
-            "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/qjbdqYazY-KziAj_t36S-g/aHWoN8MBrpWwkfNBavurlQVK86vyFy7zswhL9id2RT4fNYP7U23B9U3Pru6NM6jT5hZZe7bQgegWSBnn9eX_Fu2qsgSsllrI36JG4TtqUN7Hhhgmqjqq6pTzZ55g_I3FCATXwRTDixXblHw1Hr88yjKouBwQRcRQfDpji2WxX_A/j7wTzMqYePxqUL1n30_U0Xa9fCg1pw42pmjutDWZk2s",
-            "filename": "Mark_Buttress.png",
-            "size": 184063,
-            "type": "image/png",
-            "thumbnails": {
-              "small": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/7LZiIVHmjZVGiQBHr7Ld3A/bfg1w47aV0PQD79bxpgONu8DFJY2_kB6_N8AbTG4dMlwV8MTrkLWxd_InSmcf7NW_3A6r8r4yspfgjsg-eSWBZfFSA-pp1HtiR20N0FKpvf1o3pJhdjjmUCihuEbPyQ8VVQby9ldD0ItllwgSAIzYg/qc4sThKs8KYA05BPRw8FgbW6oQCk3RUkRRJy8puWYIc",
-                "width": 37,
-                "height": 36
-              },
-              "large": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/aD9ugRigR2I2-Ih6hd2aWQ/cESCjB6_OmbSbx_MeKT78d6QPVTKzDk_iO6ziXHy0gcLQ4Kq27ez2UPekwcgp1fN-_7gslSyr9hwWAUzTj-cJ8r7HkHMyZ8nogR3bVT0XQXMtASxKAsUpCGPrVonF6nQv8-1RGlPghuF2Dp9oiAYlg/OLIGt4G7FCBr2sIx-buX4YU7MIji0_ENPIwcm1BmVKs",
-                "width": 433,
-                "height": 427
-              },
-              "full": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/gP-ZK2jBI8eG3JmqWhPaKw/JsydqnUvNAHvDn8cHxy52SlqgGMHblKoLdx1AYtPuGqBjxUDfGK6uYV9Y8u--gmKtojYyNtsgFH1Dhgn3yOfF2W0LzP_bLs7Nhsbs4Xif-XifxQ7LaUG-z-uBQPkcgDBSdzf9sOehiHQ9SJO1RxLmQ/5Zecae-phj5-tC7ytR-PtuVWTsDbHVniyC2EqL8E-Kc",
-                "width": 433,
-                "height": 427
-              }
-            }
-          }
-        ],
         "excluded": false,
         "nicknames": "butty"
       }
@@ -2715,22 +2359,22 @@
         "concededExactlyTwoMatches2026": 0,
         "winningCaptain2026": 1,
         "motmCaptain2026": 0,
-        "subs": 5,
-        "caps": 148,
-        "caps2026": 17,
+        "subs": 6,
+        "caps": 147,
+        "caps2026": 16,
         "motm": 4,
         "motm2026": 1,
         "captain": 3,
         "captain2026": 3,
         "playedLast10": 5,
         "ovr": 37,
-        "ovrRawSeason": 59,
+        "ovrRawSeason": 58,
         "ovrPenalty": 0,
-        "ovrCombined": 59,
+        "ovrCombined": 58,
         "fantasyRoleApps": {
           "GK": 0,
           "DEF": 2,
-          "OTHER": 15
+          "OTHER": 14
         },
         "fantasyRoleWins": {
           "GK": 0,
@@ -2747,45 +2391,16 @@
           "X",
           "W",
           "CL",
-          "L",
           "X",
           "X",
           "X",
+          "D",
           "X",
-          "D"
+          "W"
         ]
       },
       "meta": {
         "position": "DEF",
-        "dob": "1979-05-24",
-        "profilePhoto": [
-          {
-            "id": "attktDbT6LnpYiDyN",
-            "width": 433,
-            "height": 427,
-            "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/3DHEVWZGkDPlKwCP46f_LQ/jJWIsfd7wpLs0BWoVZPbI5--aAJBwYUjv5J3sz_g0611Fm7IgwO90SGcsC0FMvqLk_DJc4OiIZgJeUaepNyW0qA8CBG2mKafIZ0wuH3S0_D9PUl-AeeQpi3pLoBaa09yPCkgoUuwQPDwHvfpzioZ24bWnnLdaPuUGp3vavvOpLw/kQR9YFbuD3JMvOJN1Uz4M31rhzJsXXXrS4ALI_bVGUY",
-            "filename": "Ross_Dennison.png",
-            "size": 160550,
-            "type": "image/png",
-            "thumbnails": {
-              "small": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/9FkWr3uy68d3dvFd4K8fVQ/5zMPzMaUxme7CYqVlg0EgEBi3e5A0i41K5-nuHjHS8hosGetuw1i7qXD2IZIttG2wIjLeehU-prhvn_4tRHpQVLltFGR-dnU3IdvqtUn1FwmcDf1FkWrDTcNxNJTtZblgcQQDSa4BBHE5Xdhn5NHkw/f_r51hXBTtdc-SmjT_zEgC7WpG8zk3fgLtLoSUldpGQ",
-                "width": 37,
-                "height": 36
-              },
-              "large": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/4CKvIS88FJPEFgfBmhwMsg/4xIRjasgftA_myE4MNL1zFIpFQBn-CZ_s0YKVw-5R4IjC7z9vKrmqYRhHr3kbHGFzXIl9RVQDc3V1bR2UqoCYgACl1PuDK0p40Azhxdg01UqejqDvKZgJCbnbLEDYCclqlYCxMyk8j6CwmTgnVshjA/bEm59jZhqmU5tpKASXFg1qBJ3uWg3ztOSU63kY3m8wY",
-                "width": 433,
-                "height": 427
-              },
-              "full": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/gBN9g65aOLMs2dmmtle6wA/QfRFJgp3mH7Lg6TzqkgnSwR4ALeBXXmpqnOzUlSDwoa7e6LqxqJh_28cbZi2_zULcJAkb9NQZCP0M6KozXTzI9T2BIpWdNCh19xdRmXMi_pib3VistWDvtNKYLBQgUczF5PllbDogcTrp8PCooXSMQ/abYOUqBoWvA6pzIQ0EzXWeI6-PIhXZUx84YbXVEUnTk",
-                "width": 433,
-                "height": 427
-              }
-            }
-          }
-        ],
         "excluded": false,
         "nicknames": ""
       }
@@ -2809,22 +2424,22 @@
         "concededExactlyTwoMatches2026": 6,
         "winningCaptain2026": 2,
         "motmCaptain2026": 0,
-        "subs": 3,
-        "caps": 93,
-        "caps2026": 38,
+        "subs": 4,
+        "caps": 92,
+        "caps2026": 37,
         "motm": 5,
         "motm2026": 1,
         "captain": 4,
         "captain2026": 4,
-        "playedLast10": 9,
-        "ovr": 81,
-        "ovrRawSeason": 137,
+        "playedLast10": 10,
+        "ovr": 80,
+        "ovrRawSeason": 136,
         "ovrPenalty": 0,
-        "ovrCombined": 137,
+        "ovrCombined": 136,
         "fantasyRoleApps": {
           "GK": 0,
           "DEF": 33,
-          "OTHER": 5
+          "OTHER": 4
         },
         "fantasyRoleWins": {
           "GK": 0,
@@ -2842,17 +2457,15 @@
           "W",
           "L",
           "L",
-          "L",
           "W",
-          "X",
           "D",
-          "MD"
+          "MD",
+          "L",
+          "L"
         ]
       },
       "meta": {
         "position": "DEF",
-        "dob": "1984-07-05",
-        "profilePhoto": null,
         "excluded": false,
         "nicknames": ""
       }
@@ -2883,7 +2496,7 @@
         "motm2026": 0,
         "captain": 3,
         "captain2026": 3,
-        "playedLast10": 4,
+        "playedLast10": 6,
         "ovr": 40,
         "ovrRawSeason": 65,
         "ovrPenalty": 0,
@@ -2909,17 +2522,15 @@
           "L",
           "X",
           "X",
-          "X",
           "L",
-          "X",
           "D",
-          "X"
+          "X",
+          "W",
+          "CW"
         ]
       },
       "meta": {
         "position": "MID",
-        "dob": null,
-        "profilePhoto": null,
         "excluded": false,
         "nicknames": ""
       }
@@ -2950,11 +2561,11 @@
         "motm2026": 0,
         "captain": 0,
         "captain2026": 0,
-        "playedLast10": 1,
-        "ovr": 15,
+        "playedLast10": 2,
+        "ovr": 17,
         "ovrRawSeason": 31,
-        "ovrPenalty": 6,
-        "ovrCombined": 25,
+        "ovrPenalty": 0,
+        "ovrCombined": 31,
         "fantasyRoleApps": {
           "GK": 0,
           "DEF": 0,
@@ -2976,17 +2587,15 @@
           "X",
           "X",
           "X",
-          "X",
           "W",
           "X",
           "X",
+          "W",
           "X"
         ]
       },
       "meta": {
         "position": null,
-        "dob": null,
-        "profilePhoto": null,
         "excluded": false,
         "nicknames": "Jacko"
       }
@@ -3010,22 +2619,22 @@
         "concededExactlyTwoMatches2026": 2,
         "winningCaptain2026": 1,
         "motmCaptain2026": 0,
-        "subs": -1,
-        "caps": 209,
-        "caps2026": 37,
+        "subs": 0,
+        "caps": 208,
+        "caps2026": 36,
         "motm": 5,
         "motm2026": 0,
         "captain": 4,
         "captain2026": 4,
-        "playedLast10": 8,
+        "playedLast10": 9,
         "ovr": 85,
-        "ovrRawSeason": 145,
+        "ovrRawSeason": 144,
         "ovrPenalty": 0,
-        "ovrCombined": 145,
+        "ovrCombined": 144,
         "fantasyRoleApps": {
           "GK": 4,
           "DEF": 0,
-          "OTHER": 33
+          "OTHER": 32
         },
         "fantasyRoleWins": {
           "GK": 2,
@@ -3042,45 +2651,16 @@
           "W",
           "L",
           "L",
-          "X",
           "L",
           "W",
-          "L",
           "CD",
-          "D"
+          "D",
+          "L",
+          "W"
         ]
       },
       "meta": {
         "position": "MID",
-        "dob": "1980-08-11",
-        "profilePhoto": [
-          {
-            "id": "attqPFeGglYpApH5F",
-            "width": 433,
-            "height": 427,
-            "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/DJz1GKOos6k1hzOsfwmivg/ucPSRKxsgQpeixa15hXMOaxbgLx0bQemJED5b-VZrLYFjVASuQPIDngUg6S-WA-KPr0HDuXta_3V5z3zRWn87j_LR_uqDK_95V2vIDr40IiLqJDprruvsZAbjeBeSkntoVpk4I2T913DjZ7VGRmi5mwNIF-1URjtKx5yCaw4hi4/_CTcKMxQtV0cnRxxsQjnEOyj-Ep0xQwmCj8PVq-auOs",
-            "filename": "James_Swift.png",
-            "size": 209577,
-            "type": "image/png",
-            "thumbnails": {
-              "small": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/nJwymVz-eKgaA5G_wfDlQQ/9gNlirc5rLdDFhlgpIB-8a3QpcPLxkeAZceCYyPK7V4NQkeAMGRDfO2PIciQhsivjEzdFxfr8SV1GP9HzxDkuqT_xNRut51FIs69PjPe1J4CwwDwupFeiByHxmCUxk06YR0LpyCJ4gBy2om3qKcVxw/NB9iFyXg6c-4lLcxiIcgMx7EjVA1EzkqMjZOL7nkI8s",
-                "width": 37,
-                "height": 36
-              },
-              "large": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/2mEdsX8oeMDiJzaDOk_nrg/TnFA2QyhPOjOwM92BRl-Ve4SIJ5qFyDsD83e4wBpTG7xbSoj-CjOUiWFoFZqb2oTcc5grNNYsZUU8QWZfhJI-jSwjfguzfdiGgL-E5luGQbRZRkCuDpN2uP7sN3IZoIjJovWAa7S0TEzenWu9op8rw/_ZfyDokwVFasu7QmwB3ZNSlndQncupzjdrb2fTvGgWk",
-                "width": 433,
-                "height": 427
-              },
-              "full": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/-TIHWY3amgufoYqRqQN_2A/0jB1jJWNHYyaH0yg4VWG8IvlFzBFWS1dNWlRnm8InzQHqyHyBh7S4O97hpxAchR7yxYF4q1WN3U3giLxIRMcFz9Seq_f4XVLaza4o2tf3O7EGSkh4RU2lev-fm1E9oMuEKgb1bhC8_ad0hq0dDFdIg/haqpwntz-bkbrilrbCAAOaJDndOdgiZnW8aekiRpeaE",
-                "width": 433,
-                "height": 427
-              }
-            }
-          }
-        ],
         "excluded": false,
         "nicknames": "Chairman"
       }
@@ -3146,8 +2726,6 @@
       },
       "meta": {
         "position": "DEF",
-        "dob": null,
-        "profilePhoto": null,
         "excluded": false,
         "nicknames": "jt"
       }
@@ -3178,7 +2756,7 @@
         "motm2026": 5,
         "captain": 3,
         "captain2026": 3,
-        "playedLast10": 6,
+        "playedLast10": 7,
         "ovr": 77,
         "ovrRawSeason": 181,
         "ovrPenalty": 0,
@@ -3203,18 +2781,16 @@
           "CL",
           "W",
           "W",
-          "X",
           "L",
           "MW",
           "X",
           "X",
-          "X"
+          "X",
+          "L"
         ]
       },
       "meta": {
         "position": "MID",
-        "dob": null,
-        "profilePhoto": null,
         "excluded": false,
         "nicknames": "Uffington Chris"
       }
@@ -3238,22 +2814,22 @@
         "concededExactlyTwoMatches2026": 8,
         "winningCaptain2026": 0,
         "motmCaptain2026": 0,
-        "subs": -2,
-        "caps": 37,
-        "caps2026": 26,
+        "subs": 0,
+        "caps": 35,
+        "caps2026": 24,
         "motm": 1,
         "motm2026": 1,
-        "captain": 4,
-        "captain2026": 4,
-        "playedLast10": 8,
-        "ovr": 69,
-        "ovrRawSeason": 115,
+        "captain": 3,
+        "captain2026": 3,
+        "playedLast10": 7,
+        "ovr": 67,
+        "ovrRawSeason": 113,
         "ovrPenalty": 0,
-        "ovrCombined": 115,
+        "ovrCombined": 113,
         "fantasyRoleApps": {
           "GK": 0,
           "DEF": 20,
-          "OTHER": 6
+          "OTHER": 4
         },
         "fantasyRoleWins": {
           "GK": 0,
@@ -3270,18 +2846,16 @@
           "W",
           "L",
           "X",
-          "L",
           "X",
           "W",
-          "CL",
           "D",
-          "MD"
+          "MD",
+          "X",
+          "L"
         ]
       },
       "meta": {
         "position": "DEF",
-        "dob": null,
-        "profilePhoto": null,
         "excluded": false,
         "nicknames": ""
       }
@@ -3305,22 +2879,22 @@
         "concededExactlyTwoMatches2026": 0,
         "winningCaptain2026": 0,
         "motmCaptain2026": 0,
-        "subs": -6,
-        "caps": 116,
-        "caps2026": 25,
+        "subs": -5,
+        "caps": 115,
+        "caps2026": 24,
         "motm": 3,
         "motm2026": 1,
         "captain": 3,
         "captain2026": 3,
-        "playedLast10": 3,
+        "playedLast10": 4,
         "ovr": 65,
-        "ovrRawSeason": 152,
+        "ovrRawSeason": 151,
         "ovrPenalty": 0,
-        "ovrCombined": 152,
+        "ovrCombined": 151,
         "fantasyRoleApps": {
           "GK": 0,
           "DEF": 0,
-          "OTHER": 25
+          "OTHER": 24
         },
         "fantasyRoleWins": {
           "GK": 0,
@@ -3337,18 +2911,16 @@
           "X",
           "X",
           "X",
-          "X",
           "W",
           "X",
-          "L",
           "X",
-          "D"
+          "D",
+          "W",
+          "L"
         ]
       },
       "meta": {
         "position": "MID",
-        "dob": null,
-        "profilePhoto": null,
         "excluded": false,
         "nicknames": ""
       }
@@ -3379,7 +2951,7 @@
         "motm2026": 1,
         "captain": 2,
         "captain2026": 2,
-        "playedLast10": 2,
+        "playedLast10": 4,
         "ovr": 76,
         "ovrRawSeason": 179,
         "ovrPenalty": 0,
@@ -3406,43 +2978,14 @@
           "X",
           "X",
           "X",
-          "X",
-          "X",
           "D",
-          "D"
+          "D",
+          "W",
+          "W"
         ]
       },
       "meta": {
         "position": "FWD",
-        "dob": "1978-04-26",
-        "profilePhoto": [
-          {
-            "id": "attrub38XlVJ9Xusr",
-            "width": 433,
-            "height": 427,
-            "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/bHpCcZP7-Du12E0l2z56EA/o2AGDvzNo_1XiUylJOlbXoBmTSln-nwX5q6NX-swtX_w6l8Hp38o-9Feq2vq2_qO5cLXSbfDVrpq8xIpVJvfWLaSn8UXRfRjRIh8LDxCvKexyATUHAHqrGy3pDO08te3lhsLJSFZqpnwGjoHCYlJbej1SO_Z_Ogf7DKKVLfcLSg/31t8MJOSNXBwbsI7VV79I296rvKy_bPHOfbxfXTattM",
-            "filename": "Dean_Cornish.png",
-            "size": 194966,
-            "type": "image/png",
-            "thumbnails": {
-              "small": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/VPErW1G4BN4hR03QaDFDBQ/Seu0SwK-jjMeKsrcR8spbJbEBrY_CXOsdSbkoColkYLchYl0uRgqqjcJcv8MmS3-mLTC8uPxOmkCRa9CDtIcpHcacswGHAIw4Hj3NQb8ud8jSOKMyaB4tODPKiE2SIbntaNWEVD7vo62izyYSwKkRQ/EPR0n1Qn2fl_JkvX389_705OmMZsjdZatAYiE-Wr3kA",
-                "width": 37,
-                "height": 36
-              },
-              "large": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/IEPml39MC-IH-qF-zaSOlQ/PiwokfI0EYjsXvi_W9YHCJ_aCwyaUdewmrrUdxhcWB3p8iGTxr7SEbJ_28-u5DJl2jZbbDjy1rUO_hKcLYiLAaFs3xll82ayFro7BAdZITxrLJO9XCJMgbXKwBGboFost5ZxzxjxLWRhvJMipQ4Vjw/biankXd13TH8HhZatx3aGI-dQ7tGp5iuiwLNe4U9qLA",
-                "width": 433,
-                "height": 427
-              },
-              "full": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/FvApwnwm_33fKvEAX-3drQ/c_0K3cK2xh_oZusdZ44jgeTnSJfKyAk9w17t4B5T0o8-2qT6y15KxXsIlKaFu82LwdfMQotRjodDiA-kbo_qc2EoYFxqqpmHalC6MKwzB1PuqIehtwBbcWunfSVbDsMKS6KLe6kocI2u-SX4hB7FJA/3Ftnlm_mqQIOYFZqcegAB4WyEQc9c5ymQP1l3LpidCU",
-                "width": 433,
-                "height": 427
-              }
-            }
-          }
-        ],
         "excluded": false,
         "nicknames": ""
       }
@@ -3508,8 +3051,6 @@
       },
       "meta": {
         "position": "DEF",
-        "dob": null,
-        "profilePhoto": null,
         "excluded": false,
         "nicknames": ""
       }
@@ -3533,22 +3074,22 @@
         "concededExactlyTwoMatches2026": 0,
         "winningCaptain2026": 0,
         "motmCaptain2026": 0,
-        "subs": 5,
-        "caps": 156,
-        "caps2026": 29,
+        "subs": 6,
+        "caps": 155,
+        "caps2026": 28,
         "motm": 9,
         "motm2026": 1,
         "captain": 3,
         "captain2026": 3,
         "playedLast10": 6,
         "ovr": 57,
-        "ovrRawSeason": 131,
+        "ovrRawSeason": 130,
         "ovrPenalty": 0,
-        "ovrCombined": 131,
+        "ovrCombined": 130,
         "fantasyRoleApps": {
           "GK": 0,
           "DEF": 0,
-          "OTHER": 29
+          "OTHER": 28
         },
         "fantasyRoleWins": {
           "GK": 0,
@@ -3566,44 +3107,15 @@
           "L",
           "W",
           "L",
-          "L",
-          "X",
           "X",
           "D",
-          "D"
+          "D",
+          "X",
+          "L"
         ]
       },
       "meta": {
         "position": "MID",
-        "dob": "1979-04-16",
-        "profilePhoto": [
-          {
-            "id": "attMJ7ppApEjfMQZa",
-            "width": 433,
-            "height": 427,
-            "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/q2vqo7i9HqJ77vOIuFwJJw/VQ_RajbM8rqf415TXCB6x1nrVCbZqZtBuBr6ekyaGP9Q-Yhx5WOoq6MKWnfw63p0ziw7o74Gin1ogvOAFsPNNeITPAJ-lWqmp_OWNxBmO4PMMY0ieAqMBzXR0R3IaAEmzv9i7Vg1kC7-XBZK4MygYUGLVX3f880UEfxw5H189v0/EfMIouyb-XYnL3HaMRNfXgBkmhGybed74-_J3KOT2t0",
-            "filename": "Tim_Laws.png",
-            "size": 148257,
-            "type": "image/png",
-            "thumbnails": {
-              "small": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/9msgdbR0X3hSArenEoP8Kw/8GebwrFFqhadai-zz_roLDH_zXEZQ2LjEjndWXsSxJ7euI2gbimgK0yLHZTb3vCW4QpNo4h4Mg-XMelqV6-Q_k46amazplViUqz_Rtv3FkKkMRv_FHqsmFqY82hpA1ZF1f1wAdV02NwSc72h57xCBQ/0kaSfhkfCVykgBwON81MMJrBj8cxb6h0Ncerm16sSqo",
-                "width": 37,
-                "height": 36
-              },
-              "large": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/HuW4cJeIu3jbLr6BEGCvIA/qUXjUlR5bq18AClcddkQXaMCq6gnMs1fb2w2lvhpDZYrZKLLE1S4PrClhsGg-PJhs6wGopJi7wXC4_ysQusOjMtYppxCQWFGgMUKAIElSDt1I-eV66Jo-ta7fQZTgE_EU5fNVE_sNYiy5JIDcDE78A/pdl7_b2SjzRu0XQJ9ASAfHxIOXNDiYWj8g8-ahmXKeQ",
-                "width": 433,
-                "height": 427
-              },
-              "full": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/Kv-Q8DsUJW8QMOHMo8wqLA/K1qLm5sYwpXA5ojXol4EaY4F8kZ8PG-jscBZ8ySSiMjANVJQ0fUutUNw3PbSU2B-nl1HiCNdkfwpAb_gxoD3vVQX5zMey6MHMw9reimrsqlkCSYukeo2x5ezA4P_ETEq3l67fWOanfmGCstsvL7oJQ/nTGC_jrCnxMKi2w1f_iSYr2hePdTkCkKbCE8CgfZ4Gg",
-                "width": 433,
-                "height": 427
-              }
-            }
-          }
-        ],
         "excluded": false,
         "nicknames": ""
       }
@@ -3669,8 +3181,6 @@
       },
       "meta": {
         "position": "FWD",
-        "dob": "1980-11-17",
-        "profilePhoto": null,
         "excluded": false,
         "nicknames": ""
       }
@@ -3736,8 +3246,6 @@
       },
       "meta": {
         "position": null,
-        "dob": null,
-        "profilePhoto": null,
         "excluded": true,
         "nicknames": ""
       }
@@ -3768,7 +3276,7 @@
         "motm2026": 2,
         "captain": 3,
         "captain2026": 3,
-        "playedLast10": 4,
+        "playedLast10": 5,
         "ovr": 100,
         "ovrRawSeason": 171,
         "ovrPenalty": 0,
@@ -3794,44 +3302,15 @@
           "X",
           "L",
           "X",
-          "X",
           "L",
-          "X",
           "MD",
-          "CD"
+          "CD",
+          "L",
+          "X"
         ]
       },
       "meta": {
         "position": "FWD",
-        "dob": "1982-11-07",
-        "profilePhoto": [
-          {
-            "id": "attm8YepdICAAFH8i",
-            "width": 433,
-            "height": 427,
-            "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/uStV5_CDxUBZeionaRL8CQ/OJ3tzF-YDegnwu_Tmu8HlN3T0aoVELLrLtkKXYaagsSxH3B6xK_-PxUVy1AEXPgHYh95DitMKJ166CqrfmMnuazYoL4Twh_UEXdmvdWRwbblsAWC3oywJP34CKPwtt_vaYJfEl9Dho1FgreC8RF1Ns51t0RqIIWCkfEeol7IzAk/Ygz_6DXBsrucj5Z7xkpTvPc5UK9ycpzB8M95k7F4WPo",
-            "filename": "Martin__Younghusband.png",
-            "size": 170978,
-            "type": "image/png",
-            "thumbnails": {
-              "small": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/lOHnpNgvYVKZgSYqyFYRfA/7-7AuhgG7NKuWW25eTBzX-POQqV6wrwvWM1IyT0kxBJ4CM3cHgrPYSe6NMUotdu8mRJ6RIsgD_SEotO0sdE1D5oG7q-J_ymP71MHbmol4P3VCNmF8ZcwfdiIBNwEfU_5sbCKGiK2brmrm2x3SWsvfw/yTion1LZEYMClWq5hq7sbRU7CTyNFomgWQeCeDaikYo",
-                "width": 37,
-                "height": 36
-              },
-              "large": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/UmaWn0YU-VsnTiPdO3gQ2A/MXOTqBSwgNjf4uhFioCQa-gnaNUKe615bQ0Mrn1zOh0VbOJOho8JliQtcQM_DJt8VBKOZ_PbE_pAUJmOEaTdQlC1CWUCtV5cKl0i-MbBTCbV25by9rAJl8Tq73363_n_hLKjfCkhfwTz-QxfA29C9g/-7MIQDn5l-ByMVgaeTouUG3qFNpVPX9ot6wgPCu79FI",
-                "width": 433,
-                "height": 427
-              },
-              "full": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/xBOFAfP-JGJGyYtT-6DxLw/JHkbt-glxpK7WAvIraE_q_KjCbYd6K5N8i_9IQZ4BmlOnXmURY0S7KW-ygAdU2b67LxG5XUsX1nmENsgTe6ZaVg7dk2rrPVZx8-uWPRCjpwzG8YLcIKOEk6nIWnOK9fzmGnaUJE937ik2ilCS7Jmrg/c8yXsecEjElereJs6pAGDWdXqZdWm0S2kWOjKvFAWcU",
-                "width": 433,
-                "height": 427
-              }
-            }
-          }
-        ],
         "excluded": false,
         "nicknames": ""
       }
@@ -3855,22 +3334,22 @@
         "concededExactlyTwoMatches2026": 1,
         "winningCaptain2026": 1,
         "motmCaptain2026": 0,
-        "subs": 6,
-        "caps": 141,
-        "caps2026": 25,
+        "subs": 7,
+        "caps": 140,
+        "caps2026": 24,
         "motm": 4,
         "motm2026": 2,
         "captain": 3,
         "captain2026": 3,
         "playedLast10": 4,
         "ovr": 51,
-        "ovrRawSeason": 84,
+        "ovrRawSeason": 83,
         "ovrPenalty": 0,
-        "ovrCombined": 84,
+        "ovrCombined": 83,
         "fantasyRoleApps": {
           "GK": 0,
           "DEF": 3,
-          "OTHER": 22
+          "OTHER": 21
         },
         "fantasyRoleWins": {
           "GK": 0,
@@ -3889,43 +3368,14 @@
           "W",
           "X",
           "X",
-          "X",
-          "L",
           "CD",
-          "D"
+          "D",
+          "L",
+          "X"
         ]
       },
       "meta": {
         "position": "MID",
-        "dob": "1981-12-08",
-        "profilePhoto": [
-          {
-            "id": "attPMOU98N4LLSFCI",
-            "width": 433,
-            "height": 427,
-            "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/nlaWRoOKKDi4wakvXt2K-w/1anbPH8sLwFjGOvBwpOoskgDkeI8vPl0Hw0fV_Ngpcnfz_pR3kjej2Obmxf03AJT9rQQNh4pmYwvU-pY_ShKAeW_dsK6HflsEdrsmFy_zsf6sPOO5hXC3b81f0haV1KdfWECGmwQg-PP4J-BjwLaPMT-849EKTbawapFxIOquBU/qbwxYeqbc1YGF7mnMIZUVKP1fsdOSP2xTlAhx6GGYtg",
-            "filename": "Sam_Gregory-Smith.png",
-            "size": 171665,
-            "type": "image/png",
-            "thumbnails": {
-              "small": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/0qy1mYzegyWLwaRjFMAQMw/OF5705t3shyhJ_Rdf-CvFsmPX0CtnL1jqwjOG5TejhcaS5SnqXx9eB08XpptkXUovGG-H3zcT3tEPLQ3PZIXn8Xc9ZbEKutM8YVzUfQuuafWGZeZrJzM3XFT3Hp19Y8XVTJDlKmGCGeU0ULxIUsfjQ/FcUk7t-ryD_P4KeyYjFnlI9lXO5wyPueQDyRJjk2H-o",
-                "width": 37,
-                "height": 36
-              },
-              "large": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/tUNf-jCRjewsPymLc7I_FQ/QzR7aIJGss23xKTrZAlekXN6QU7GW2sRPH9a6WQQCPiGQ7s5FHn3jj5NnZvvWc2Bwj_AizUzN_gTfW-iF_-s5QWRhrMW47hvZCdJ8p-iwzzhmMKeEEjF6ni4NWctYuaOEFa3MrFGcOgIIWg_9gkwxg/wnwEvH_9R3NOqzVFPlDHNlDKuF4qzSUcvKGQO8KrSYg",
-                "width": 433,
-                "height": 427
-              },
-              "full": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/RY5hCZdoYWHfwEqc4M-FPw/DoXiNRW5qo40IghZlvWf2iKnCS7PcPDRfyXNG_VfPQg8x7vZ6a6Akr3Hsc2ZO_w64kx0e4YJFKNvIVp0H1OfE1a9-3_ALsryI71LifEJINvwyXK6IqQwGSVqK62Sd4kz6mUbIJlnmQ4DR-ZDofNNsA/G_JlVJNBsIDA2kTu1V_BzFqmFzlOPDPFeNXdFZ34_cY",
-                "width": 433,
-                "height": 427
-              }
-            }
-          }
-        ],
         "excluded": false,
         "nicknames": "sgs"
       }
@@ -3991,8 +3441,6 @@
       },
       "meta": {
         "position": null,
-        "dob": null,
-        "profilePhoto": null,
         "excluded": true,
         "nicknames": ""
       }
@@ -4012,7 +3460,7 @@
         "otfs": 0,
         "honourableMentions": 1,
         "conceded2026": 73,
-        "concededExactlyOneMatches2026": 6,
+        "concededExactlyOneMatches2026": 5,
         "concededExactlyTwoMatches2026": 7,
         "winningCaptain2026": 0,
         "motmCaptain2026": 0,
@@ -4023,11 +3471,11 @@
         "motm2026": 1,
         "captain": 3,
         "captain2026": 3,
-        "playedLast10": 2,
-        "ovr": 67,
-        "ovrRawSeason": 112,
+        "playedLast10": 3,
+        "ovr": 65,
+        "ovrRawSeason": 109,
         "ovrPenalty": 0,
-        "ovrCombined": 112,
+        "ovrCombined": 109,
         "fantasyRoleApps": {
           "GK": 24,
           "DEF": 0,
@@ -4048,45 +3496,16 @@
           "X",
           "X",
           "X",
-          "X",
           "L",
           "X",
-          "X",
           "D",
-          "X"
+          "X",
+          "X",
+          "W"
         ]
       },
       "meta": {
         "position": "GK",
-        "dob": "1977-12-11",
-        "profilePhoto": [
-          {
-            "id": "att5QyaDMdyFMWygu",
-            "width": 433,
-            "height": 427,
-            "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/Vi0en_BrhH8KVYnC6LqjtQ/g3DCcdmNTQ3sf7kIvftmo0IcGiMCPmfTBAtfQxThv59dBsArtXww-yIpZ_0JcnAHk7BVcgOCQ4ONgLaJ81QT-x9lbSpkwWfI7EUjBbi5KDUmuaAbvUWJrjMroGQXgzzRkhX5P-CNDwMzbxbF2BoWSr9Q89__9uuMtPnGobXVRv8/U3iLgsZOnYPbmA0REWv4NeIF8zBuo0FHCcnFj6o2Kdc",
-            "filename": "Mark_Blake.png",
-            "size": 197692,
-            "type": "image/png",
-            "thumbnails": {
-              "small": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/JuSQr7DFsiuLKyPosKTXmw/B2yqEG5z6o9YVl6R3H_DdHE8ey9M4NVAWRdZzMb9i7v8yIBJjm8VRCutNvQiC3DRjQkYFbE78SoL4jxQXXyiwy_ACv1WY5XcFBoyfJDTbJmuYPc5OkUNyyn71X3ltc871BDIDK-LmRnmDtOS9rjuEA/Xu29-ZqYG5BJHWKNcLLO1EjQ8mcgSiFYt12mg5PgxZo",
-                "width": 37,
-                "height": 36
-              },
-              "large": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/IWzN3u_Gm3LiVnEAzoICBg/HIZHOi9SDMaiLRd6PZtZVHtrowBODew5gU4YC54eIXN_C-_GIGl5OcSbIanTUR6yBgX37OGk73KudBAlLn97BRQlAU9R9_kX0fnRsvh635ohrDKLWp-MqqhGQJCMHvnKJvlK_u9M8QjRPQOE32O7Sw/tYeh1J9ItgWSuyX4_Xsgxk_uHwqVl_TRVepWGxp3qY0",
-                "width": 433,
-                "height": 427
-              },
-              "full": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/myb66lhud6ftvClLydG6rg/BPZdS44HCc8cde8KB_Jy6957SCXkWPzcxmhkQA6hlXKdxL9caxS0R4JDeOvVuvsyHvtKrbJ7f4TzG2rPPDxF0U0PsN2lE5FD-nt2esIJpKqUkUP5Km0qfXlJok5wYoORQ_-6r4zV9xptuGc1IupBuA/RNYA0oRb6Rh2dZ7tbfQP62y9R3cTKuHHShHbsdQb_2Q",
-                "width": 433,
-                "height": 427
-              }
-            }
-          }
-        ],
         "excluded": false,
         "nicknames": "cat"
       }
@@ -4152,35 +3571,6 @@
       },
       "meta": {
         "position": "GK",
-        "dob": "2000-11-08",
-        "profilePhoto": [
-          {
-            "id": "attQJemLm5CclBdBd",
-            "width": 433,
-            "height": 427,
-            "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/v1FZixL29AaJFl2M9Le4kw/L92-7RAN20yH8cVmusiQ7bHLwVffaJepif-ZrdH-QqmXh2FJcRavSWmrosHECnP70P6s0MIkciU8cXmL3hkCVg8w0pZbqZOH1SadxTAa5RMcx_Q39K_Wcae4YIgAwMB07n3SW0rMQ9DdVlweWSKx_Evyi22lq_YFA-DTYQug9_A/u0Olx3RAZAR5bW1GlbYRsU7iYBDJyWe_UxgQIZUMuKI",
-            "filename": "Will_Stacey.png",
-            "size": 189258,
-            "type": "image/png",
-            "thumbnails": {
-              "small": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/i3ypFUph61PFCf7TIi9ktQ/cfeTtuLe18VgiA_g6XzjDyiHo7A927I58xmu6-R2xraxRlQNqhYaog4W8ny0KeOXHZnTwXCEJzTmEUtFkTBv91Qswp5SkWuqJFf5HdJEHCxhCEUHejhg0JegYLzGGIFF5IdoTsKOxFpKnbEpjhXUoA/tMZMCd-UcwIT_JuGGukOhYFhBAyugIVJd_ZbFrqpLhg",
-                "width": 37,
-                "height": 36
-              },
-              "large": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/6XZxvSCLGurvrZTUzF81rg/K5rMmVl1RPvKsoe2GJ97olK5PXT_bt79xMWmDgmZhd0xKrq2zuZlAsZe211XB7zLkuHG6NPSxV97Y4iaQBBgyOLv2vBo0amS1F4UAYAtDrH7yUYhJdZb7iahqQR8ppxcdJ2NEXetIdHDiT_XHSlrqw/iXtuYXYekGgkTr7nFM1rJFVjFmUp-iQrkFVg5EOtAB0",
-                "width": 433,
-                "height": 427
-              },
-              "full": {
-                "url": "https://v5.airtableusercontent.com/v3/u/59/59/1795809600000/haJbzXIeT3qP-DEhQNC0gg/7qaT6kZ_QavX_sD6FPHP7TSE6CYfIm0AYDL5DRZCQToIYgi8biFdM6BsBDfUaVLN0aaSjMPUm1pkMHnNCTlqh1vHsDD4G9Rye226XRT5mj1CqKcHi9b4NjABLdaHYRanr75yc2hIYgRYoXyjQyN_Ew/pyCfImLukKOJf552ByygJb1nyci-o2QlaV9VRBS6i2Q",
-                "width": 433,
-                "height": 427
-              }
-            }
-          }
-        ],
         "excluded": false,
         "nicknames": ""
       }
@@ -4246,9 +3636,72 @@
       },
       "meta": {
         "position": null,
-        "dob": null,
-        "profilePhoto": null,
         "excluded": true,
+        "nicknames": ""
+      }
+    },
+    "recvqbXFrmcyzznpQ": {
+      "id": "recvqbXFrmcyzznpQ",
+      "name": "sam w",
+      "stats": {
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "goals": 0,
+        "assists": 0,
+        "ogs": 0,
+        "cleanSheets": 0,
+        "gkCleanSheets": 0,
+        "otfs": 0,
+        "honourableMentions": 0,
+        "conceded2026": 0,
+        "concededExactlyOneMatches2026": 0,
+        "concededExactlyTwoMatches2026": 0,
+        "winningCaptain2026": 0,
+        "motmCaptain2026": 0,
+        "subs": 0,
+        "caps": 0,
+        "caps2026": 0,
+        "motm": 0,
+        "motm2026": 0,
+        "captain": 0,
+        "captain2026": 0,
+        "playedLast10": 0,
+        "ovr": 0,
+        "ovrRawSeason": 0,
+        "ovrPenalty": 12,
+        "ovrCombined": -12,
+        "fantasyRoleApps": {
+          "GK": 0,
+          "DEF": 0,
+          "OTHER": 0
+        },
+        "fantasyRoleWins": {
+          "GK": 0,
+          "DEF": 0,
+          "OTHER": 0
+        },
+        "fantasyRoleGoals": {
+          "GK": 0,
+          "DEF": 0,
+          "OTHER": 0
+        },
+        "form": [
+          "X",
+          "X",
+          "X",
+          "X",
+          "X",
+          "X",
+          "X",
+          "X",
+          "X",
+          "X"
+        ]
+      },
+      "meta": {
+        "position": null,
+        "excluded": false,
         "nicknames": ""
       }
     },
@@ -4271,22 +3724,22 @@
         "concededExactlyTwoMatches2026": 0,
         "winningCaptain2026": 1,
         "motmCaptain2026": 0,
-        "subs": -5,
-        "caps": 46,
-        "caps2026": 34,
+        "subs": -4,
+        "caps": 45,
+        "caps2026": 33,
         "motm": 4,
         "motm2026": 4,
         "captain": 3,
         "captain2026": 3,
         "playedLast10": 8,
-        "ovr": 59,
-        "ovrRawSeason": 135,
+        "ovr": 58,
+        "ovrRawSeason": 134,
         "ovrPenalty": 0,
-        "ovrCombined": 135,
+        "ovrCombined": 134,
         "fantasyRoleApps": {
           "GK": 0,
           "DEF": 1,
-          "OTHER": 33
+          "OTHER": 32
         },
         "fantasyRoleWins": {
           "GK": 0,
@@ -4303,18 +3756,16 @@
           "W",
           "MW",
           "W",
-          "L",
           "CL",
           "X",
-          "X",
           "D",
-          "D"
+          "D",
+          "L",
+          "X"
         ]
       },
       "meta": {
         "position": "MID",
-        "dob": "1984-05-21",
-        "profilePhoto": null,
         "excluded": false,
         "nicknames": "crofty 2"
       }
@@ -6049,40 +5500,6 @@
       "countsForStats": true
     },
     {
-      "id": "receruVBclxBXrttp",
-      "name": "39",
-      "date": "2026-10-29",
-      "playersPink": [
-        "rec3m0f9cBSdbwGS0",
-        "recZQatZMbQJXGsWy",
-        "recZauOLb3ET9m9Ix",
-        "recx98b2sy6pbRyEt",
-        "rec3IB6CNEMmwNykE"
-      ],
-      "playersBlue": [
-        "recG662mRw9nTfmcU",
-        "reckG9bP68ANrvc3p",
-        "recXENjRMi0GTUi6y",
-        "rechz0vtrzI4YNLt6"
-      ],
-      "pinkDefs": [],
-      "blueDefs": [],
-      "pinkGKId": null,
-      "blueGKId": null,
-      "pinkCS": [],
-      "blueCS": [],
-      "pinkGoals": 0,
-      "blueGoals": 0,
-      "winningTeam": null,
-      "motmIds": [],
-      "honourableMentionIds": [],
-      "captainPinkId": null,
-      "captainBlueId": null,
-      "otfIds": [],
-      "notes": "indoor game, no stats",
-      "countsForStats": true
-    },
-    {
       "id": "recMfu96YisXMvXOx",
       "name": "38",
       "date": "2026-10-22",
@@ -6187,41 +5604,6 @@
         "rec1NVl8RI5HIZxU0"
       ],
       "notes": null,
-      "countsForStats": true
-    },
-    {
-      "id": "recMSNDMUsL5wUge9",
-      "name": "36",
-      "date": "2026-10-01",
-      "playersPink": [
-        "rechz0vtrzI4YNLt6",
-        "recj9rbJP1c0qJEYo",
-        "recXENjRMi0GTUi6y",
-        "recIdELSTlyGX9YNX",
-        "recnZCa2uj1fenN4y",
-        "recfZUeAUzKcMAziC"
-      ],
-      "playersBlue": [
-        "rec3IB6CNEMmwNykE",
-        "recTyiy2Eu2vZqKkx",
-        "rec7UewFBTISFASsD",
-        "rec8nYCRFDSNo6RhB"
-      ],
-      "pinkDefs": [],
-      "blueDefs": [],
-      "pinkGKId": null,
-      "blueGKId": null,
-      "pinkCS": [],
-      "blueCS": [],
-      "pinkGoals": 0,
-      "blueGoals": 0,
-      "winningTeam": null,
-      "motmIds": [],
-      "honourableMentionIds": [],
-      "captainPinkId": "rechz0vtrzI4YNLt6",
-      "captainBlueId": "rec3IB6CNEMmwNykE",
-      "otfIds": [],
-      "notes": "indoor game, no stats\n",
       "countsForStats": true
     },
     {
@@ -6474,9 +5856,7 @@
         "rechPSwQq3TluwcPa",
         "rec3m0f9cBSdbwGS0"
       ],
-      "pinkDefs": [
-        "recQYOmJTyCjaOdqk"
-      ],
+      "pinkDefs": [],
       "blueDefs": [
         "recG662mRw9nTfmcU",
         "rec7UewFBTISFASsD"
@@ -6854,12 +6234,12 @@
         "recfZUeAUzKcMAziC"
       ],
       "pinkDefs": [
-        "rec3IB6CNEMmwNykE",
-        "recQYOmJTyCjaOdqk"
-      ],
-      "blueDefs": [
         "recG662mRw9nTfmcU",
         "recZauOLb3ET9m9Ix"
+      ],
+      "blueDefs": [
+        "rec3IB6CNEMmwNykE",
+        "recQYOmJTyCjaOdqk"
       ],
       "pinkGKId": "rect8nIhrhsGH3mPK",
       "blueGKId": null,
@@ -7350,8 +6730,8 @@
         "recZauOLb3ET9m9Ix",
         "recQYOmJTyCjaOdqk"
       ],
-      "pinkGKId": null,
-      "blueGKId": "rect8nIhrhsGH3mPK",
+      "pinkGKId": "rect8nIhrhsGH3mPK",
+      "blueGKId": null,
       "pinkCS": [],
       "blueCS": [],
       "pinkGoals": 1,
@@ -8016,8 +7396,8 @@
         "recG662mRw9nTfmcU"
       ],
       "pinkDefs": [
-        "recG662mRw9nTfmcU",
-        "rec7UewFBTISFASsD"
+        "rec7UewFBTISFASsD",
+        "rec3IB6CNEMmwNykE"
       ],
       "blueDefs": [
         "recZauOLb3ET9m9Ix",
@@ -8914,18 +8294,18 @@
       "gaPerMatch": 1
     },
     {
-      "playerId1": "rec7UewFBTISFASsD",
-      "playerId2": "recG662mRw9nTfmcU",
-      "matches": 3,
-      "goalsAgainst": 5,
-      "gaPerMatch": 1.6666666666666667
-    },
-    {
       "playerId1": "recG662mRw9nTfmcU",
       "playerId2": "recQYOmJTyCjaOdqk",
       "matches": 4,
       "goalsAgainst": 7,
       "gaPerMatch": 1.75
+    },
+    {
+      "playerId1": "rec7UewFBTISFASsD",
+      "playerId2": "recG662mRw9nTfmcU",
+      "matches": 2,
+      "goalsAgainst": 4,
+      "gaPerMatch": 2
     },
     {
       "playerId1": "rec7UewFBTISFASsD",
@@ -8984,11 +8364,25 @@
       "gaPerMatch": 2.25
     },
     {
+      "playerId1": "rec3IB6CNEMmwNykE",
+      "playerId2": "rec7UewFBTISFASsD",
+      "matches": 3,
+      "goalsAgainst": 7,
+      "gaPerMatch": 2.3333333333333335
+    },
+    {
       "playerId1": "recQYOmJTyCjaOdqk",
       "playerId2": "recZIZ8WBcb1IyqoS",
       "matches": 3,
       "goalsAgainst": 7,
       "gaPerMatch": 2.3333333333333335
+    },
+    {
+      "playerId1": "rec3IB6CNEMmwNykE",
+      "playerId2": "recQYOmJTyCjaOdqk",
+      "matches": 2,
+      "goalsAgainst": 5,
+      "gaPerMatch": 2.5
     },
     {
       "playerId1": "rec7UewFBTISFASsD",
@@ -9012,13 +8406,6 @@
       "gaPerMatch": 2.75
     },
     {
-      "playerId1": "recG662mRw9nTfmcU",
-      "playerId2": "recZauOLb3ET9m9Ix",
-      "matches": 9,
-      "goalsAgainst": 25,
-      "gaPerMatch": 2.7777777777777777
-    },
-    {
       "playerId1": "recZIZ8WBcb1IyqoS",
       "playerId2": "recZauOLb3ET9m9Ix",
       "matches": 4,
@@ -9033,10 +8420,10 @@
       "gaPerMatch": 3
     },
     {
-      "playerId1": "rec3IB6CNEMmwNykE",
-      "playerId2": "rec7UewFBTISFASsD",
-      "matches": 2,
-      "goalsAgainst": 6,
+      "playerId1": "recG662mRw9nTfmcU",
+      "playerId2": "recZauOLb3ET9m9Ix",
+      "matches": 9,
+      "goalsAgainst": 27,
       "gaPerMatch": 3
     },
     {
@@ -9073,13 +8460,6 @@
       "matches": 1,
       "goalsAgainst": 3,
       "gaPerMatch": 3
-    },
-    {
-      "playerId1": "rec3IB6CNEMmwNykE",
-      "playerId2": "recQYOmJTyCjaOdqk",
-      "matches": 2,
-      "goalsAgainst": 7,
-      "gaPerMatch": 3.5
     },
     {
       "playerId1": "rec3IB6CNEMmwNykE",
@@ -9188,15 +8568,6 @@
     },
     {
       "playerIds": [
-        "rec7UewFBTISFASsD",
-        "recG662mRw9nTfmcU"
-      ],
-      "matches": 1,
-      "goalsAgainst": 1,
-      "gaPerMatch": 1
-    },
-    {
-      "playerIds": [
         "recG662mRw9nTfmcU",
         "recZQatZMbQJXGsWy",
         "rect8nIhrhsGH3mPK"
@@ -9237,8 +8608,9 @@
     },
     {
       "playerIds": [
-        "rec3IB6CNEMmwNykE",
-        "recQYOmJTyCjaOdqk"
+        "recZIZ8WBcb1IyqoS",
+        "recZauOLb3ET9m9Ix",
+        "rect8nIhrhsGH3mPK"
       ],
       "matches": 1,
       "goalsAgainst": 2,
@@ -9246,12 +8618,11 @@
     },
     {
       "playerIds": [
-        "recZIZ8WBcb1IyqoS",
-        "recZauOLb3ET9m9Ix",
-        "rect8nIhrhsGH3mPK"
+        "recQYOmJTyCjaOdqk",
+        "recZauOLb3ET9m9Ix"
       ],
-      "matches": 1,
-      "goalsAgainst": 2,
+      "matches": 5,
+      "goalsAgainst": 10,
       "gaPerMatch": 2
     },
     {
@@ -9295,15 +8666,6 @@
       "playerIds": [
         "recQYOmJTyCjaOdqk",
         "recZIZ8WBcb1IyqoS"
-      ],
-      "matches": 1,
-      "goalsAgainst": 2,
-      "gaPerMatch": 2
-    },
-    {
-      "playerIds": [
-        "recIdELSTlyGX9YNX",
-        "recQYOmJTyCjaOdqk"
       ],
       "matches": 1,
       "goalsAgainst": 2,
@@ -9400,15 +8762,6 @@
     },
     {
       "playerIds": [
-        "recQYOmJTyCjaOdqk",
-        "recZauOLb3ET9m9Ix"
-      ],
-      "matches": 4,
-      "goalsAgainst": 9,
-      "gaPerMatch": 2.25
-    },
-    {
-      "playerIds": [
         "rec3IB6CNEMmwNykE",
         "recZIZ8WBcb1IyqoS"
       ],
@@ -9427,19 +8780,8 @@
     },
     {
       "playerIds": [
-        "recQYOmJTyCjaOdqk",
-        "recZauOLb3ET9m9Ix",
-        "rect8nIhrhsGH3mPK"
-      ],
-      "matches": 2,
-      "goalsAgainst": 5,
-      "gaPerMatch": 2.5
-    },
-    {
-      "playerIds": [
-        "recG662mRw9nTfmcU",
-        "recZauOLb3ET9m9Ix",
-        "rect8nIhrhsGH3mPK"
+        "rec3IB6CNEMmwNykE",
+        "recQYOmJTyCjaOdqk"
       ],
       "matches": 2,
       "goalsAgainst": 5,
@@ -9527,9 +8869,28 @@
         "recG662mRw9nTfmcU",
         "recZauOLb3ET9m9Ix"
       ],
-      "matches": 6,
-      "goalsAgainst": 19,
-      "gaPerMatch": 3.1666666666666665
+      "matches": 5,
+      "goalsAgainst": 16,
+      "gaPerMatch": 3.2
+    },
+    {
+      "playerIds": [
+        "recG662mRw9nTfmcU",
+        "recZauOLb3ET9m9Ix",
+        "rect8nIhrhsGH3mPK"
+      ],
+      "matches": 3,
+      "goalsAgainst": 10,
+      "gaPerMatch": 3.3333333333333335
+    },
+    {
+      "playerIds": [
+        "rec3IB6CNEMmwNykE",
+        "rec7UewFBTISFASsD"
+      ],
+      "matches": 2,
+      "goalsAgainst": 7,
+      "gaPerMatch": 3.5
     },
     {
       "playerIds": [
@@ -9540,6 +8901,16 @@
       "matches": 2,
       "goalsAgainst": 7,
       "gaPerMatch": 3.5
+    },
+    {
+      "playerIds": [
+        "recQYOmJTyCjaOdqk",
+        "recZauOLb3ET9m9Ix",
+        "rect8nIhrhsGH3mPK"
+      ],
+      "matches": 1,
+      "goalsAgainst": 4,
+      "gaPerMatch": 4
     },
     {
       "playerIds": [
@@ -9585,16 +8956,6 @@
     {
       "playerIds": [
         "rec3IB6CNEMmwNykE",
-        "recQYOmJTyCjaOdqk",
-        "rect8nIhrhsGH3mPK"
-      ],
-      "matches": 1,
-      "goalsAgainst": 5,
-      "gaPerMatch": 5
-    },
-    {
-      "playerIds": [
-        "rec3IB6CNEMmwNykE",
         "recZauOLb3ET9m9Ix"
       ],
       "matches": 3,
@@ -9604,16 +8965,8 @@
     {
       "playerIds": [
         "rec1NVl8RI5HIZxU0",
-        "recXENjRMi0GTUi6y"
-      ],
-      "matches": 1,
-      "goalsAgainst": 6,
-      "gaPerMatch": 6
-    },
-    {
-      "playerIds": [
-        "rec3IB6CNEMmwNykE",
-        "rec7UewFBTISFASsD"
+        "recXENjRMi0GTUi6y",
+        "rect8nIhrhsGH3mPK"
       ],
       "matches": 1,
       "goalsAgainst": 6,
@@ -12681,10 +12034,10 @@
     }
   ],
   "meta": {
-    "generatedAt": "2026-11-27T17:56:36.279Z",
+    "generatedAt": "2026-12-01T13:47:24.364Z",
     "year": 2026,
-    "matchesInYear": 43,
-    "matchesCountForStatsInYear": 43,
+    "matchesInYear": 41,
+    "matchesCountForStatsInYear": 41,
     "matchesNonStatInYear": 0,
     "goalsIncluded": 215,
     "subsTransactionsIncluded": 132

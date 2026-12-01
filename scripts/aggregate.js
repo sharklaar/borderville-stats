@@ -20,8 +20,6 @@ const FIELDS = {
   STARTING_SUBS: "Starting Subs",
   SUBS_ADDED: "Subs Added", // NOTE: legacy field in Players (now derived from Subs table)
   POSITION: "Position",
-  DOB: "Date of Birth",
-  PROFILE_PHOTO: "Profile Photo",
   EXCLUDED: "Excluded", // NEW
   NICKNAMES: "Nicknames",
 
@@ -267,9 +265,15 @@ function formCodeForPlayerInMatch(playerId, m) {
 
 async function main() {
   console.log("Starting aggregate.js…", process.cwd());
-  const { token, baseId } = getConfig();
+  const localIndex = process.argv.indexOf("--local-records");
+  const outputIndex = process.argv.indexOf("--output");
+  if (localIndex !== -1 && (!process.argv[localIndex + 1] || outputIndex === -1 || !process.argv[outputIndex + 1])) {
+    throw new Error("Local aggregation requires --local-records <file> and --output <file>.");
+  }
+  const local = localIndex === -1 ? null : JSON.parse(fs.readFileSync(process.argv[localIndex + 1], "utf8"));
+  const { token, baseId } = local ? {} : getConfig();
 
-  const [playersRaw, matchesRaw, goalsRaw, subsRaw] = await Promise.all([
+  const [playersRaw, matchesRaw, goalsRaw, subsRaw] = local ? [local.players, local.matches, local.goals, local.payments] : await Promise.all([
     fetchAllRecords({ baseId, tableId: TABLES.PLAYERS, token }),
     fetchAllRecords({ baseId, tableId: TABLES.MATCHES, token }),
     fetchAllRecords({ baseId, tableId: TABLES.GOALS, token }),
@@ -318,8 +322,6 @@ async function main() {
       // ✅ Changed: derive from Subs transactions table instead of Players field
       subsAdded: subsAddedByPlayerId[r.id] || 0,
       position: f[FIELDS.POSITION] || null,
-      dob: f[FIELDS.DOB] || null,
-      profilePhoto: f[FIELDS.PROFILE_PHOTO] || null,
       nicknames: f[FIELDS.NICKNAMES] || "",
       excluded: Boolean(f[FIELDS.EXCLUDED]),
     };
@@ -334,8 +336,6 @@ async function main() {
 
     o.meta = {
       position: p.position,
-      dob: p.dob,
-      profilePhoto: p.profilePhoto,
       excluded: p.excluded,
       nicknames: p.nicknames,
     };
@@ -783,6 +783,8 @@ for (const [pid, p] of Object.entries(outPlayers)) {
     const act = a.createdTime || "";
     const bct = b.createdTime || "";
     if (act !== bct) return act.localeCompare(bct); // ascending createdTime
+    // CSV exports lack creation timestamps; payment numbers give a stable fallback.
+    if (!act && !bct && a.rowId !== b.rowId) return a.rowId - b.rowId;
     return (a.id || "").localeCompare(b.id || "");
   });
 
@@ -809,7 +811,7 @@ for (const [pid, p] of Object.entries(outPlayers)) {
   // ----------------------------
   // Output
   // ----------------------------
-  const outPath = path.join(process.cwd(), "data", "aggregated.json");
+  const outPath = outputIndex !== -1 ? path.resolve(process.argv[outputIndex + 1]) : path.join(process.cwd(), "data", "aggregated.json");
 
   const defensivePartnerships = Object.entries(defensivePartnershipCounts)
     .map(([key, count]) => {

@@ -2,7 +2,6 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const cp = require('node:child_process');
 const c = vm.createContext({});
 vm.runInContext(fs.readFileSync('scripts/fpl-scoring.js', 'utf8'), c);
 vm.runInContext(fs.readFileSync('scripts/leaderboards.js', 'utf8').replace(/main\(\);\s*$/, ''), c);
@@ -29,10 +28,53 @@ test('forms duos in trios and excludes keepers, duplicate defenders and non-stat
   assert.ok(rows.every(r=>r.games===1 && r.points===18 && !r.ids.includes('g')));
 });
 
-test('shared scorer preserves all existing FPL totals', () => {
-  const original = cp.execFileSync('git',['show','HEAD:scripts/fpl-view.js'],{encoding:'utf8'});
-  const old = vm.createContext({});
-  vm.runInContext(original.slice(0,original.indexOf('function renderSummary')), old);
-  const data = JSON.parse(fs.readFileSync('data/aggregated.json','utf8'));
-  assert.equal(JSON.stringify(c.buildFplTable(data)), JSON.stringify(old.buildFplTable(data)));
+test('shared scorer applies match roles, results and events to player totals', () => {
+  const data = {
+    players: {
+      keeper: { name: 'Keeper', meta: { position: 'FWD' } },
+      defender: { name: 'Defender' },
+      forward: { name: 'Forward', meta: { position: 'DEF' } },
+      opponent: { name: 'Opponent' },
+      excluded: { name: 'Excluded', meta: { excluded: true } },
+      absent: { name: 'Absent' },
+    },
+    matches: [
+      { id: 'played', playersPink: ['keeper', 'defender', 'forward', 'excluded'],
+        playersBlue: ['opponent'], pinkGKId: 'keeper', pinkDefs: ['defender'],
+        blueDefs: ['opponent'], pinkGoals: 2, blueGoals: 0, winningTeam: 'PINK',
+        captainPinkId: 'defender', motmIds: ['defender'], otfIds: ['defender'] },
+      { id: 'friendly', countsForStats: false, playersPink: ['forward'], playersBlue: ['opponent'],
+        pinkGoals: 5, blueGoals: 0, winningTeam: 'PINK', motmIds: ['forward'] },
+    ],
+    goals: [
+      { matchId: 'played', scorerId: 'keeper' },
+      { matchId: 'played', scorerId: 'defender', assistId: 'forward' },
+      { matchId: 'played', scorerId: 'forward' },
+      { matchId: 'played', scorerId: 'opponent', isOwnGoal: true },
+      { matchId: 'friendly', scorerId: 'forward' },
+    ],
+  };
+  const rows = c.buildFplTable(data);
+  assert.deepEqual(Array.from(rows, row => row.id), ['keeper', 'defender', 'forward', 'opponent']);
+  const byId = Object.fromEntries(Array.from(rows, row => [row.id, row]));
+  // Keeper: appearance 1 + win 5 + clean sheet 6 + goalkeeper goal 10.
+  assert.equal(byId.keeper.total, 22);
+  // Defender: appearance 1 + win 5 + clean sheet 6 + goal 6 + MOTM 3 + captain 1 - OTF 1.
+  assert.equal(byId.defender.total, 21);
+  assert.equal(byId.defender.captainMotm, 1);
+  // Forward: appearance 1 + win 3 + goal 4 + assist 3; the friendly does not count.
+  assert.equal(byId.forward.total, 11);
+  assert.equal(byId.forward.apps, 1);
+  // Opponent: appearance 1 + conceded two 2 - own goal 2.
+  assert.equal(byId.opponent.total, 1);
+  assert.equal(byId.opponent.concede2, 1);
+  assert.equal(byId.opponent.og, 1);
+});
+
+test('shared scorer awards defensive points for conceding one in a draw', () => {
+  const data = { players: { a: { name: 'A' }, b: { name: 'B' } },
+    matches: [{ id: 'draw', playersPink: ['a'], playersBlue: ['b'], pinkDefs: ['a'], blueGKId: 'b', pinkGoals: 1, blueGoals: 1 }], goals: [] };
+  const rows = c.buildFplTable(data);
+  assert.deepEqual(Array.from(rows, row => [row.id, row.total, row.concede1, row.wins]),
+    [['a', 4, 1, 0], ['b', 4, 1, 0]]);
 });

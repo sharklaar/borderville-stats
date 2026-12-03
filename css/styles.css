@@ -2138,11 +2138,33 @@ body { scroll-padding-top: 60px; } /* helps anchor links etc */
 
 /* The fixture link is revealed only when a fixture is available. */
 #fixture-link[hidden] { display: none; }
-.upcoming-fixture[hidden] { display: none; }
-.upcoming-fixture { margin: 24px 0; }
-.fixture-sheets { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.fixture-sheet { border-radius: 12px; padding: 16px; color: #19233a; }
-.fixture-sheet--pink { background: #f5cade; }
-.fixture-sheet--blue { background: #c6e1fa; }
-.fixture-sheet h3 { margin: 0 0 10px; }
-.fixture-sheet ul { margin: 0; padding-left: 20px; }
+.fixture-modal {
+  width: min(760px, calc(100% - 32px)); max-height: min(90vh, 900px);
+  padding: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 22px;
+  background: #111b2d; color: #f7f8fd; box-shadow: 0 24px 80px rgba(0,0,0,.55);
+}
+.fixture-modal::backdrop { background: rgba(3,8,18,.82); backdrop-filter: blur(5px); }
+.fixture-modal__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 28px 30px 22px; }
+.fixture-modal__eyebrow { margin: 0 0 8px; color: #f297c0; font-size: .72rem; font-weight: 800; letter-spacing: .14em; }
+.fixture-modal__header h2 { margin: 0; font-size: clamp(1.65rem, 5vw, 2.35rem); line-height: 1.1; }
+.fixture-modal__date { margin: 8px 0 0; color: #b8c4d7; }
+.fixture-modal__close { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid #586478; border-radius: 50%; color: white; background: #273449; font-size: 1.7rem; line-height: 1; cursor: pointer; }
+.fixture-modal__close:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.fixture-modal__teams { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; padding: 0 30px; }
+.fixture-modal__team { min-width: 0; padding: 18px; border-radius: 16px; color: #15233a; }
+.fixture-modal__team--pink { background: linear-gradient(145deg, #fbd9e9, #efb8d3); }
+.fixture-modal__team--blue { background: linear-gradient(145deg, #d8ecff, #b2d6f5); }
+.fixture-modal__team h3 { margin: 0 0 14px; font-size: 1.25rem; }
+.fixture-modal__team ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+.fixture-modal__team li { display: flex; align-items: center; gap: 9px; min-width: 0; font-size: .92rem; font-weight: 700; }
+.fixture-modal__team li > span:nth-child(2) { overflow-wrap: anywhere; }
+.fixture-modal__photo { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 50%; object-fit: cover; object-position: top; background: rgba(255,255,255,.55); border: 2px solid rgba(255,255,255,.8); }
+.fixture-modal__captain { display: inline-grid; place-items: center; flex: 0 0 19px; height: 19px; border-radius: 50%; background: #18263a; color: white; font-size: .65rem; }
+.fixture-modal__footer { margin: 0; padding: 20px 30px 26px; color: #aab8cc; font-size: .85rem; text-align: center; }
+@media (max-width: 480px) {
+  .fixture-modal__header { padding: 22px 18px 18px; }
+  .fixture-modal__teams { padding: 0 12px; gap: 8px; }
+  .fixture-modal__team { padding: 12px 9px; }
+  .fixture-modal__team li { font-size: .78rem; gap: 6px; }
+  .fixture-modal__photo { width: 30px; height: 30px; flex-basis: 30px; }
+}

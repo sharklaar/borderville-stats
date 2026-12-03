@@ -37,22 +37,14 @@
 </header>
 
 <main class="container">
-  <section id="upcoming-fixture" class="upcoming-fixture" hidden aria-live="polite"></section>
-
-    <a class="tournoi-cta" href="tournoi.html">
-    <div class="tournoi-cta__eyebrow">26 NOVEMBER 2026 · 21:00</div>
-
-    <div class="tournoi-cta__main">
-      <div>
-        <div class="tournoi-cta__title">Le Tournoi de Borderville</div>
-        <div class="tournoi-cta__subtitle">
-          4 teams · 2 pitches · 20 minute games · one inaugural champion
-        </div>
-      </div>
-
-      <div class="tournoi-cta__arrow" aria-hidden="true">→</div>
+  <dialog id="upcoming-fixture" class="fixture-modal" aria-labelledby="fixture-modal-title" aria-describedby="fixture-modal-date">
+    <div class="fixture-modal__header">
+      <div><p class="fixture-modal__eyebrow">BORDERVILLE · MATCH DAY</p><h2 id="fixture-modal-title">The teams are in</h2><p id="fixture-modal-date" class="fixture-modal__date"></p></div>
+      <button type="button" class="fixture-modal__close" aria-label="Close fixture">×</button>
     </div>
-  </a>
+    <div class="fixture-modal__teams" id="fixture-modal-teams"></div>
+    <p class="fixture-modal__footer">See you on the pitch <span aria-hidden="true">⚽</span></p>
+  </dialog>
 
   <a class="tournoi-cta" id="fixture-link" href="fixture.html" hidden>
     <div class="tournoi-cta__eyebrow">NEXT MATCH</div>

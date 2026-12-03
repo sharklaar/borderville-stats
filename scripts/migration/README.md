@@ -76,3 +76,45 @@ Open http://127.0.0.1:8765/ in a browser and stop the server with Ctrl+C.
 The copy is static: it uses generated data from the local database, but does not
 read the database live. Changes require regenerating the data and preview in
 new output paths. It does not implement the admin Worker or predictions.
+
+## Prepare a D1 test import
+
+```sh
+python3 scripts/migration/prepare_d1_import.py migration-data/staging-04.sqlite3 \
+  --output migration-data/d1-test-import-01.sql
+```
+
+Use a new output filename each time. The generated file contains the data and
+must remain private. It includes the initial schema followed by inserts, and is
+intended only for a **new, empty test database**. The generator checks integrity,
+foreign keys, and every row by importing into an in-memory SQLite database. This
+is not a D1 integration test. It does not sync subsequent Airtable changes and
+must not be rerun against an existing or live database. IDs in the imported
+snapshot must be kept unchanged on later edits or imports.
+
+The schema is a staging design: it retains source fields as JSON and explicit
+relationships, and has not yet been validated against the actual D1 service or
+connected to the site. Do not switch production to it until input/editing,
+reconciliation, backups, stable IDs and the cutover process are ready.
+
+## Compare data from a remote D1 test database
+
+With Wrangler installed and logged in, generate a new comparison file:
+
+```sh
+python3 scripts/migration/aggregate_d1.py --database borderville-migration-test \
+  --output migration-data/aggregated-d1.json
+```
+
+Pass `--wrangler /path/to/wrangler` if it is not on PATH, or the path to
+`wrangler.js` if using an npx cache. This uses `wrangler d1 export --remote` to
+obtain a consistent database snapshot, converts it to a temporary local SQLite
+database, and invokes the local aggregation. Temporary files are removed after
+use; the output remains private in `migration-data/`. Cloudflare may temporarily
+block database requests while an export runs. The command never changes the
+website's data or the remote database, and refuses to overwrite output.
+
+This is a migration comparison, not the production data pipeline. An export on
+every refresh is not a proposed final architecture; the existing website still
+reads Airtable-derived `data/aggregated.json`. Later edits in Airtable do not
+sync to this test database.

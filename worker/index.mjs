@@ -6,6 +6,7 @@ import { adminManagement } from "./admin-management.mjs";
 import { playersPage, paymentsPage } from "./admin-management-pages.mjs";
 import { listFixtures, getFixture, createFixture, saveResult } from "./match-workflow.mjs";
 import { fixtureEntryPage, fixtureListPage, resultEntryPage } from "./match-pages.mjs";
+import { roleForEmail, canAccessAdmin } from "./admin-roles.mjs";
 
 const MATCHES_TABLE_ID = "tbl4EwCT6YXa1TyWs";
 const GOALS_TABLE_ID = "tblOF43XjjpmpkY2Q";
@@ -16,31 +17,35 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/admin" || url.pathname.startsWith("/admin/") || url.pathname.startsWith("/api/admin/")) {
-      if (!await hasAdminAccess(request, env)) return jsonResponse({ error: "Authentication required" }, 401);
-      if (["GET", "POST"].includes(request.method) && url.pathname === "/api/admin/manage-players") return adminManagement(request, env, "players");
+      const identity = await hasAdminAccess(request, env);
+      if (!identity) return jsonResponse({ error: "Authentication required" }, 401);
+      const role = roleForEmail(identity.email, env.ADMIN_ROLES);
+      if (!canAccessAdmin(role, url.pathname, request.method)) return jsonResponse({ error: "You don't have access to this admin area." }, 403);
+      const adminPage = html => htmlResponse(filterAdminPage(html, role));
+      if (["GET", "POST"].includes(request.method) && url.pathname === "/api/admin/manage-players") return adminManagement(request, env, "players", role);
       if (request.method === "GET" && url.pathname === "/api/admin/payment-history") return adminManagement(request, env, "payment-history");
       if (["GET", "POST"].includes(request.method) && url.pathname === "/api/admin/payments") return adminManagement(request, env, "payments");
-      if (request.method === "GET" && url.pathname === "/admin/players") return htmlResponse(playersPage());
-      if (request.method === "GET" && url.pathname === "/admin/subs") return htmlResponse(paymentsPage());
+      if (request.method === "GET" && url.pathname === "/admin/players") return adminPage(playersPage());
+      if (request.method === "GET" && url.pathname === "/admin/subs") return adminPage(paymentsPage());
       if (request.method === "GET" && url.pathname === "/api/admin/edit-games") return listEditableGames(env);
       const deleteRoute = url.pathname.match(/^\/api\/admin\/delete-game\/([0-9a-f-]+)$/i);
       if (request.method === "POST" && deleteRoute) return deleteGame(request, env, deleteRoute[1]);
       const editRoute = url.pathname.match(/^\/api\/admin\/edit-game\/([0-9a-f-]+)$/i);
       if (["GET", "POST"].includes(request.method) && editRoute) return editGame(request, env, editRoute[1]);
-      if (request.method === "GET" && url.pathname === "/admin/edit-games") return htmlResponse(editGameListPage());
-      if (request.method === "GET" && url.pathname === "/admin/edit-game") return htmlResponse(editGamePage());
+      if (request.method === "GET" && url.pathname === "/admin/edit-games") return adminPage(editGameListPage());
+      if (request.method === "GET" && url.pathname === "/admin/edit-game") return adminPage(editGamePage());
       if (request.method === "GET" && url.pathname === "/api/admin/fixtures") return listFixtures(env);
       if (request.method === "POST" && url.pathname === "/api/admin/fixtures") return createFixture(request, env);
       const resultRoute = url.pathname.match(/^\/api\/admin\/fixtures\/([0-9a-f-]+)\/result$/i);
       if (request.method === "POST" && resultRoute) return saveResult(request, env, resultRoute[1]);
       const fixtureRoute = url.pathname.match(/^\/api\/admin\/fixtures\/([0-9a-f-]+)$/i);
       if (request.method === "GET" && fixtureRoute) return getFixture(env, fixtureRoute[1]);
-      if (request.method === "GET" && (url.pathname === "/admin/fixture-entry" || url.pathname === "/admin/match-entry")) return htmlResponse(fixtureEntryPage());
-      if (request.method === "GET" && url.pathname === "/admin/fixtures") return htmlResponse(fixtureListPage());
-      if (request.method === "GET" && url.pathname === "/admin/result-entry") return htmlResponse(resultEntryPage());
-      if (request.method === "GET" && url.pathname === "/api/admin/session") return jsonResponse({ authenticated: true });
+      if (request.method === "GET" && (url.pathname === "/admin/fixture-entry" || url.pathname === "/admin/match-entry")) return adminPage(fixtureEntryPage());
+      if (request.method === "GET" && url.pathname === "/admin/fixtures") return adminPage(fixtureListPage());
+      if (request.method === "GET" && url.pathname === "/admin/result-entry") return adminPage(resultEntryPage());
+      if (request.method === "GET" && url.pathname === "/api/admin/session") return jsonResponse({ authenticated: true, role });
       if (request.method === "GET" && url.pathname === "/api/admin/players") return getAdminPlayers(env);
-      if (request.method === "GET" && (url.pathname === "/admin" || url.pathname === "/admin/")) return htmlResponse(adminHomePage());
+      if (request.method === "GET" && (url.pathname === "/admin" || url.pathname === "/admin/")) return adminPage(adminHomePage());
       if (request.method === "GET" && (url.pathname === "/admin/subs" || url.pathname === "/admin/players")) return htmlResponse(adminPaths(comingSoonPage()));
       return new Response("Not found", { status: 404 });
     }
@@ -104,11 +109,20 @@ async function hasAdminAccess(request, env) {
     const jwk = Array.isArray(keys) && keys.find(key => key.kid === header.kid && key.kty === "RSA");
     if (!jwk) return false;
     const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
-    return await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, decode(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1]));
+    return await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, decode(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1])) ? claims : null;
   } catch (error) {
     console.error("Unable to verify Access assertion", error);
     return false;
   }
+}
+
+function filterAdminPage(html, role) {
+  // Every link is filtered on the server, as well as checking each request.
+  html = html.replace(/<a\b[^>]*href="(\/admin(?:\/[^"?#]*)?)"[^>]*>[\s\S]*?<\/a>/g,
+    (link, path) => canAccessAdmin(role, path, 'GET') ? link : '');
+  if (role === 'read') html = html.replace('</head>', '<style>main button{display:none!important}</style></head>')
+    .replace('<main', '<p role="status" style="text-align:center">Read-only access</p><main');
+  return html;
 }
 
 function adminPaths(html) {

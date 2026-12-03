@@ -5,7 +5,7 @@ const validId = x => typeof x === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]
 function dateValid(s) { if (typeof s !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(s)) return false; const d = new Date(s+'T00:00:00Z'); return !isNaN(d) && d.toISOString().slice(0,10) === s; }
 async function readBody(req) { const raw = await req.text(); if (raw.length > 30000) throw Error('Request too large'); return JSON.parse(raw); }
 function text(value, max) { return typeof value === 'string' && value.length <= max; }
-export async function adminManagement(req, env, resource) {
+export async function adminManagement(req, env, resource, role) {
  if (!env.BORDERVILLE_DB) return reply({error:'Database not configured'},503);
  const db=env.BORDERVILLE_DB;
  try {
@@ -13,7 +13,7 @@ export async function adminManagement(req, env, resource) {
    if(resource === 'payment-history') { const id=new URL(req.url).searchParams.get('id'); if(!validId(id))return reply({error:'Invalid payment ID'},400); const {results}=await db.prepare('SELECT changed_at,actor,action,before_json,after_json FROM payment_audit WHERE payment_id=? ORDER BY changed_at,id').bind(id).all();return reply({history:results}); }
    if (resource === 'players') {
     const {results}=await db.prepare('SELECT id,name,source_json FROM players ORDER BY name COLLATE NOCASE,id').all();
-    return reply({players:results.map(p=>{const f=JSON.parse(p.source_json);return {id:p.id,name:p.name,nicknames:f.Nicknames||'',position:f.Position||'',excluded:f.Excluded==='checked',version:p.source_json}})});
+    return reply({players:results.map(p=>{const f=JSON.parse(p.source_json);return role === 'subs' ? {id:p.id,name:p.name,excluded:f.Excluded==='checked'} : {id:p.id,name:p.name,nicknames:f.Nicknames||'',position:f.Position||'',excluded:f.Excluded==='checked',version:p.source_json}})});
    }
    const {results}=await db.prepare('SELECT pay.id,pay.player_id,p.name AS player_name,pay.date,pay.source_json FROM payments pay LEFT JOIN players p ON p.id=pay.player_id ORDER BY pay.date DESC,pay.id').all();
    return reply({payments:results.map(p=>{const f=JSON.parse(p.source_json);return {id:p.id,playerId:p.player_id,playerName:p.player_name,date:p.date,amountPaid:f['Amount Paid']||0,subsAdded:f['Subs Added']||0,notes:f.Notes||'',voided:f.Voided==='checked',version:JSON.stringify([p.player_id,p.date,p.source_json])}})});

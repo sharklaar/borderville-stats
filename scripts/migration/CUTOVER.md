@@ -250,3 +250,20 @@ The independent pre-write backup is `production-pre-cutover-20261203.sql`.
 Treat D1 as the source of truth for any new entries; preserve and reconcile
 new changes before any rollback to Airtable. The 2027 season rollover remains
 outstanding.
+
+## Admin roles
+
+The Worker validates the Cloudflare Access assertion before looking up its
+email in the `ADMIN_ROLES` Worker secret. The secret is a JSON object mapping
+email addresses to `superuser`, `admin`, `subs` or `read`; unknown or missing
+addresses fail closed. The Cloudflare Access allow policy remains a separate
+prerequisite for every role, including future read-only users. Update the
+secret and the Access policy together when adding or changing users. Secrets
+are preserved by normal Wrangler deployments. The rehearsal Worker needs its
+own matching secret and test policy; never use a production D1 binding to test.
+
+The old public subs page redirects to the protected admin tool. The public D1
+aggregation omits detailed payment transactions and ledger entries, while
+retaining player subs balances shown on existing public cards. Older GitHub
+Pages snapshots and repository history may still contain previously published
+data and are not erased by this change.

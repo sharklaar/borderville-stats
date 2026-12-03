@@ -12,6 +12,9 @@ test('production routing fails closed for admin and blocks old API endpoints', a
   assert.equal((await call('/data/aggregated.json')).status, 503);
   assert.equal((await call('/api/players')).status, 404);
   assert.equal((await call('/api/fixture')).status, 404);
+  const oldSubs = await call('/super-secret-subs-page.html');
+  assert.equal(oldSubs.status, 302);
+  assert.equal(oldSubs.headers.get('location'), 'https://example.test/admin/subs');
 });
 
 test('production configuration keeps the dashboard-managed route and enables protected writes', () => {

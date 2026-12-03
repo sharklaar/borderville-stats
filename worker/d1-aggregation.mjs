@@ -17,5 +17,5 @@ export async function recordsFromD1(db) {
 export async function aggregateD1(db){return aggregateRecords(await recordsFromD1(db))}
 export async function testSiteStatistics(env){
  if(!env.BORDERVILLE_DB)return Response.json({error:'Test database unavailable'},{status:503,headers:{'Cache-Control':'no-store'}});
- try{return Response.json(await aggregateD1(env.BORDERVILLE_DB),{headers:{'Cache-Control':'no-store'}})}catch(e){console.error('Test statistics generation failed',e);return Response.json({error:'Unable to generate test statistics'},{status:503,headers:{'Cache-Control':'no-store'}})}
+ try{const data=await aggregateD1(env.BORDERVILLE_DB);delete data.subsTransactions;delete data.subsLedger;if(data.meta)delete data.meta.subsTransactionsIncluded;return Response.json(data,{headers:{'Cache-Control':'no-store'}})}catch(e){console.error('Test statistics generation failed',e);return Response.json({error:'Unable to generate test statistics'},{status:503,headers:{'Cache-Control':'no-store'}})}
 }

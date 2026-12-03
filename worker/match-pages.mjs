@@ -3,13 +3,13 @@ import { renderPotm } from "./potm.mjs";
 import { adminTheme as css } from "./admin-theme.mjs";
 function page(title, body, script) { return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>${css}</style></head><body>${adminNavigation(title === "Create game" ? "create" : "results")}<main><p class="admin-kicker">Borderville · match admin</p><h1>${title}</h1>${body}</main><script>${script}</script></body></html>`; }
 export function fixtureEntryPage() {
-  return page('Create game', `<p>Choose the teams and captains before the match.</p><label>Match date <input id="date" type="date" required></label><label>Search players <input id="playerSearch" type="search" autocomplete="off" placeholder="Search by name"></label><div id="playerList" aria-label="Players"></div><div class="teams"><section class="team"><h2>Pink</h2><div id="pink" class="team-list"></div><label>Captain <select id="pinkCaptain"></select></label></section><section class="team blue"><h2>Blue</h2><div id="blue" class="team-list"></div><label>Captain <select id="blueCaptain"></select></label></section></div><p id="status" role="status"></p><button id="save" type="button">Save fixture</button>`, `
+  return page('Create game', `<p>Choose the teams and captains before the match.</p><label>Match date <input id="date" type="date" required></label><label>Search players <input id="playerSearch" type="search" autocomplete="off" placeholder="Search name or nickname"></label><div id="playerList" aria-label="Players"></div><div class="teams"><section class="team"><h2>Pink</h2><div id="pink" class="team-list"></div><label>Captain <select id="pinkCaptain"></select></label></section><section class="team blue"><h2>Blue</h2><div id="blue" class="team-list"></div><label>Captain <select id="blueCaptain"></select></label></section></div><p id="status" role="status"></p><button id="save" type="button">Save fixture</button>`, `
 (async function(){
   var requestId = crypto.randomUUID(), players = [], selected={pink:new Set(),blue:new Set()};
   var status=document.getElementById('status'), save=document.getElementById('save');
   function draw(){
     var list=document.getElementById('playerList'), query=document.getElementById('playerSearch').value.trim().toLocaleLowerCase();list.replaceChildren();
-    players.filter(function(p){return p.name.toLocaleLowerCase().includes(query)}).forEach(function(p){
+    players.filter(function(p){return p.name.toLocaleLowerCase().includes(query)||String(p.nicknames||'').toLocaleLowerCase().includes(query)}).forEach(function(p){
       var row=document.createElement('div'),name=document.createElement('span');row.className='player-row';name.textContent=p.name;row.appendChild(name);
       ['pink','blue'].forEach(function(side){
         var button=document.createElement('button');button.type='button';button.className='pick-'+side;button.textContent=side==='pink'?'Pink':'Blue';

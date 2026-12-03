@@ -145,7 +145,7 @@ async function getAdminPlayers(env) {
   if (!env.BORDERVILLE_DB) return jsonResponse({ error: "Admin database is not configured." }, 503);
   try {
     const { results } = await env.BORDERVILLE_DB.prepare(
-      "SELECT id, name FROM players WHERE lower(COALESCE(json_extract(source_json, '$.Excluded'), '')) != 'checked' ORDER BY name COLLATE NOCASE, id"
+      "SELECT id, name, COALESCE(json_extract(source_json, '$.Nicknames'), '') AS nicknames FROM players WHERE lower(COALESCE(json_extract(source_json, '$.Excluded'), '')) != 'checked' ORDER BY name COLLATE NOCASE, id"
     ).all();
     return jsonResponse({ players: results });
   } catch (error) {

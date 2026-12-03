@@ -1,6 +1,5 @@
 {
-  // Deployed without a custom domain, route or workers.dev address.
-  // Keep writes disabled until the live cutover checks are complete.
+  // The apex route is managed in the Cloudflare dashboard; workers.dev stays disabled.
   "name": "borderville-production",
   "main": "production-entry.mjs",
   "compatibility_date": "2026-09-08",
@@ -13,7 +12,7 @@
   "vars": {
     "ACCESS_TEAM_DOMAIN": "restless-bush-59bb.cloudflareaccess.com",
     "ACCESS_AUDIENCE": "2389a0e5f69babc4281f812229b370930438e34d8f50030d2d26dc3befb0a9ef",
-    "ENABLE_MATCH_WRITES": "disabled"
+    "ENABLE_MATCH_WRITES": "production"
   },
   "d1_databases": [
     {

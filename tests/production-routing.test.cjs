@@ -14,12 +14,12 @@ test('production routing fails closed for admin and blocks old API endpoints', a
   assert.equal((await call('/api/fixture')).status, 404);
 });
 
-test('production configuration is inert until deliberately configured', () => {
+test('production configuration keeps the dashboard-managed route and enables protected writes', () => {
   const raw = fs.readFileSync('worker/wrangler.production.jsonc', 'utf8').replace(/^\s*\/\/.*$/gm, '');
   const config = JSON.parse(raw);
   assert.equal(config.workers_dev, false);
   assert.equal(config.routes, undefined);
-  assert.equal(config.vars.ENABLE_MATCH_WRITES, 'disabled');
+  assert.equal(config.vars.ENABLE_MATCH_WRITES, 'production');
   assert.match(config.vars.ACCESS_AUDIENCE, /^[a-f0-9]{64}$/);
   assert.match(config.vars.ACCESS_TEAM_DOMAIN, /^[a-z0-9-]+\.cloudflareaccess\.com$/);
   assert.equal(config.d1_databases[0].database_name, 'borderville-production');

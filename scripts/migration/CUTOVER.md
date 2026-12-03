@@ -238,3 +238,15 @@ requests redirected to the production Access login. Authenticated access on
 the live hostname is not yet verified. Writes remain disabled. The Worker
 route was added through the dashboard; before a future Wrangler deploy, verify
 that its route management will not remove or replace this dashboard route.
+
+## Production writes enabled (3 December 2026)
+
+After the user confirmed live admin access and asked to enter the current game,
+production Worker version `b7cb082e-f002-46a4-9a66-d8fe72f62daa` was deployed
+with `ENABLE_MATCH_WRITES=production`, the production D1 binding and the
+dashboard-managed route. The homepage returned 200 and an unauthenticated
+fixture POST redirected to Access. No test fixture was written to production.
+The independent pre-write backup is `production-pre-cutover-20261203.sql`.
+Treat D1 as the source of truth for any new entries; preserve and reconcile
+new changes before any rollback to Airtable. The 2027 season rollover remains
+outstanding.

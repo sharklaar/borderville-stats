@@ -2138,3 +2138,11 @@ body { scroll-padding-top: 60px; } /* helps anchor links etc */
 
 /* The fixture link is revealed only when a fixture is available. */
 #fixture-link[hidden] { display: none; }
+.upcoming-fixture[hidden] { display: none; }
+.upcoming-fixture { margin: 24px 0; }
+.fixture-sheets { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fixture-sheet { border-radius: 12px; padding: 16px; color: #19233a; }
+.fixture-sheet--pink { background: #f5cade; }
+.fixture-sheet--blue { background: #c6e1fa; }
+.fixture-sheet h3 { margin: 0 0 10px; }
+.fixture-sheet ul { margin: 0; padding-left: 20px; }

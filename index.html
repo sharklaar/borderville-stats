@@ -25,6 +25,8 @@
       <a href="leaderboards.html">Leaderboards</a>
       <a href="hall-of-fame.html">Hall of Fame</a>
        <a href="rules.html">Rules</a>
+    
+      <a href="/admin" data-admin-link>Admin sign in</a>
     </nav>
   </div>
 </header>
@@ -35,6 +37,7 @@
 </header>
 
 <main class="container">
+  <section id="upcoming-fixture" class="upcoming-fixture" hidden aria-live="polite"></section>
 
     <a class="tournoi-cta" href="tournoi.html">
     <div class="tournoi-cta__eyebrow">26 NOVEMBER 2026 · 21:00</div>
@@ -110,5 +113,7 @@
 <script src="./scripts/app.js"></script>
 <script src="./scripts/fixture-link.js"></script>
 <div id="tooltip" class="ovr-tooltip hidden"></div>
+  <script src="./scripts/admin-menu.js"></script>
+<script src="./scripts/upcoming-fixture.js"></script>
 </body>
 </html>

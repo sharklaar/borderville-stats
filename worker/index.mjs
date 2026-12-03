@@ -1,3 +1,12 @@
+import { adminNavigation } from "./admin-navigation.mjs";
+import { adminTheme } from "./admin-theme.mjs";
+import { listEditableGames, editGame, deleteGame } from "./game-edit.mjs";
+import { editGameListPage, editGamePage } from "./game-edit-pages.mjs";
+import { adminManagement } from "./admin-management.mjs";
+import { playersPage, paymentsPage } from "./admin-management-pages.mjs";
+import { listFixtures, getFixture, createFixture, saveResult } from "./match-workflow.mjs";
+import { fixtureEntryPage, fixtureListPage, resultEntryPage } from "./match-pages.mjs";
+
 const MATCHES_TABLE_ID = "tbl4EwCT6YXa1TyWs";
 const GOALS_TABLE_ID = "tblOF43XjjpmpkY2Q";
 const PLAYERS_TABLE_ID = "tbl58HHS5mKXWlAby";
@@ -5,6 +14,38 @@ const PLAYERS_TABLE_ID = "tbl58HHS5mKXWlAby";
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (url.pathname === "/admin" || url.pathname.startsWith("/admin/") || url.pathname.startsWith("/api/admin/")) {
+      if (!await hasAdminAccess(request, env)) return jsonResponse({ error: "Authentication required" }, 401);
+      if (["GET", "POST"].includes(request.method) && url.pathname === "/api/admin/manage-players") return adminManagement(request, env, "players");
+      if (request.method === "GET" && url.pathname === "/api/admin/payment-history") return adminManagement(request, env, "payment-history");
+      if (["GET", "POST"].includes(request.method) && url.pathname === "/api/admin/payments") return adminManagement(request, env, "payments");
+      if (request.method === "GET" && url.pathname === "/admin/players") return htmlResponse(playersPage());
+      if (request.method === "GET" && url.pathname === "/admin/subs") return htmlResponse(paymentsPage());
+      if (request.method === "GET" && url.pathname === "/api/admin/edit-games") return listEditableGames(env);
+      const deleteRoute = url.pathname.match(/^\/api\/admin\/delete-game\/([0-9a-f-]+)$/i);
+      if (request.method === "POST" && deleteRoute) return deleteGame(request, env, deleteRoute[1]);
+      const editRoute = url.pathname.match(/^\/api\/admin\/edit-game\/([0-9a-f-]+)$/i);
+      if (["GET", "POST"].includes(request.method) && editRoute) return editGame(request, env, editRoute[1]);
+      if (request.method === "GET" && url.pathname === "/admin/edit-games") return htmlResponse(editGameListPage());
+      if (request.method === "GET" && url.pathname === "/admin/edit-game") return htmlResponse(editGamePage());
+      if (request.method === "GET" && url.pathname === "/api/admin/fixtures") return listFixtures(env);
+      if (request.method === "POST" && url.pathname === "/api/admin/fixtures") return createFixture(request, env);
+      const resultRoute = url.pathname.match(/^\/api\/admin\/fixtures\/([0-9a-f-]+)\/result$/i);
+      if (request.method === "POST" && resultRoute) return saveResult(request, env, resultRoute[1]);
+      const fixtureRoute = url.pathname.match(/^\/api\/admin\/fixtures\/([0-9a-f-]+)$/i);
+      if (request.method === "GET" && fixtureRoute) return getFixture(env, fixtureRoute[1]);
+      if (request.method === "GET" && (url.pathname === "/admin/fixture-entry" || url.pathname === "/admin/match-entry")) return htmlResponse(fixtureEntryPage());
+      if (request.method === "GET" && url.pathname === "/admin/fixtures") return htmlResponse(fixtureListPage());
+      if (request.method === "GET" && url.pathname === "/admin/result-entry") return htmlResponse(resultEntryPage());
+      if (request.method === "GET" && url.pathname === "/api/admin/session") return jsonResponse({ authenticated: true });
+      if (request.method === "GET" && url.pathname === "/api/admin/players") return getAdminPlayers(env);
+      if (request.method === "GET" && (url.pathname === "/admin" || url.pathname === "/admin/")) return htmlResponse(adminHomePage());
+      if (request.method === "GET" && (url.pathname === "/admin/subs" || url.pathname === "/admin/players")) return htmlResponse(adminPaths(comingSoonPage()));
+      return new Response("Not found", { status: 404 });
+    }
+
+    if (request.method === "GET" && url.pathname === "/api/fixtures/upcoming") return listFixtures(env, true);
 
     if (url.pathname === "/api/fixture" && request.method === "GET") return fixtureApi(env);
     if (url.pathname === "/api/predictions" && request.method === "POST") return voteApi(request, env);
@@ -33,6 +74,54 @@ export default {
   },
 };
 
+// Access verifies the application policy at the edge. Verify its signed assertion
+// here too, so a direct workers.dev request cannot impersonate an admin.
+async function hasAdminAccess(request, env) {
+  try {
+    const host = env.ACCESS_TEAM_DOMAIN;
+    const audience = env.ACCESS_AUDIENCE;
+    if (typeof host !== "string" || !/^[a-z0-9-]+\.cloudflareaccess\.com$/.test(host) || !audience) return false;
+    const token = request.headers.get("Cf-Access-Jwt-Assertion");
+    if (!token || token.length > 16384) return false;
+    const parts = token.split(".");
+    if (parts.length !== 3) return false;
+    const decode = value => {
+      if (!/^[A-Za-z0-9_-]+$/.test(value)) throw new Error("Invalid token encoding");
+      const binary = atob(value.replace(/-/g, "+").replace(/_/g, "/"));
+      return Uint8Array.from(binary, c => c.charCodeAt(0));
+    };
+    const json = part => JSON.parse(new TextDecoder().decode(decode(part)));
+    const header = json(parts[0]);
+    const claims = json(parts[1]);
+    const now = Math.floor(Date.now() / 1000);
+    if (header.alg !== "RS256" || !header.kid || claims.iss !== `https://${host}` ||
+        !Array.isArray(claims.aud) || !claims.aud.includes(audience) ||
+        typeof claims.exp !== "number" || claims.exp <= now ||
+        (claims.nbf !== undefined && (typeof claims.nbf !== "number" || claims.nbf > now))) return false;
+    const response = await fetch(`https://${host}/cdn-cgi/access/certs`);
+    if (!response.ok) return false;
+    const keys = (await response.json()).keys;
+    const jwk = Array.isArray(keys) && keys.find(key => key.kid === header.kid && key.kty === "RSA");
+    if (!jwk) return false;
+    const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    return await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, decode(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1]));
+  } catch (error) {
+    console.error("Unable to verify Access assertion", error);
+    return false;
+  }
+}
+
+function adminPaths(html) {
+  return html.replace('Enter Match Result</a>', 'Create game</a>\n    <a href="/admin/fixtures">Enter result</a>')
+    .replace('Enter result</a>', 'Enter result</a>\n    <a href="/admin/edit-games">Edit games</a>')
+    .replace('Record Subs Payment</a>', 'Manage subs payments</a>')
+    .replaceAll('href="/match-entry"', 'href="/admin/fixture-entry"')
+    .replaceAll('href="/subs"', 'href="/admin/subs"')
+    .replaceAll('href="/players"', 'href="/admin/players"')
+    .replaceAll('href="/"', 'href="/admin"')
+    .replaceAll('"/api/players"', '"/api/admin/players"');
+}
+
 function htmlResponse(html) {
   return new Response(html, {
     headers: {
@@ -50,6 +139,19 @@ function jsonResponse(data, status = 200) {
       "Cache-Control": "no-store",
     },
   });
+}
+
+async function getAdminPlayers(env) {
+  if (!env.BORDERVILLE_DB) return jsonResponse({ error: "Admin database is not configured." }, 503);
+  try {
+    const { results } = await env.BORDERVILLE_DB.prepare(
+      "SELECT id, name FROM players WHERE lower(COALESCE(json_extract(source_json, '$.Excluded'), '')) != 'checked' ORDER BY name COLLATE NOCASE, id"
+    ).all();
+    return jsonResponse({ players: results });
+  } catch (error) {
+    console.error("Unable to read admin players", error);
+    return jsonResponse({ error: "Unable to load players." }, 503);
+  }
 }
 
 async function getPlayers(env) {
@@ -214,6 +316,16 @@ async function predictionResultsApi(request, env) {
   } catch (error) { console.error(error); return jsonResponse({ error: "Standings unavailable" }, 503); }
 }
 
+function adminHomePage() {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Borderville Admin</title><style>${adminTheme}</style></head><body>${adminNavigation("home")}<main class="admin-home"><p class="admin-kicker">Club administration</p><h1>Admin</h1><p class="admin-intro">Manage match days, players and subs from one place.</p><nav class="admin-grid" aria-label="Admin tools">
+  <a class="admin-card" href="/admin/fixture-entry"><span class="card-number">01 · MATCH DAY</span><strong>Create game</strong><p>Pick the teams and captains for the next match.</p><span class="card-arrow" aria-hidden="true">↗</span></a>
+  <a class="admin-card" href="/admin/fixtures"><span class="card-number">02 · MATCH DAY</span><strong>Enter result</strong><p>Record goals, player awards and match details.</p><span class="card-arrow" aria-hidden="true">↗</span></a>
+  <a class="admin-card" href="/admin/edit-games"><span class="card-number">03 · MATCH DAY</span><strong>Edit games</strong><p>Update teams and results or remove a game.</p><span class="card-arrow" aria-hidden="true">↗</span></a>
+  <a class="admin-card" href="/admin/players"><span class="card-number">04 · CLUB</span><strong>Manage players</strong><p>Add players and update their details.</p><span class="card-arrow" aria-hidden="true">↗</span></a>
+  <a class="admin-card" href="/admin/subs"><span class="card-number">05 · CLUB</span><strong>Manage subs payments</strong><p>Record payments and review adjustments.</p><span class="card-arrow" aria-hidden="true">↗</span></a>
+  </nav><p class="admin-footer"><a href="/">← Back to Borderville Stats</a></p></main></body></html>`;
+}
+
 function homePage() {
   return `<!doctype html>
 <html lang="en">
@@ -263,8 +375,8 @@ function homePage() {
 
   <div class="menu">
     <a href="/match-entry">Enter Match Result</a>
-    <a href="/subs">Record Subs Payment</a>
     <a href="/players">Manage Players</a>
+    <a href="/subs">Record Subs Payment</a>
   </div>
 </body>
 </html>`;

@@ -14,7 +14,7 @@ export function fixtureEntryPage() {
       ['pink','blue'].forEach(function(side){
         var button=document.createElement('button');button.type='button';button.className='pick-'+side;button.textContent=side==='pink'?'Pink':'Blue';
         button.setAttribute('aria-label',button.textContent+' team: '+p.name);button.setAttribute('aria-pressed',String(selected[side].has(p.id)));
-        button.addEventListener('click',function(){var wasSelected=selected[side].has(p.id);selected.pink.delete(p.id);selected.blue.delete(p.id);if(!wasSelected)selected[side].add(p.id);draw()});row.appendChild(button);
+        button.addEventListener('click',function(){var wasSelected=selected[side].has(p.id);selected.pink.delete(p.id);selected.blue.delete(p.id);if(!wasSelected)selected[side].add(p.id);document.getElementById('playerSearch').value='';draw()});row.appendChild(button);
       });list.appendChild(row);
     });
     ['pink','blue'].forEach(function(side){

@@ -2,8 +2,9 @@
 
 ## Current status (3 December 2026)
 
-The live site is GitHub Pages, served directly for `bordervillefc.co.uk`.
-Cloudflare nameservers are active. The test Worker uses a separate D1 database
+The live apex now routes to the production Worker through Cloudflare; some
+resolvers may still return cached GitHub Pages addresses. Cloudflare
+nameservers are active. The test Worker uses a separate D1 database
 and has not replaced production. Do not assume that a Worker route or Access
 policy on the test hostname applies to the live domain.
 
@@ -138,8 +139,8 @@ to be completed. Never exercise test writes against the production database.
 
 A production Access application protects `bordervillefc.co.uk/admin*` and
 `bordervillefc.co.uk/api/admin/*`, using the existing named Borderville Admin
-email allow policy. The live apex remains DNS-only and served by GitHub Pages;
-the production Worker has no public route. Reusing the policy means
+email allow policy. At this earlier stage the apex remained DNS-only and the
+production Worker had no public route. Reusing the policy means
 future policy changes also affect the existing test applications.
 
 `borderville-production-rehearsal.marcs-apps.workers.dev` uses the production
@@ -182,7 +183,7 @@ The intended cutover is an apex Worker route `bordervillefc.co.uk/*`, pointing
 at `borderville-production`, with the apex DNS records proxied. The Worker
 serves public assets and D1 statistics, and delegates protected admin paths to
 the Access-verifying handler. Public pages must remain public. The route and
-orange-cloud proxy are **not enabled yet**. Cloudflare requires a proxied DNS
+orange-cloud proxy were subsequently enabled as described below. Cloudflare requires a proxied DNS
 record for a Worker route; switching the proxy changes live traffic. Verify the
 Cloudflare edge certificate for the apex is active first. Do not assume the
 GitHub Pages certificate is the Cloudflare edge certificate.
@@ -217,3 +218,23 @@ still returned the old nameservers. The apex served GitHub Pages over HTTPS;
 `www` had a certificate hostname mismatch. Recheck these at cutover, including
 Cloudflare dashboard zone and edge-certificate status and an independent
 resolver. The local resolver result is not proof of current parent delegation.
+
+## Apex routing activated (3 December 2026)
+
+The zone dashboard now maps `bordervillefc.co.uk/*` to
+`borderville-production`. The apex A record for `185.199.108.153` was set to
+proxied; the other three apex A records remain DNS-only in the dashboard, but
+Cloudflare proxies the entire A/AAAA set when any record in it is proxied.
+The original four IP addresses remain intact. Google and Cloudflare public DNS
+both returned Cloudflare IPs; the local browser was still seeing cached GitHub
+Pages responses at the time of the check.
+
+Requests sent to Cloudflare's current apex IP over HTTPS returned the Worker
+homepage and GET `/data/aggregated.json` (58 players, 41 statistical matches).
+The live aggregate matched the clean workflow comparison for matches, goals,
+partnerships and payment ledgers; the only player differences were the intended
+exclusions for `ross` and `sam w`. Anonymous `/admin` and `/api/admin/players`
+requests redirected to the production Access login. Authenticated access on
+the live hostname is not yet verified. Writes remain disabled. The Worker
+route was added through the dashboard; before a future Wrangler deploy, verify
+that its route management will not remove or replace this dashboard route.

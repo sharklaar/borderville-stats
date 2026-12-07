@@ -69,10 +69,6 @@ function parseISODate(dateStr) {
   return Number.isNaN(d.getTime()) ? null : d;
 }
 
-function inYear(dateObj, year) {
-  return dateObj && dateObj.getUTCFullYear() === year;
-}
-
 function toISODateOnly(dateObj) {
   if (!dateObj) return null;
   return dateObj.toISOString().slice(0, 10);
@@ -98,6 +94,7 @@ function ensurePlayer(outPlayers, playerId, name = "Unknown") {
         honourableMentions: 0,
 
         // Season defensive-ish stats (stat matches only)
+        // Legacy field names retain 2026 for compatibility; values are for the selected season.
         conceded2026: 0,
         concededExactlyOneMatches2026: 0, // match-count where DEF/GK team conceded exactly 1
         concededExactlyTwoMatches2026: 0, // match-count where DEF/GK team conceded exactly 2
@@ -246,7 +243,7 @@ function formCodeForPlayerInMatch(playerId, m) {
   return "L";
 }
 
-function aggregateRecords({ players: playersRaw, matches: matchesRaw, goals: goalsRaw, payments: subsRaw }) {
+function aggregateRecords({ players: playersRaw, matches: matchesRaw, goals: goalsRaw, payments: subsRaw }, season = 2027) {
   // ----------------------------
   // Subs (transactions) ✅ NEW
   // ----------------------------
@@ -318,6 +315,7 @@ function aggregateRecords({ players: playersRaw, matches: matchesRaw, goals: goa
       id: r.id,
       name: f[FIELDS.MATCH_NAME] || r.id,
       date: parseISODate(f[FIELDS.DATE_PLAYED]),
+      season: Number(f.Season) || parseISODate(f[FIELDS.DATE_PLAYED])?.getUTCFullYear(),
       winningTeam: f[FIELDS.WINNING_TEAM] || null,
 
       pink: asArray(f[FIELDS.PINK_PLAYERS]),
@@ -354,7 +352,7 @@ function aggregateRecords({ players: playersRaw, matches: matchesRaw, goals: goa
   // ----------------------------
   // Per-match aggregation
   // ----------------------------
-  const YEAR = 2026;
+  const YEAR = season;
 
   const defensivePartnershipCounts = {};
   const defensivePartnershipsGA = {};
@@ -365,13 +363,13 @@ function aggregateRecords({ players: playersRaw, matches: matchesRaw, goals: goa
   let matchesNonStatInYear = 0;
 
   for (const m of matches) {
-    if (!m.date || !inYear(m.date, YEAR) || m.isFixture) continue;
+    if (!m.date || m.season !== YEAR || m.isFixture) continue;
     matchesInYear++;
 
     const pink = new Set(m.pink);
     const blue = new Set(m.blue);
 
-    // ALWAYS: appearances (2026) — even non-stat matches affect caps/subs
+    // Season appearances include non-stat matches.
     pink.forEach((pid) =>
       ensurePlayer(outPlayers, pid, playersById[pid]?.name).stats.caps2026++
     );
@@ -430,7 +428,7 @@ function aggregateRecords({ players: playersRaw, matches: matchesRaw, goals: goa
       }
     });
 
-    // Conceded goals per player (season 2026, stat matches only)
+    // Conceded goals per player (selected season, stat matches only)
     pink.forEach((pid) => {
       ensurePlayer(outPlayers, pid).stats.conceded2026 += m.blueGoals;
     });
@@ -609,10 +607,11 @@ function aggregateRecords({ players: playersRaw, matches: matchesRaw, goals: goa
     if (!matchId || !scorerId) continue;
 
     const m = matchById[matchId];
-    if (!m || !m.date || !inYear(m.date, YEAR) || m.isFixture) continue;
-    if (!m.countsForStats) continue;
-
+    if (!m || !m.date || m.isFixture || !m.countsForStats) continue;
+    // Keep historical events for the results page, while only counting this
+    // season in player statistics and partnerships.
     goalEvents.push({ id: r.id, matchId, scorerId, assistId, isOwnGoal });
+    if (m.season !== YEAR) continue;
 
     const scorer = ensurePlayer(outPlayers, scorerId, playersById[scorerId]?.name);
     if (isOwnGoal) {
@@ -635,6 +634,15 @@ function aggregateRecords({ players: playersRaw, matches: matchesRaw, goals: goa
 
   const partnerships = mapToSortedPairs(partnershipMap);
 
+  // Starting balances predate the imported 2026 matches. Count every completed
+  // match from that baseline, independently of the selected statistics season.
+  const lifetimeApps = {};
+  const previousMotm = {};
+  for (const m of matches) {
+    if (!m.date || m.isFixture || m.season < 2026) continue;
+    for (const pid of new Set([...m.pink, ...m.blue])) lifetimeApps[pid] = (lifetimeApps[pid] || 0) + 1;
+    if (m.season !== YEAR && m.countsForStats) for (const pid of m.motm) previousMotm[pid] = (previousMotm[pid] || 0) + 1;
+  }
   // ----------------------------
   // Final caps + subs maths
   // ----------------------------
@@ -644,17 +652,18 @@ function aggregateRecords({ players: playersRaw, matches: matchesRaw, goals: goa
     const startingSubs = p ? p.startingSubs : 0;
     const subsAdded = p ? p.subsAdded : 0;
 
-    o.stats.caps = startingCaps + o.stats.caps2026;
+    o.stats.caps = startingCaps + (lifetimeApps[pid] || 0);
+    o.stats.motm += previousMotm[pid] || 0;
 
-    // Subs derived as: starting_subs + subs_added - caps_2026 (can go negative)
-    o.stats.subs = startingSubs + subsAdded - o.stats.caps2026;
+    // Subs derived from the starting balance, all credits and all appearances since the baseline.
+    o.stats.subs = startingSubs + subsAdded - (lifetimeApps[pid] || 0);
   }
 
   // ----------------------------
   // FORM arrays (last 10 stat matches in-year; most recent first)
   // ----------------------------
   const formMatches = matches
-    .filter((m) => m.date && inYear(m.date, YEAR) && m.countsForStats && !m.isFixture)
+    .filter((m) => m.date && m.season === YEAR && m.countsForStats && !m.isFixture)
     .sort((a, b) => (b.date?.getTime() ?? 0) - (a.date?.getTime() ?? 0))
     .slice(0, 10);
 
@@ -743,7 +752,7 @@ for (const [pid, p] of Object.entries(outPlayers)) {
   // ----------------------------
   // Subs ledger (credits-only running balance) ✅ NEW
   // ----------------------------
-  // This is *not* the same as player card balance (which subtracts caps2026).
+  // This is not the same as the player card balance, which subtracts appearances.
   // It's for the treasurer: startingSubs + cumulative(subsAdded).
   const subsLedger = [];
   const txSorted = [...subsTransactions].sort((a, b) => {
@@ -818,6 +827,7 @@ for (const [pid, p] of Object.entries(outPlayers)) {
       id: m.id,
       name: m.name,
       date: toISODateOnly(m.date),
+      season: m.season,
       playersPink: m.pink,
       playersBlue: m.blue,
 
@@ -858,10 +868,11 @@ for (const [pid, p] of Object.entries(outPlayers)) {
     meta: {
       generatedAt: new Date().toISOString(),
       year: YEAR,
+      availableSeasons: [...new Set([2027, ...matches.map(m => m.season).filter(y => Number.isInteger(y) && y >= 2026)])].sort((a, b) => b - a),
       matchesInYear,
       matchesCountForStatsInYear,
       matchesNonStatInYear,
-      goalsIncluded: goalEvents.length,
+      goalsIncluded: goalEvents.filter(g => matchById[g.matchId]?.season === YEAR).length,
       subsTransactionsIncluded: subsTransactions.length,
     },
   };

@@ -107,7 +107,7 @@ function wireMonthFilter(monthKeys, onChange) {
   if (!select) return;
 
   select.innerHTML = [
-    `<option value="ALL">All time</option>`,
+    `<option value="ALL">Whole season</option>`,
     ...monthKeys.map((k) => `<option value="${escapeHtml(k)}">${escapeHtml(labelForMonthKey(k))}</option>`)
   ].join("");
 
@@ -313,9 +313,10 @@ async function main() {
 
   let data;
   try {
-    const res = await fetch(DATA_URL, { cache: "no-store" });
+    const res = await fetch(seasonDataUrl(), { cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     data = await res.json();
+    showSeasonSelector(data);
   } catch (err) {
     setStatus("Failed to load aggregated.json");
     console.error(err);
@@ -326,7 +327,7 @@ async function main() {
 
   const playersById = data.players || {};
   const meta = data.meta || {};
-  const matches = data.matches || [];
+  const matches = (data.matches || []).filter(m => m.season === data.meta?.year);
   const goals = data.goals || [];
 
   const lastUpdatedEl = $("lastUpdated");
@@ -364,7 +365,7 @@ async function main() {
     const arrearsEl = $("arrearsTotal");
     if (arrearsEl) arrearsEl.textContent = `£${totalArrears}`;
 
-    const filterLabel = monthKey === "ALL" ? "All time" : labelForMonthKey(monthKey);
+    const filterLabel = monthKey === "ALL" ? "Whole season" : labelForMonthKey(monthKey);
     setStatus(`Loaded • Filter: ${filterLabel}`);
   }
 

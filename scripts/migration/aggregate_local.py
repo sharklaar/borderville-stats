@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('database', type=Path)
 parser.add_argument('--output', type=Path, required=True)
+parser.add_argument('--season', type=int, default=2027)
 args = parser.parse_args()
 if not args.database.is_file(): parser.error('database does not exist')
 if args.output.exists(): parser.error('output already exists; choose a new path')
@@ -60,6 +61,6 @@ args.output.parent.mkdir(parents=True, exist_ok=True)
 with tempfile.TemporaryDirectory(prefix='borderville-aggregate-') as temp:
     records = Path(temp) / 'records.json'
     records.write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
-    command = ['node', str(ROOT / 'scripts/aggregate.js'), '--local-records', str(records), '--output', str(args.output.resolve())]
+    command = ['node', str(ROOT / 'scripts/aggregate.js'), '--local-records', str(records), '--output', str(args.output.resolve()), '--season', str(args.season)]
     result = subprocess.run(command, cwd=ROOT, check=False)
     sys.exit(result.returncode)

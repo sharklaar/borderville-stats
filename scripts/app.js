@@ -489,7 +489,7 @@ async function loadAggregated() {
     status.textContent = "Fetching aggregated stats…";
 
     const [resAgg, resHof] = await Promise.all([
-      fetch("./data/aggregated.json", { cache: "no-store" }),
+      fetch(seasonDataUrl(), { cache: "no-store" }),
       fetch("./data/hall-of-fame.json", { cache: "no-store" })
     ]);
     if (!resAgg.ok) throw new Error(`aggregated.json HTTP ${resAgg.status}`);
@@ -497,6 +497,8 @@ async function loadAggregated() {
     const hofPayload = resHof.ok ? await resHof.json() : null;
 
     const payload = await resAgg.json();
+    showSeasonSelector(payload);
+    if (statSelect) { statSelect.querySelector('[value="motm2026"]').textContent = `MOTM (${payload.meta.year})`; statSelect.querySelector('[value="caps2026"]').textContent = `Caps (${payload.meta.year})`; }
 
     const generatedAt = payload?.meta?.generatedAt ?? null;
     lastUpdated.textContent = generatedAt
@@ -718,7 +720,7 @@ function renderPlayers(players, cardsEl, datasetMeta) {
 
         <div class="card-header">
           <div class="card-header__title">Borderville FC</div>
-          <div class="card-header__subtitle">2026 Season</div>
+          <div class="card-header__subtitle">${datasetMeta.year} Season</div>
         </div>
 
         <div class="card-top">
@@ -758,11 +760,11 @@ function renderPlayers(players, cardsEl, datasetMeta) {
             </div>
             <div class="stat-item">
               <div class="value">${motm2026} <span class="stat-paren">(${motmAll})</span></div>
-              <div class="label">MOTMs (2026 / ALL)</div>
+              <div class="label">MOTMs (${datasetMeta.year} / ALL)</div>
             </div>
             <div class="stat-item">
               <div class="value">${caps2026} <span class="stat-paren">(${capsAll})</span></div>
-              <div class="label">CAPS (2026 / ALL)</div>
+              <div class="label">CAPS (${datasetMeta.year} / ALL)</div>
             </div>
           </div>
 

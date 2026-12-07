@@ -135,10 +135,11 @@ async function init() {
   const status = document.getElementById('fplStatus');
 
   try {
-    const res = await fetch('./data/aggregated.json', { cache: 'no-store' });
+    const res = await fetch(seasonDataUrl(), { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
     const data = await res.json();
+    showSeasonSelector(data);
     const hasRoleFields = safeArray(data?.matches).some(
       m => m && ('pinkDefs' in m || 'blueDefs' in m || 'pinkDefIds' in m || 'blueDefIds' in m || 'pinkGKId' in m || 'blueGKId' in m || 'pinkGkId' in m || 'blueGkId' in m)
     );

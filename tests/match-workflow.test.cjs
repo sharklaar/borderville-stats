@@ -20,11 +20,11 @@ test('fixture and result are atomic, validated and do not duplicate', { skip: !D
   const adapter = { prepare(sql) { let params=[]; const o={ bind(...p){params=p;return o;}, async first(){return db.prepare(sql).get(...params)||null;}, async all(){return {results:db.prepare(sql).all(...params)};}, execute(){return db.prepare(sql).run(...params);} }; return o; }, async batch(stmts){db.exec('BEGIN');try{for(const s of stmts)s.execute();db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');throw e}} };
   const env={ BORDERVILLE_DB:adapter, ENABLE_MATCH_WRITES:'test-only' };
   const request=(path, data, origin='https://test.example')=>new Request('https://test.example'+path,{method:'POST',headers:{'Content-Type':'application/json','Origin':origin},body:JSON.stringify(data)});
-  const body={requestId:'33333333-3333-4333-8333-333333333333',date:'2099-12-03',pink:{playerIds:[pink],captainId:pink},blue:{playerIds:[blue],captainId:blue}};
+  const body={requestId:'33333333-3333-4333-8333-333333333333',date:'2099-12-03',season:2100,pink:{playerIds:[pink],captainId:pink},blue:{playerIds:[blue],captainId:blue}};
   assert.equal((await createFixture(request('/api/admin/fixtures',body,'https://other.example'),env)).status,403);
   assert.equal((await createFixture(request('/api/admin/fixtures',{...body,blue:{playerIds:[pink],captainId:pink}}),env)).status,400);
   const response=await createFixture(request('/api/admin/fixtures',body),env); assert.equal(response.status,201); const fixture=(await response.json()).fixture;
-  assert.equal(fixture.status,'fixture');assert.equal((await (await listFixtures(env,true)).json()).fixture.id,fixture.id);
+  assert.equal(fixture.status,'fixture');assert.equal(fixture.season,2100);assert.equal((await (await listFixtures(env,true)).json()).fixture.id,fixture.id);
   assert.equal((await (await createFixture(request('/api/admin/fixtures',body),env)).json()).alreadySaved,true);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM matches').get().n,1);
   const result={version:fixture.version,requestId:'44444444-4444-4444-8444-444444444444',pink:{goalkeeperId:null,defenderIds:[pink]},blue:{goalkeeperId:blue,defenderIds:[]},otfIds:[],motmIds:[pink],notes:'Great game',goals:[{team:'pink',scorerId:pink,assistId:null,isOwnGoal:false}]};
@@ -40,7 +40,7 @@ test('fixture and result are atomic, validated and do not duplicate', { skip: !D
   assert.equal((await (await listFixtures(env,true)).json()).fixture,null);
   const editReq=new Request('https://test.example/api/admin/edit-game/'+fixture.id);
   const initial=(await (await editGame(editReq,env,fixture.id)).json()).game;
-  assert.equal(initial.goals.length,1);const originalGoal=initial.goals[0].id;
+  assert.equal(initial.season,2100);assert.equal(initial.goals.length,1);const originalGoal=initial.goals[0].id;
   assert.equal((await editGame(request('/edit',{...initial,date:'2099-12-04',pink:{...initial.pink,playerIds:[]}}),env,fixture.id)).status,400);
   const edited={...initial,date:'2099-12-04',notes:'Corrected',goals:[{...initial.goals[0],team:'blue',isOwnGoal:true}],motmIds:[blue]};
   assert.equal((await editGame(request('/edit',edited,'https://other.example'),env,fixture.id)).status,403);
@@ -52,7 +52,7 @@ test('fixture and result are atomic, validated and do not duplicate', { skip: !D
   assert.equal((await editGame(request('/edit',edited),env,fixture.id)).status,200);
   assert.equal((await editGame(request('/edit',edited),env,fixture.id)).status,409);
   let updated=(await (await editGame(editReq,env,fixture.id)).json()).game;
-  assert.equal(updated.date,'2099-12-04');assert.equal(updated.notes,'Corrected');assert.equal(updated.goals[0].id,originalGoal);assert.equal(updated.goals[0].team,'blue');assert.equal(updated.goals[0].isOwnGoal,true);
+  assert.equal(updated.date,'2099-12-04');assert.equal(updated.season,2100);assert.equal(updated.notes,'Corrected');assert.equal(updated.goals[0].id,originalGoal);assert.equal(updated.goals[0].team,'blue');assert.equal(updated.goals[0].isOwnGoal,true);
   let savedSource=JSON.parse(db.prepare('SELECT source_json FROM matches WHERE id=?').get(fixture.id).source_json);assert.equal(savedSource['Winning Team'],'BLUE');assert.equal(savedSource['Blue Goals'],1);
   assert.equal(db.prepare('SELECT count(*) AS n FROM game_changes WHERE match_id=? AND previous_json IS NOT NULL').get(fixture.id).n,1);
   assert.equal((await editGame(request('/edit',{...updated,goals:[],motmIds:[pink]}),env,fixture.id)).status,400);

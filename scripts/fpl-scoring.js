@@ -40,7 +40,7 @@ function buildRoleMaps(match) {
 
 function buildFplTable(data) {
   const players = data?.players || {};
-  const matches = safeArray(data?.matches).filter(m => m?.countsForStats !== false);
+  const matches = safeArray(data?.matches).filter(m => m?.countsForStats !== false && (data?.meta?.year == null || m.season === data.meta.year));
   const goals = safeArray(data?.goals);
   const byId = {};
 

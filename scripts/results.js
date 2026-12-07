@@ -210,7 +210,7 @@ function renderMatchCard(match, derived, playersById) {
 }
 
 async function loadAggregated() {
-  const res = await fetch(`data/aggregated.json?cb=${Date.now()}`);
+  const res = await fetch(seasonDataUrl(), { cache: "no-store" });
   if (!res.ok) throw new Error(`Failed to load aggregated.json: ${res.status}`);
   return res.json();
 }
@@ -234,6 +234,7 @@ async function main() {
 
   try {
     const payload = await loadAggregated();
+    showSeasonSelector(payload);
     const playersById = Object.fromEntries(
       Object.values(payload.players ?? {}).map((p) => [p.id, p])
     );
@@ -242,7 +243,7 @@ async function main() {
     const goals = payload.goals ?? [];
 
     const sorted = matches
-      .filter((m) => m?.date)
+      .filter((m) => m?.date && m.season === payload.meta?.year)
       .sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
     root.innerHTML = sorted.length

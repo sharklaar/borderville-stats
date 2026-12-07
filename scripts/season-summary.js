@@ -74,7 +74,7 @@
       let explicitCount = 0;
       let hasExplicitSignal = false;
 
-      for (const m of payload.matches) {
+      for (const m of payload.matches.filter(m => m.season === payload.meta?.year && m.countsForStats)) {
         const cs =
           m?.cleanSheets ??
           m?.cleanSheetPlayerIds ??
@@ -99,7 +99,7 @@
         let inferred = 0;
         let parsed = 0;
 
-        for (const m of payload.matches) {
+        for (const m of payload.matches.filter(m => m.season === payload.meta?.year && m.countsForStats)) {
           const sc = extractScores(m);
           if (!sc) continue;
           parsed++;
@@ -119,6 +119,7 @@
     }
 
     return {
+      year: payload?.meta?.year,
       gamesPlayed,
       totalGoals,
       totalOtfs,
@@ -134,7 +135,7 @@
     return `
       <div class="season-summary-wrap">
         <div class="season-summary">
-          <div class="season-summary__title">2026 Season summary</div>
+          <div class="season-summary__title">${v(s?.year)} Season summary</div>
           <div class="season-summary__grid">
             <div class="season-summary__item"><div class="k">Games played</div><div class="n">${v(s?.gamesPlayed)}</div></div>
             <div class="season-summary__item"><div class="k">Total goals</div><div class="n">${v(s?.totalGoals)}</div></div>
@@ -153,7 +154,7 @@
     if (!mount) return;
 
     try {
-      const res = await fetch("./data/aggregated.json", { cache: "no-store" });
+      const res = await fetch(seasonDataUrl(), { cache: "no-store" });
       if (!res.ok) throw new Error(`aggregated.json HTTP ${res.status}`);
       const payload = await res.json();
 

@@ -26,12 +26,13 @@ export async function editGame(req,env,id){
   const sides={};for(const side of ['pink','blue']){const r=roles[side];sides[side]={playerIds:get(r.team),captainId:get(r.captain)[0]||'',goalkeeperId:get(r.gk)[0]||null,defenderIds:get(r.defs)}}
   const goals=old.goals.map(g=>{const own=JSON.parse(g.source_json)['Is Own Goal']==='1';const scorerTeam=sides.pink.playerIds.includes(g.scorer_id)?'pink':sides.blue.playerIds.includes(g.scorer_id)?'blue':null;return {id:g.id,team:own?(scorerTeam==='pink'?'blue':'pink'):scorerTeam,isOwnGoal:own,scorerId:g.scorer_id,assistId:g.assist_id}});
   if(goals.some(g=>!g.team))return json({error:'A goal scorer is not on either team. This game needs manual review.'},409);
-  return json({game:{id,date:old.game.date,status:old.game.status,version:old.game.version,pink:sides.pink,blue:sides.blue,otfIds:get('OTFs (Over The Fences)'),motmIds:get('Player of the Match'),notes:JSON.parse(old.game.source_json).Notes||'',goals}});
+  return json({game:{id,date:old.game.date,season:Number(JSON.parse(old.game.source_json).Season)||Number(old.game.date.slice(0,4)),status:old.game.status,version:old.game.version,pink:sides.pink,blue:sides.blue,otfIds:get('OTFs (Over The Fences)'),motmIds:get('Player of the Match'),notes:JSON.parse(old.game.source_json).Notes||'',goals}});
  }
  if(!adminWriteAllowed(req,env))return json({error:'Admin writes are unavailable'},403);
  const raw=await req.text();if(raw.length>30000)return err('Request too large.');const b=JSON.parse(raw);
  if(typeof b.version!=='string'||b.version!==old.game.version||b.status!==old.game.status)return json({error:'Game changed. Reload it before saving.'},409);
  if(!dateValid(b.date))return err('Choose a valid match date.');
+ if(!Number.isInteger(b.season)||b.season<2026||b.season>2100)return err('Choose a valid season.');
  for(const side of ['pink','blue']){const t=b[side];if(!t||!clean(t.playerIds)||!t.playerIds.length||t.playerIds.length>9||!t.playerIds.includes(t.captainId))return err('Choose 1–9 players and a captain for each team.');}
  const all=[...b.pink.playerIds,...b.blue.playerIds];if(new Set(all).size!==all.length)return err('A player cannot be on both teams.');
  const {results:available}=await db.prepare("SELECT id FROM players WHERE id IN (SELECT value FROM json_each(?)) AND (lower(COALESCE(json_extract(source_json, '$.Excluded'), '')) != 'checked' OR id IN (SELECT player_id FROM match_players WHERE match_id=? AND role IN ('Pink Team Players','Blue Team Players')))").bind(JSON.stringify(all),id).all();if(available.length!==all.length)return err('One or more players are unavailable.');
@@ -44,7 +45,7 @@ export async function editGame(req,env,id){
   for(const g of b.goals){if(!g||!['pink','blue'].includes(g.team)||typeof g.isOwnGoal!=='boolean'||(g.id&&(!validId(g.id)||!existing.has(g.id)||seen.has(g.id))))return err('Invalid goal.');if(g.id)seen.add(g.id);const other=g.team==='pink'?'blue':'pink';if(!sets[g.isOwnGoal?other:g.team].has(g.scorerId)||(g.assistId&&!sets[g.team].has(g.assistId))||(!g.isOwnGoal&&g.assistId===g.scorerId))return err('Check the scorer and assist for each goal.');score[g.team]++;}
   if(!validPlayersOfMatch(b.motmIds,sets,score))return err('Choose one player of the match from the winning team, or one from each team for a draw.');
  }
- const change=crypto.randomUUID(),source=JSON.parse(old.game.source_json);source['Date Played']=b.date;
+ const change=crypto.randomUUID(),source=JSON.parse(old.game.source_json);source['Date Played']=b.date;source.Season=b.season;
  if(b.status==='completed'){source['Pink Goals']=score.pink;source['Blue Goals']=score.blue;source['Winning Team']=score.pink===score.blue?'DRAW':score.pink>score.blue?'PINK':'BLUE';source.Notes=b.notes.trim();}
  const stmts=[db.prepare('INSERT INTO game_changes (id,match_id,expected_version,expected_status,changed_at,previous_json) VALUES (?,?,?,?,?,?)').bind(change,id,b.version,b.status,new Date().toISOString(),JSON.stringify(old)),db.prepare('UPDATE fixture_workflow SET version=? WHERE match_id=?').bind(change,id),db.prepare('UPDATE matches SET date=?,source_json=? WHERE id=?').bind(b.date,JSON.stringify(source),id),db.prepare("DELETE FROM match_players WHERE match_id=? AND role IN ('Pink Team Players','Blue Team Players','Captain (Pink)','Captain (Blue)','Pink Defenders','Blue Defenders','Pink Goalkeeper','Blue Goalkeeper','Clean Sheet (Pink)','Clean Sheet (Blue)','OTFs (Over The Fences)','Player of the Match')").bind(id)];
  const add=(role,ids)=>ids.forEach((pid,i)=>stmts.push(db.prepare('INSERT INTO match_players (match_id,player_id,role,position) VALUES (?,?,?,?)').bind(id,pid,role,i)));

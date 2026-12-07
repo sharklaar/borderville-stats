@@ -17,11 +17,11 @@ async function bodyOf(request) {
   return JSON.parse(text);
 }
 async function fixtureDetails(db, id) {
-  const row = await db.prepare('SELECT m.id, m.name, m.date, w.status, w.version FROM matches m JOIN fixture_workflow w ON w.match_id=m.id WHERE m.id=? AND NOT EXISTS (SELECT 1 FROM deleted_games d WHERE d.match_id=m.id)').bind(id).first();
+  const row = await db.prepare('SELECT m.id, m.name, m.date, m.source_json, w.status, w.version FROM matches m JOIN fixture_workflow w ON w.match_id=m.id WHERE m.id=? AND NOT EXISTS (SELECT 1 FROM deleted_games d WHERE d.match_id=m.id)').bind(id).first();
   if (!row) return null;
   const { results } = await db.prepare('SELECT mp.role, mp.player_id AS id, p.name FROM match_players mp JOIN players p ON p.id=mp.player_id WHERE mp.match_id=? ORDER BY mp.position').bind(id).all();
   const team = side => ({ players: results.filter(r => r.role === ROLES[side][0]).map(r => ({ id: r.id, name: r.name })), captainId: results.find(r => r.role === ROLES[side][1])?.id || null });
-  return { id: row.id, name: row.name, date: row.date, status: row.status, version: row.version, pink: team('pink'), blue: team('blue') };
+  return { id: row.id, name: row.name, date: row.date, season: Number(JSON.parse(row.source_json).Season) || Number(row.date.slice(0, 4)), status: row.status, version: row.version, pink: team('pink'), blue: team('blue') };
 }
 export async function listFixtures(env, upcoming = false) {
   if (!env.BORDERVILLE_DB) return json({ error: 'Database not configured' }, 503);
@@ -44,7 +44,7 @@ export async function createFixture(request, env) {
   if (!env.BORDERVILLE_DB || !adminWriteAllowed(request, env)) return json({ error: 'Admin writes are unavailable' }, 403);
   try {
     const b = await bodyOf(request);
-    if (!validId(b.requestId) || !safeDate(b.date)) return invalid('A valid date and request ID are required.');
+    if (!validId(b.requestId) || !safeDate(b.date) || !Number.isInteger(b.season) || b.season < 2026 || b.season > 2100) return invalid('A valid date and request ID are required.');
     for (const side of ['pink', 'blue']) {
       const t = b[side];
       if (!t || !cleanList(t.playerIds) || !t.playerIds.length || t.playerIds.length > 9 || !t.playerIds.includes(t.captainId)) return invalid('Choose 1–9 players and a captain for each team.');
@@ -56,7 +56,7 @@ export async function createFixture(request, env) {
     const { results } = await env.BORDERVILLE_DB.prepare("SELECT id FROM players WHERE id IN (SELECT value FROM json_each(?)) AND lower(COALESCE(json_extract(source_json, '$.Excluded'), '')) != 'checked'").bind(JSON.stringify(all)).all();
     if (results.length !== all.length) return invalid('One or more players are unavailable.');
     const id = uuid(); const name = 'Fixture ' + b.date;
-    const source = JSON.stringify({ Name: name, 'Date Played': b.date, 'Counts for stats': 'checked' });
+    const source = JSON.stringify({ Name: name, 'Date Played': b.date, Season: b.season, 'Counts for stats': 'checked' });
     const db = env.BORDERVILLE_DB;
     const statements = [db.prepare('INSERT INTO matches (id,name,date,source_row,source_json) VALUES (?,?,?,?,?)').bind(id, name, b.date, 0, source),
       db.prepare("INSERT INTO fixture_workflow (match_id,request_id,status,created_at) VALUES (?,?,'fixture',?)").bind(id, b.requestId, new Date().toISOString())];
@@ -96,7 +96,7 @@ export async function saveResult(request, env, id) {
     }
     const winning = scores.pink === scores.blue ? 'DRAW' : scores.pink > scores.blue ? 'PINK' : 'BLUE';
     if (!validPlayersOfMatch(b.motmIds, teams, scores)) return invalid('Choose one player of the match from the winning team, or one from each team for a draw.');
-    const source = JSON.stringify({ Name: fixture.name, 'Date Played': fixture.date, 'Winning Team': winning, 'Pink Goals': scores.pink, 'Blue Goals': scores.blue, 'Counts for stats': 'checked', Notes: (b.notes || '').trim() });
+    const source = JSON.stringify({ Name: fixture.name, 'Date Played': fixture.date, Season: fixture.season, 'Winning Team': winning, 'Pink Goals': scores.pink, 'Blue Goals': scores.blue, 'Counts for stats': 'checked', Notes: (b.notes || '').trim() });
     const revision=uuid();
     const stmts = [db.prepare('INSERT INTO game_changes (id,match_id,expected_version,expected_status,changed_at) VALUES (?,?,?, ?,?)').bind(revision,id,b.version,'fixture',new Date().toISOString()),
       db.prepare('UPDATE fixture_workflow SET version=? WHERE match_id=?').bind(revision,id),

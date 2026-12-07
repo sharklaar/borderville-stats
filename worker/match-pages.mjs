@@ -3,7 +3,7 @@ import { renderPotm } from "./potm.mjs";
 import { adminTheme as css } from "./admin-theme.mjs";
 function page(title, body, script) { return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>${css}</style></head><body>${adminNavigation(title === "Create game" ? "create" : "results")}<main><p class="admin-kicker">Borderville · match admin</p><h1>${title}</h1>${body}</main><script>${script}</script></body></html>`; }
 export function fixtureEntryPage() {
-  return page('Create game', `<p>Choose the teams and captains before the match.</p><label>Match date <input id="date" type="date" required></label><label>Search players <input id="playerSearch" type="search" autocomplete="off" placeholder="Search name or nickname"></label><div id="playerList" aria-label="Players"></div><div class="teams"><section class="team"><h2>Pink</h2><div id="pink" class="team-list"></div><label>Captain <select id="pinkCaptain"></select></label></section><section class="team blue"><h2>Blue</h2><div id="blue" class="team-list"></div><label>Captain <select id="blueCaptain"></select></label></section></div><p id="status" role="status"></p><button id="save" type="button">Save fixture</button>`, `
+  return page('Create game', `<p>Choose the teams and captains before the match.</p><label>Match date <input id="date" type="date" required></label><label>Season <input id="season" type="number" min="2026" max="2100" value="2027" required></label><label>Search players <input id="playerSearch" type="search" autocomplete="off" placeholder="Search name or nickname"></label><div id="playerList" aria-label="Players"></div><div class="teams"><section class="team"><h2>Pink</h2><div id="pink" class="team-list"></div><label>Captain <select id="pinkCaptain"></select></label></section><section class="team blue"><h2>Blue</h2><div id="blue" class="team-list"></div><label>Captain <select id="blueCaptain"></select></label></section></div><p id="status" role="status"></p><button id="save" type="button">Save fixture</button>`, `
 (async function(){
   var requestId = crypto.randomUUID(), players = [], selected={pink:new Set(),blue:new Set()};
   var status=document.getElementById('status'), save=document.getElementById('save');
@@ -30,7 +30,7 @@ export function fixtureEntryPage() {
   catch(e){status.textContent=e.message;save.disabled=true;return}
   save.addEventListener('click',async function(){
     save.disabled=true;status.textContent='Saving fixture…';
-    try{var body={requestId:requestId,date:document.getElementById('date').value,pink:{playerIds:Array.from(selected.pink),captainId:document.getElementById('pinkCaptain').value},blue:{playerIds:Array.from(selected.blue),captainId:document.getElementById('blueCaptain').value}};
+    try{var body={requestId:requestId,date:document.getElementById('date').value,season:Number(document.getElementById('season').value),pink:{playerIds:Array.from(selected.pink),captainId:document.getElementById('pinkCaptain').value},blue:{playerIds:Array.from(selected.blue),captainId:document.getElementById('blueCaptain').value}};
       var res=await fetch('/api/admin/fixtures',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});var data=await res.json();if(!res.ok)throw Error(data.error||'Save failed');
       location.assign('/admin?created=1');
     }catch(e){status.textContent=e.message;save.disabled=false}
@@ -51,7 +51,7 @@ export function resultEntryPage() {
  function selected(id){return Array.from(document.querySelectorAll('#'+id+' input:checked')).map(function(x){return x.value})}
  try{var r=await fetch('/api/admin/fixtures/'+encodeURIComponent(id));var data=await r.json();if(!r.ok||data.fixture.status!=='fixture')throw Error(data.error||'Fixture is no longer awaiting a result.');fixture=data.fixture;}
  catch(e){document.getElementById('summary').textContent=e.message;return}
- document.getElementById('summary').textContent='Match date: '+fixture.date;document.getElementById('form').hidden=false;
+ document.getElementById('summary').textContent='Match date: '+fixture.date+' · Season: '+fixture.season;document.getElementById('form').hidden=false;
  ['pink','blue'].forEach(function(side){var people=fixture[side].players, list=document.getElementById(side+'Players'),gk=document.getElementById(side+'Gk');gk.add(new Option('No goalkeeper selected',''));people.forEach(function(p){var line=el('div',p.name+(p.id===fixture[side].captainId?' (C)':''));list.appendChild(line);gk.add(new Option(p.name,p.id))});choices(document.getElementById(side+'Defs'),people)});
  var everyone=fixture.pink.players.concat(fixture.blue.players);choices(document.getElementById('otfs'),everyone);
  function updatePotm(){var box=document.getElementById('motm'),old=Array.from(box.querySelectorAll('select')).map(function(x){return x.value}).filter(Boolean);renderPotm(box,{pink:fixture.pink.players,blue:fixture.blue.players},goalRows.map(function(g){return {team:g.team.value}}),old)}

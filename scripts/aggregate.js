@@ -28,7 +28,10 @@ async function main() {
     fetchAllRecords({ baseId, tableId: TABLES.SUBS, token }), // ✅ NEW
   ]);
 
-  const result = aggregateRecords({ players: playersRaw, matches: matchesRaw, goals: goalsRaw, payments: subsRaw });
+  const seasonIndex = process.argv.indexOf("--season");
+  const season = seasonIndex === -1 ? 2027 : Number(process.argv[seasonIndex + 1]);
+  if (!Number.isInteger(season) || season < 2026 || season > 2100) throw new Error("Invalid season");
+  const result = aggregateRecords({ players: playersRaw, matches: matchesRaw, goals: goalsRaw, payments: subsRaw }, season);
   const outPath = outputIndex !== -1 ? path.resolve(process.argv[outputIndex + 1]) : path.join(process.cwd(), "data", "aggregated.json");
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, JSON.stringify(result, null, 2), "utf8");

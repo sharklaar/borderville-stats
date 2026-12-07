@@ -11,7 +11,7 @@ function asNumber(v) {
 }
 
 /**
- * Borderville season raw score (2026 only, stat matches only).
+ * Borderville season raw score (selected season, stat matches only).
  * Uses actual match roles rather than listed player position.
  */
 function computeSeasonRaw({

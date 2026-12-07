@@ -14,8 +14,8 @@ export async function recordsFromD1(db) {
   payments:payments.results.filter(row=>fields(row.source_json).Voided!=='checked').map(row=>{const f=fields(row.source_json);f.Player=row.player_id?[row.player_id]:[];f.Date=row.date;return {id:row.id,fields:f}})
  };
 }
-export async function aggregateD1(db){return aggregateRecords(await recordsFromD1(db))}
-export async function testSiteStatistics(env){
+export async function aggregateD1(db, season=2027){return aggregateRecords(await recordsFromD1(db), season)}
+export async function testSiteStatistics(env, season=2027){
  if(!env.BORDERVILLE_DB)return Response.json({error:'Test database unavailable'},{status:503,headers:{'Cache-Control':'no-store'}});
- try{const data=await aggregateD1(env.BORDERVILLE_DB);delete data.subsTransactions;delete data.subsLedger;if(data.meta)delete data.meta.subsTransactionsIncluded;return Response.json(data,{headers:{'Cache-Control':'no-store'}})}catch(e){console.error('Test statistics generation failed',e);return Response.json({error:'Unable to generate test statistics'},{status:503,headers:{'Cache-Control':'no-store'}})}
+ try{const data=await aggregateD1(env.BORDERVILLE_DB, season);delete data.subsTransactions;delete data.subsLedger;if(data.meta)delete data.meta.subsTransactionsIncluded;return Response.json(data,{headers:{'Cache-Control':'no-store'}})}catch(e){console.error('Test statistics generation failed',e);return Response.json({error:'Unable to generate test statistics'},{status:503,headers:{'Cache-Control':'no-store'}})}
 }

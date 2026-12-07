@@ -23,6 +23,16 @@ async function fixtureDetails(db, id) {
   const team = side => ({ players: results.filter(r => r.role === ROLES[side][0]).map(r => ({ id: r.id, name: r.name })), captainId: results.find(r => r.role === ROLES[side][1])?.id || null });
   return { id: row.id, name: row.name, date: row.date, season: Number(JSON.parse(row.source_json).Season) || Number(row.date.slice(0, 4)), status: row.status, version: row.version, pink: team('pink'), blue: team('blue') };
 }
+// Public team sheets should not disclose the order in which players were picked.
+export function publicTeamOrder(team, random = Math.random) {
+  const captain = team.players.find(player => player.id === team.captainId);
+  const others = team.players.filter(player => player.id !== team.captainId);
+  for (let i = others.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [others[i], others[j]] = [others[j], others[i]];
+  }
+  return { ...team, players: captain ? [captain, ...others] : others };
+}
 export async function listFixtures(env, upcoming = false) {
   if (!env.BORDERVILLE_DB) return json({ error: 'Database not configured' }, 503);
   try {
@@ -30,7 +40,8 @@ export async function listFixtures(env, upcoming = false) {
     const fixtures = await Promise.all(results.map(r => fixtureDetails(env.BORDERVILLE_DB, r.id)));
     if (upcoming) {
       const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-      return json({ fixture: fixtures.find(f => f.date >= today) || null });
+      const fixture = fixtures.find(f => f.date >= today) || null;
+      return json({ fixture: fixture ? { ...fixture, pink: publicTeamOrder(fixture.pink), blue: publicTeamOrder(fixture.blue) } : null });
     }
     return json({ fixtures });
   } catch (error) { console.error('Fixture read failed', error); return json({ error: 'Unable to load fixtures' }, 503); }

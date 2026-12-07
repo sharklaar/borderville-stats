@@ -86,3 +86,14 @@ test('fixture and result are atomic, validated and do not duplicate', { skip: !D
   assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);
   db.close();
 });
+
+
+test('public team order puts the captain first and shuffles without changing the saved order', async () => {
+  const { publicTeamOrder } = await import('../worker/match-workflow.mjs');
+  const team = { captainId: 'c', players: [{id:'a'}, {id:'b'}, {id:'c'}, {id:'d'}] };
+  const reordered = publicTeamOrder(team, () => 0);
+  assert.deepEqual(reordered.players.map(p => p.id), ['c', 'b', 'd', 'a']);
+  assert.deepEqual(team.players.map(p => p.id), ['a', 'b', 'c', 'd']);
+  const noCaptain = publicTeamOrder({captainId: null, players: [{id:'a'}, {id:'b'}]}, () => 0);
+  assert.deepEqual(noCaptain.players.map(p => p.id), ['b', 'a']);
+});

@@ -438,7 +438,7 @@ function buildTooltipText(player) {
   const lines = [];
   lines.push(name);
   lines.push(`POS: ${position}`);
-  lines.push(valueInfo(player).eligible ? `VALUE: £${value}m` : valueInfo(player).appearances ? `VALUE: Provisional` : `VALUE: N/A`);
+  lines.push(valueInfo(player).eligible ? `VALUE: £${value}m` : `VALUE: N/A`);
   lines.push(`FPL PTS: ${rawPoints}${combinedPoints !== rawPoints ? ` (combined: ${Number(combinedPoints).toFixed(2)})` : ""}`);
   lines.push(`G/A/MOTM: ${s.goals ?? 0}/${s.assists ?? 0}/${s.motm2026 ?? 0} (${s.motm ?? 0})`);
   return lines.join("\n");
@@ -484,7 +484,7 @@ function buildValueTooltipText(player, meta) {
 
   const lines = [];
   const info = valueInfo(player);
-  lines.push(info.eligible ? `Market Value: £${valueM}m` : info.appearances ? `Market Value: Provisional (${info.appearances}/5 appearances)` : `Market Value: N/A`);
+  lines.push(info.eligible ? `Market Value: £${valueM}m` : `Market Value: N/A`);
   lines.push(`• Last ${VALUE_WINDOW_SIZE} club games: ${info.points} points / ${VALUE_WINDOW_SIZE || 0} games = ${info.average.toFixed(2)} points per game`);
   lines.push("• Missed games count as zero; the window carries across seasons.");
   lines.push("");
@@ -747,7 +747,7 @@ function renderPlayers(players, cardsEl, datasetMeta) {
           <div class="rating-block" data-tooltip="${escapeHtml(buildValueTooltipText(p, datasetMeta))}">
             <div class="mv-label">Market Value</div>
             <div class="mv-value">
-              ${valueInfo(p).eligible ? `<span class="mv-currency">${name === "Rob Mosley" ? "€" : "£"}</span>${value}<span class="mv-suffix">m</span>` : `<span class="mv-suffix">${valueInfo(p).appearances ? `Provisional (${valueInfo(p).appearances}/5)` : "N/A"}</span>`}
+              ${valueInfo(p).eligible ? `<span class="mv-currency">${name === "Rob Mosley" ? "€" : "£"}</span>${value}<span class="mv-suffix">m</span>` : `<span class="mv-suffix">N/A</span>`}
             </div>
           </div>
         </div>

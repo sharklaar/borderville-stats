@@ -1,13 +1,14 @@
 // Shared scoring for player totals and defensive partnerships.
 const FPL_WEIGHTS = {
   APP: 1,
-  GOAL_GK: 10,
-  GOAL_DEF: 6,
-  GOAL_OTHER: 4,
-  ASSIST: 3,
-  CS_DEF_GK: 6,
-  CONCEDE_1_DEF_GK: 3,
-  CONCEDE_2_DEF_GK: 2,
+  GOAL_GK: 9,
+  GOAL_DEF: 5,
+  GOAL_OTHER: 3,
+  ASSIST: 2,
+  CS_DEF_GK: 8,
+  CONCEDE_1_DEF_GK: 4,
+  CONCEDE_2_DEF_GK: 3,
+  CONCEDE_3_DEF_GK: 2,
   WIN_ALL: 3,
   WIN_BONUS_DEF_GK: 2,
   MOTM: 3,
@@ -51,10 +52,15 @@ function buildFplTable(data) {
       apps: 0,
       wins: 0,
       goals: 0,
+      goalGK: 0,
+      goalDEF: 0,
+      goalOTHER: 0,
+      defensiveWins: 0,
       assists: 0,
       cleanSheets: 0,
       concede1: 0,
       concede2: 0,
+      concede3: 0,
       motm: 0,
       captainMotm: 0,
       otf: 0,
@@ -93,7 +99,7 @@ function buildFplTable(data) {
       if (winningTeam !== 'DRAW' && team === winningTeam) {
         row.wins += 1;
         row.total += FPL_WEIGHTS.WIN_ALL;
-        if (role === 'GK' || role === 'DEF') row.total += FPL_WEIGHTS.WIN_BONUS_DEF_GK;
+        if (role === 'GK' || role === 'DEF') { row.defensiveWins += 1; row.total += FPL_WEIGHTS.WIN_BONUS_DEF_GK; }
       }
 
       if (role === 'GK' || role === 'DEF') {
@@ -106,6 +112,9 @@ function buildFplTable(data) {
         } else if (conceded === 2) {
           row.concede2 += 1;
           row.total += FPL_WEIGHTS.CONCEDE_2_DEF_GK;
+        } else if (conceded === 3) {
+          row.concede3 += 1;
+          row.total += FPL_WEIGHTS.CONCEDE_3_DEF_GK;
         }
       }
     }
@@ -140,9 +149,9 @@ function buildFplTable(data) {
           byId[scorerId].total += FPL_WEIGHTS.OG;
         } else {
           byId[scorerId].goals += 1;
-          if (role === 'GK') byId[scorerId].total += FPL_WEIGHTS.GOAL_GK;
-          else if (role === 'DEF') byId[scorerId].total += FPL_WEIGHTS.GOAL_DEF;
-          else byId[scorerId].total += FPL_WEIGHTS.GOAL_OTHER;
+          if (role === 'GK') { byId[scorerId].goalGK++; byId[scorerId].total += FPL_WEIGHTS.GOAL_GK; }
+          else if (role === 'DEF') { byId[scorerId].goalDEF++; byId[scorerId].total += FPL_WEIGHTS.GOAL_DEF; }
+          else { byId[scorerId].goalOTHER++; byId[scorerId].total += FPL_WEIGHTS.GOAL_OTHER; }
         }
       }
 

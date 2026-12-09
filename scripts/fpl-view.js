@@ -1,4 +1,4 @@
-const FPL_STATE = { search: '', position: 'ALL', rows: [] };
+const FPL_STATE = { search: '', position: 'ALL', rows: [], sort: 'total', direction: 'desc' };
 
 function normaliseNameQuery(v) { return String(v || '').trim().toLowerCase(); }
 function getInitials(name = '?') {
@@ -79,8 +79,21 @@ function renderTable(rows) {
     return playerPos === pos;
   });
   
+  const value = row => FPL_STATE.sort === 'name' ? row.player?.name || '' :
+    FPL_STATE.sort === 'position' ? displayPosition(row.player) :
+    FPL_STATE.sort === 'ppg' ? row.total / row.apps : row[FPL_STATE.sort];
+  filtered.sort((a, b) => {
+    const av = value(a), bv = value(b);
+    const cmp = typeof av === 'string' ? av.localeCompare(bv) : av - bv;
+    return (FPL_STATE.direction === 'asc' ? cmp : -cmp) || String(a.player?.name || '').localeCompare(String(b.player?.name || ''));
+  });
+  document.querySelectorAll('[data-sort]').forEach(button => {
+    const th = button.closest('th');
+    if (button.dataset.sort === FPL_STATE.sort) th.setAttribute('aria-sort', FPL_STATE.direction === 'asc' ? 'ascending' : 'descending');
+    else th.removeAttribute('aria-sort');
+  });
   if (!filtered.length) {
-    body.innerHTML = '<tr><td colspan="13" class="fpl-empty">No players match those filters.</td></tr>';
+    body.innerHTML = '<tr><td colspan="15" class="fpl-empty">No players match those filters.</td></tr>';
     return;
   }
 
@@ -103,12 +116,14 @@ function renderTable(rows) {
         </td>
         <td><span class="pos-pill ${posClass(pos)}">${pos}</span></td>
         <td>${row.apps}</td>
+        <td>${(row.total / row.apps).toFixed(2)}</td>
         <td>${row.wins}</td>
         <td>${row.goals}</td>
         <td>${row.assists}</td>
         <td>${row.cleanSheets}</td>
         <td>${row.concede1}</td>
         <td>${row.concede2}</td>
+        <td>${row.concede3}</td>
         <td>${row.motm}${row.captainMotm ? ` <span class="muted">(+${row.captainMotm}c)</span>` : ''}</td>
         <td>${row.otf}</td>
         <td class="col-total">${row.total}</td>
@@ -117,6 +132,12 @@ function renderTable(rows) {
 }
 
 function wireControls() {
+  document.querySelectorAll('[data-sort]').forEach(button => button.addEventListener('click', () => {
+    const key = button.dataset.sort;
+    if (FPL_STATE.sort === key) FPL_STATE.direction = FPL_STATE.direction === 'desc' ? 'asc' : 'desc';
+    else { FPL_STATE.sort = key; FPL_STATE.direction = ['name', 'position'].includes(key) ? 'asc' : 'desc'; }
+    renderTable(FPL_STATE.rows);
+  }));
   const search = document.getElementById('fplSearch');
   if (search) search.addEventListener('input', e => { FPL_STATE.search = e.target.value || ''; renderTable(FPL_STATE.rows); });
   const filters = document.getElementById('fplPositionFilters');
@@ -153,7 +174,7 @@ async function init() {
     renderTable(rows);
     wireControls();
 
-    if (status) status.textContent = `FPL View ready · ${rows.length} players`;
+    if (status) status.textContent = `Points view ready · ${rows.length} players`;
 
     const lastUpdated = document.getElementById('lastUpdated');
     if (lastUpdated) {
@@ -173,9 +194,9 @@ async function init() {
     }
   } catch (err) {
     console.error(err);
-    if (status) status.textContent = `Unable to load FPL View: ${err.message}`;
+    if (status) status.textContent = `Unable to load Points view: ${err.message}`;
     const body = document.getElementById('fplTableBody');
-    if (body) body.innerHTML = `<tr><td colspan="13" class="fpl-empty">${err.message}</td></tr>`;
+    if (body) body.innerHTML = `<tr><td colspan="15" class="fpl-empty">${err.message}</td></tr>`;
   }
 }
 

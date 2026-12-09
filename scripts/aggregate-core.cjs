@@ -97,6 +97,8 @@ function ensurePlayer(outPlayers, playerId, name = "Unknown") {
         // Legacy field names retain 2026 for compatibility; values are for the selected season.
         conceded2026: 0,
         concededExactlyOneMatches2026: 0, // match-count where DEF/GK team conceded exactly 1
+        fantasyCleanSheets: 0,
+        concededExactlyThreeMatches2026: 0,
         concededExactlyTwoMatches2026: 0, // match-count where DEF/GK team conceded exactly 2
 
         // captain outcome stats (stat matches only)
@@ -478,37 +480,15 @@ function aggregateRecords({ players: playersRaw, matches: matchesRaw, goals: goa
     const blueGA = m.pinkGoals; // goals conceded by Blue
     const pinkGA = m.blueGoals; // goals conceded by Pink
 
-    // ✅ NEW: "conceded exactly 1" uplift — DEF/GK ONLY
-    // Blue DEF+GK
-    if (blueGA === 1) {
-      const ids = new Set([...asArray(m.blueDefs), m.blueGK].filter(Boolean));
-      ids.forEach((pid) => {
-        ensurePlayer(outPlayers, pid).stats.concededExactlyOneMatches2026 += 1;
-      });
-    }
-
-    // Pink DEF+GK
-    if (pinkGA === 1) {
-      const ids = new Set([...asArray(m.pinkDefs), m.pinkGK].filter(Boolean));
-      ids.forEach((pid) => {
-        ensurePlayer(outPlayers, pid).stats.concededExactlyOneMatches2026 += 1;
-      });
-    }
-
-    // Blue DEF+GK: conceded exactly 2
-    if (blueGA === 2) {
-      const ids = new Set([...asArray(m.blueDefs), m.blueGK].filter(Boolean));
-      ids.forEach((pid) => {
-        ensurePlayer(outPlayers, pid).stats.concededExactlyTwoMatches2026 += 1;
-      });
-    }
-
-    // Pink DEF+GK: conceded exactly 2
-    if (pinkGA === 2) {
-      const ids = new Set([...asArray(m.pinkDefs), m.pinkGK].filter(Boolean));
-      ids.forEach((pid) => {
-        ensurePlayer(outPlayers, pid).stats.concededExactlyTwoMatches2026 += 1;
-      });
+    // FPL defensive rewards use match roles and team score, independently of clean-sheet credits.
+    for (const [conceded, defs, keeper, players] of [
+      [blueGA, m.blueDefs, m.blueGK, m.blue],
+      [pinkGA, m.pinkDefs, m.pinkGK, m.pink],
+    ]) {
+      const field = ({ 0: 'fantasyCleanSheets', 1: 'concededExactlyOneMatches2026', 2: 'concededExactlyTwoMatches2026', 3: 'concededExactlyThreeMatches2026' })[conceded];
+      if (field) for (const pid of new Set([...asArray(defs), keeper].filter(id => id && asArray(players).includes(id)))) {
+        ensurePlayer(outPlayers, pid).stats[field]++;
+      }
     }
 
     // CS partnerships (>=2 defenders on that team credited with the clean sheet)
@@ -686,10 +666,11 @@ function aggregateRecords({ players: playersRaw, matches: matchesRaw, goals: goa
       roleWins: s.fantasyRoleWins,
       roleGoals: s.fantasyRoleGoals,
       assists: s.assists,
-      cleanSheets: s.cleanSheets,
+      cleanSheets: s.fantasyCleanSheets,
       conceded: s.conceded2026,
       concededExactlyOneMatches: s.concededExactlyOneMatches2026,
       concededExactlyTwoMatches: s.concededExactlyTwoMatches2026,
+      concededExactlyThreeMatches: s.concededExactlyThreeMatches2026,
       ogs: s.ogs,
       otfs: s.otfs,
       motm: s.motm2026,

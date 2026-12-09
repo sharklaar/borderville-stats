@@ -11,21 +11,21 @@ const match = (id, extra = {}) => ({id, countsForStats: true, playersPink: ['a',
 test('totals FPL points only while defending together, ranking cumulative rather than average', () => {
   const matches = [match('1'), match('2', {pinkDefs:['b','a']}), match('3', {pinkDefs:['a','c'], blueGoals:0}), match('4', {pinkDefs:['a']})];
   const goals = [{matchId:'1', scorerId:'a'}, {matchId:'4', scorerId:'a'}];
-  // a+b: 18 + 6 goal points in first game, 18 in second = 42.
-  // a+c: 24 in their single game, higher average but lower total.
+  // a+b: 20 + 5 goal points in first game, 20 in second = 45.
+  // a+c: 28 in their single game, higher average but lower total.
   const rows = c.rankDefensivePartners(matches, goals, players, new Set(matches.map(m=>m.id)));
   assert.equal(rows[0].ids.join(','), 'a,b');
-  assert.equal(rows[0].points, 42);
+  assert.equal(rows[0].points, 45);
   assert.equal(rows[0].games, 2);
-  assert.equal(rows[1].points, 24);
-  assert.equal(c.rankDefensivePartners(matches, goals, players, new Set(['2']))[0].points, 18);
+  assert.equal(rows[1].points, 28);
+  assert.equal(c.rankDefensivePartners(matches, goals, players, new Set(['2']))[0].points, 20);
 });
 
 test('forms duos in trios and excludes keepers, duplicate defenders and non-stat matches', () => {
   const matches = [match('1', {pinkDefs:['a','b','c','g','a']}),match('2',{countsForStats:false})];
   const rows = c.rankDefensivePartners(matches, [], players, new Set(['1','2']));
   assert.equal(rows.length, 3);
-  assert.ok(rows.every(r=>r.games===1 && r.points===18 && !r.ids.includes('g')));
+  assert.ok(rows.every(r=>r.games===1 && r.points===20 && !r.ids.includes('g')));
 });
 
 test('shared scorer applies match roles, results and events to player totals', () => {
@@ -57,16 +57,16 @@ test('shared scorer applies match roles, results and events to player totals', (
   const rows = c.buildFplTable(data);
   assert.deepEqual(Array.from(rows, row => row.id), ['keeper', 'defender', 'forward', 'opponent']);
   const byId = Object.fromEntries(Array.from(rows, row => [row.id, row]));
-  // Keeper: appearance 1 + win 5 + clean sheet 6 + goalkeeper goal 10.
-  assert.equal(byId.keeper.total, 22);
-  // Defender: appearance 1 + win 5 + clean sheet 6 + goal 6 + MOTM 3 + captain 1 - OTF 1.
-  assert.equal(byId.defender.total, 21);
+  // Keeper: appearance 1 + win 5 + clean sheet 8 + goalkeeper goal 9.
+  assert.equal(byId.keeper.total, 23);
+  // Defender: appearance 1 + win 5 + clean sheet 8 + goal 5 + MOTM 3 + captain 1 - OTF 1.
+  assert.equal(byId.defender.total, 22);
   assert.equal(byId.defender.captainMotm, 1);
-  // Forward: appearance 1 + win 3 + goal 4 + assist 3; the friendly does not count.
-  assert.equal(byId.forward.total, 11);
+  // Forward: appearance 1 + win 3 + goal 3 + assist 2; the friendly does not count.
+  assert.equal(byId.forward.total, 9);
   assert.equal(byId.forward.apps, 1);
-  // Opponent: appearance 1 + conceded two 2 - own goal 2.
-  assert.equal(byId.opponent.total, 1);
+  // Opponent: appearance 1 + conceded two 3 - own goal 2.
+  assert.equal(byId.opponent.total, 2);
   assert.equal(byId.opponent.concede2, 1);
   assert.equal(byId.opponent.og, 1);
 });
@@ -76,5 +76,14 @@ test('shared scorer awards defensive points for conceding one in a draw', () => 
     matches: [{ id: 'draw', playersPink: ['a'], playersBlue: ['b'], pinkDefs: ['a'], blueGKId: 'b', pinkGoals: 1, blueGoals: 1 }], goals: [] };
   const rows = c.buildFplTable(data);
   assert.deepEqual(Array.from(rows, row => [row.id, row.total, row.concede1, row.wins]),
-    [['a', 4, 1, 0], ['b', 4, 1, 0]]);
+    [['a', 5, 1, 0], ['b', 5, 1, 0]]);
+});
+
+
+test('awards two points for conceding exactly three in a defensive role', () => {
+  const data = { players: { a: { name: 'A' }, b: { name: 'B' } },
+    matches: [{ id: 'three', playersPink: ['a'], playersBlue: ['b'], pinkDefs: ['a'], pinkGoals: 0, blueGoals: 3 }], goals: [] };
+  const row = c.buildFplTable(data).find(r => r.id === 'a');
+  assert.equal(row.concede3, 1);
+  assert.equal(row.total, 3);
 });

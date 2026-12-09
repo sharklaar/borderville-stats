@@ -22,6 +22,7 @@ function computeSeasonRaw({
   cleanSheets,
   concededExactlyOneMatches,
   concededExactlyTwoMatches,
+  concededExactlyThreeMatches,
   ogs,
   otfs,
   motm,
@@ -47,13 +48,14 @@ function computeSeasonRaw({
     playedSeason +
     ((winsGK + winsDEF) * 5) +
     (winsOTHER * 3) +
-    (goalsGK * 10) +
-    (goalsDEF * 6) +
-    (goalsOTHER * 4) +
-    (asNumber(assists) * 3) +
-    (asNumber(cleanSheets) * 6) +
-    (asNumber(concededExactlyOneMatches) * 3) +
-    (asNumber(concededExactlyTwoMatches) * 2) +
+    (goalsGK * 9) +
+    (goalsDEF * 5) +
+    (goalsOTHER * 3) +
+    (asNumber(assists) * 2) +
+    (asNumber(cleanSheets) * 8) +
+    (asNumber(concededExactlyOneMatches) * 4) +
+    (asNumber(concededExactlyTwoMatches) * 3) +
+    (asNumber(concededExactlyThreeMatches) * 2) +
     (asNumber(motm) * 3) +
     asNumber(motmCaptain) +
     (asNumber(ogs) * -2) +

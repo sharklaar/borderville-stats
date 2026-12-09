@@ -1,6 +1,8 @@
 let ALL_PLAYERS = [];
 let AWARDS_BY_PLAYER_ID = {}; // { [playerId]: [{year, award}] }
 let SEASON_SUMMARY = null;
+let VALUE_HISTORY = new Map();
+let VALUE_WINDOW_SIZE = 0;
 
 const UI_STATE = {
   nameQuery: "",
@@ -20,8 +22,43 @@ function getCombinedFplPoints(player) {
   return num(player?.stats?.ovrCombined);
 }
 
+// Values use the club's last 15 completed statistical matches, including missed games.
+function buildValueHistory(data) {
+  const year = Number(data?.meta?.year);
+  const matches = safeArray(data?.matches)
+    .filter(m => m?.countsForStats !== false && m?.date && Number(m.season) <= year)
+    .sort((a, b) => b.date.localeCompare(a.date) || String(a.id).localeCompare(String(b.id)));
+  const window = matches.slice(0, 15);
+  const history = new Map();
+  for (const match of matches) {
+    for (const id of new Set([...safeArray(match.playersPink), ...safeArray(match.playersBlue)])) {
+      const row = history.get(id) || { appearances: 0, points: 0 };
+      row.appearances++;
+      history.set(id, row);
+    }
+  }
+  for (const match of window) {
+    const rows = buildFplTable({ players: data.players, matches: [match], goals: data.goals });
+    for (const row of rows) {
+      const entry = history.get(row.id);
+      if (entry) entry.points += row.total;
+    }
+  }
+  return { history, windowSize: window.length };
+}
+
+function valueInfo(player) {
+  const row = VALUE_HISTORY.get(player?.id) || { appearances: 0, points: 0 };
+  return { ...row, average: VALUE_WINDOW_SIZE ? row.points / VALUE_WINDOW_SIZE : 0,
+    eligible: row.appearances >= 5 && VALUE_WINDOW_SIZE > 0 };
+}
+
+function getPointsPerGame(player) {
+  return valueInfo(player).average;
+}
+
 function getAllPlayerRawPointValues() {
-  return (ALL_PLAYERS || []).map(getRawFplPoints);
+  return (ALL_PLAYERS || []).filter(p => valueInfo(p).eligible).map(getPointsPerGame);
 }
 
 function rawPointsToValueMillions(rawPoints) {
@@ -396,12 +433,12 @@ function buildTooltipText(player) {
   const position = meta.position ?? "—";
   const rawPoints = getRawFplPoints(player);
   const combinedPoints = getCombinedFplPoints(player);
-  const value = rawPointsToValueMillions(rawPoints);
+  const value = rawPointsToValueMillions(getPointsPerGame(player));
 
   const lines = [];
   lines.push(name);
   lines.push(`POS: ${position}`);
-  lines.push(`VALUE: £${value}m`);
+  lines.push(valueInfo(player).eligible ? `VALUE: £${value}m` : `VALUE: Provisional`);
   lines.push(`FPL PTS: ${rawPoints}${combinedPoints !== rawPoints ? ` (combined: ${Number(combinedPoints).toFixed(2)})` : ""}`);
   lines.push(`G/A/MOTM: ${s.goals ?? 0}/${s.assists ?? 0}/${s.motm2026 ?? 0} (${s.motm ?? 0})`);
   return lines.join("\n");
@@ -429,36 +466,40 @@ function buildValueTooltipText(player, meta) {
   const goalsOTHER = num(roleGoals.OTHER);
 
   const assists = num(s.assists);
-  const cleanSheets = num(s.cleanSheets);
+  const cleanSheets = num(s.fantasyCleanSheets);
   const concede1 = num(s.concededExactlyOneMatches2026);
   const concede2 = num(s.concededExactlyTwoMatches2026);
+  const concede3 = num(s.concededExactlyThreeMatches2026);
   const motm = num(s.motm2026);
   const captainMotm = num(s.motmCaptain2026);
   const ogs = num(s.ogs);
   const otfs = num(s.otfs);
   const rawSeason = getRawFplPoints(player);
   const combined = getCombinedFplPoints(player);
-  const valueM = rawPointsToValueMillions(rawSeason);
+  const valueM = rawPointsToValueMillions(getPointsPerGame(player));
   const playedLast10 = num(s.playedLast10);
   const matchesSeason = num(meta?.matchesCountForStatsInYear ?? meta?.matchesInYear ?? 0);
   const penalty = Math.max(0, rawSeason - combined);
   const totalApps = appsGK + appsDEF + appsOTHER;
 
   const lines = [];
-  lines.push(`Market Value: £${valueM}m`);
-  lines.push(`• Based on raw FPL points: ${rawSeason.toFixed(2)}`);
+  const info = valueInfo(player);
+  lines.push(info.eligible ? `Market Value: £${valueM}m` : `Market Value: Provisional (${info.appearances}/5 appearances)`);
+  lines.push(`• Last ${VALUE_WINDOW_SIZE} club games: ${info.points} points / ${VALUE_WINDOW_SIZE || 0} games = ${info.average.toFixed(2)} points per game`);
+  lines.push("• Missed games count as zero; the window carries across seasons.");
   lines.push("");
   lines.push("FPL scoring breakdown:");
   lines.push(`• Appearances: ${fmtSigned(totalApps)}  (${totalApps} × 1)`);
   lines.push(`• DEF/GK wins: ${fmtSigned((winsGK + winsDEF) * 5)}  (${winsGK + winsDEF} × 5)`);
   lines.push(`• Outfield wins: ${fmtSigned(winsOTHER * 3)}  (${winsOTHER} × 3)`);
-  lines.push(`• GK goals: ${fmtSigned(goalsGK * 10)}  (${goalsGK} × 10)`);
-  lines.push(`• DEF goals: ${fmtSigned(goalsDEF * 6)}  (${goalsDEF} × 6)`);
-  lines.push(`• Outfield goals: ${fmtSigned(goalsOTHER * 4)}  (${goalsOTHER} × 4)`);
-  lines.push(`• Assists: ${fmtSigned(assists * 3)}  (${assists} × 3)`);
-  lines.push(`• Clean sheets: ${fmtSigned(cleanSheets * 6)}  (${cleanSheets} × 6)`);
-  lines.push(`• Concede exactly 1: ${fmtSigned(concede1 * 3)}  (${concede1} × 3)`);
-  lines.push(`• Concede exactly 2: ${fmtSigned(concede2 * 2)}  (${concede2} × 2)`);
+  lines.push(`• GK goals: ${fmtSigned(goalsGK * 9)}  (${goalsGK} × 9)`);
+  lines.push(`• DEF goals: ${fmtSigned(goalsDEF * 5)}  (${goalsDEF} × 5)`);
+  lines.push(`• Outfield goals: ${fmtSigned(goalsOTHER * 3)}  (${goalsOTHER} × 3)`);
+  lines.push(`• Assists: ${fmtSigned(assists * 2)}  (${assists} × 2)`);
+  lines.push(`• Clean sheets: ${fmtSigned(cleanSheets * 8)}  (${cleanSheets} × 8)`);
+  lines.push(`• Concede exactly 1: ${fmtSigned(concede1 * 4)}  (${concede1} × 4)`);
+  lines.push(`• Concede exactly 2: ${fmtSigned(concede2 * 3)}  (${concede2} × 3)`);
+  lines.push(`• Concede exactly 3: ${fmtSigned(concede3 * 2)}  (${concede3} × 2)`);
   lines.push(`• MOTM: ${fmtSigned(motm * 3)}  (${motm} × 3)`);
   lines.push(`• Captain MOTM bonus: ${fmtSigned(captainMotm)}  (${captainMotm} × 1)`);
   lines.push(`• OTFs: ${fmtSigned(otfs * -1)}  (${otfs} × -1)`);
@@ -506,6 +547,7 @@ async function loadAggregated() {
       : "unknown";
 
     ALL_PLAYERS = Object.values(payload?.players ?? {}).filter(p => !p?.meta?.excluded);
+    ({ history: VALUE_HISTORY, windowSize: VALUE_WINDOW_SIZE } = buildValueHistory(payload));
 
     // Build awards map (safe even if hofPayload null)
     AWARDS_BY_PLAYER_ID = buildAwardsByPlayerId(ALL_PLAYERS, hofPayload);
@@ -563,8 +605,8 @@ const getCombinedPoints = (p) => getCombinedFplPoints(p);
   // 2) Stat filter / sort
   if (mode === "ovr") {
   list.sort((a, b) => {
-    const ar = getRawPoints(a);
-    const br = getRawPoints(b);
+    const ar = valueInfo(a).eligible ? getPointsPerGame(a) : -Infinity;
+    const br = valueInfo(b).eligible ? getPointsPerGame(b) : -Infinity;
     if (br !== ar) return br - ar;
 
     const ac = getCombinedPoints(a);
@@ -638,7 +680,7 @@ const getCombinedPoints = (p) => getCombinedFplPoints(p);
   const base = `Showing ${list.length} of ${ALL_PLAYERS.length} players`;
   const bits = [];
   if (q) bits.push(`name: "${q}"`);
-  if (mode === "ovr") bits.push(`sorted: value / FPL points`);
+  if (mode === "ovr") bits.push(`sorted: value / last 15 club games`);
   else if (mode !== "all") bits.push(`filter: ${mode} > 0`);
   statusEl.textContent = bits.length ? `${base} (${bits.join(", ")})` : base;
 }
@@ -668,7 +710,7 @@ function renderPlayers(players, cardsEl, datasetMeta) {
     const hasLegendCard = num(capsAll) >= 200;
 
     const rawPoints = getRawFplPoints(p);
-    const value = rawPointsToValueMillions(rawPoints);
+    const value = rawPointsToValueMillions(getPointsPerGame(p));
 
     const position = playerMeta.position ?? "—";
     const photoSrc = photoPathFromName(name) || fallbackSrc;
@@ -727,7 +769,7 @@ function renderPlayers(players, cardsEl, datasetMeta) {
           <div class="rating-block" data-tooltip="${escapeHtml(buildValueTooltipText(p, datasetMeta))}">
             <div class="mv-label">Market Value</div>
             <div class="mv-value">
-              <span class="mv-currency">${name === "Rob Mosley" ? "€" : "£"}</span>${value}<span class="mv-suffix">m</span>
+              ${valueInfo(p).eligible ? `<span class="mv-currency">${name === "Rob Mosley" ? "€" : "£"}</span>${value}<span class="mv-suffix">m</span>` : `<span class="mv-suffix">Provisional (${valueInfo(p).appearances}/5)</span>`}
             </div>
           </div>
         </div>

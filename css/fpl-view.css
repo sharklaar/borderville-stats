@@ -284,3 +284,11 @@
     min-width: 100%;
   }
 }
+
+.fpl-table th button {
+  border: 0; background: transparent; color: inherit; font: inherit;
+  letter-spacing: inherit; padding: 0; cursor: pointer; white-space: nowrap;
+}
+.fpl-table th[aria-sort="ascending"] button::after { content: " ▲"; }
+.fpl-table th[aria-sort="descending"] button::after { content: " ▼"; }
+.fpl-table th button:focus-visible { outline: 2px solid #4f0d63; outline-offset: 3px; }

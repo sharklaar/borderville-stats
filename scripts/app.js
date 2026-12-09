@@ -438,7 +438,7 @@ function buildTooltipText(player) {
   const lines = [];
   lines.push(name);
   lines.push(`POS: ${position}`);
-  lines.push(valueInfo(player).eligible ? `VALUE: £${value}m` : `VALUE: Provisional`);
+  lines.push(valueInfo(player).eligible ? `VALUE: £${value}m` : valueInfo(player).appearances ? `VALUE: Provisional` : `VALUE: N/A`);
   lines.push(`FPL PTS: ${rawPoints}${combinedPoints !== rawPoints ? ` (combined: ${Number(combinedPoints).toFixed(2)})` : ""}`);
   lines.push(`G/A/MOTM: ${s.goals ?? 0}/${s.assists ?? 0}/${s.motm2026 ?? 0} (${s.motm ?? 0})`);
   return lines.join("\n");
@@ -484,7 +484,7 @@ function buildValueTooltipText(player, meta) {
 
   const lines = [];
   const info = valueInfo(player);
-  lines.push(info.eligible ? `Market Value: £${valueM}m` : `Market Value: Provisional (${info.appearances}/5 appearances)`);
+  lines.push(info.eligible ? `Market Value: £${valueM}m` : info.appearances ? `Market Value: Provisional (${info.appearances}/5 appearances)` : `Market Value: N/A`);
   lines.push(`• Last ${VALUE_WINDOW_SIZE} club games: ${info.points} points / ${VALUE_WINDOW_SIZE || 0} games = ${info.average.toFixed(2)} points per game`);
   lines.push("• Missed games count as zero; the window carries across seasons.");
   lines.push("");
@@ -603,7 +603,7 @@ const getRawPoints = (p) => getRawFplPoints(p);
 const getCombinedPoints = (p) => getCombinedFplPoints(p);
 
   // 2) Stat filter / sort
-  if (mode === "ovr") {
+  if (mode === "ovr" || mode === "all") {
   list.sort((a, b) => {
     const ar = valueInfo(a).eligible ? getPointsPerGame(a) : -Infinity;
     const br = valueInfo(b).eligible ? getPointsPerGame(b) : -Infinity;
@@ -648,29 +648,7 @@ const getCombinedPoints = (p) => getCombinedFplPoints(p);
         .filter((p) => getStat(p) > 0)
         .sort((a, b) => getStat(b) - getStat(a));
     }
-  } else {
-  list.sort((a, b) => {
-    const ar = getRawPoints(a);
-    const br = getRawPoints(b);
-    if (br !== ar) return br - ar;
-
-    const ac = getCombinedPoints(a);
-    const bc = getCombinedPoints(b);
-    if (bc !== ac) return bc - ac;
-
-    const ag = a?.stats?.goals ?? 0;
-    const bg = b?.stats?.goals ?? 0;
-    if (bg !== ag) return bg - ag;
-
-    const aa = a?.stats?.assists ?? 0;
-    const ba = b?.stats?.assists ?? 0;
-    if (ba !== aa) return ba - aa;
-
-    const aCaps = a?.stats?.caps2026 ?? a?.stats?.caps ?? 0;
-    const bCaps = b?.stats?.caps2026 ?? b?.stats?.caps ?? 0;
-    return bCaps - aCaps;
-  });
-}
+  }
 
   // Render
   cardsEl.innerHTML = "";
@@ -769,7 +747,7 @@ function renderPlayers(players, cardsEl, datasetMeta) {
           <div class="rating-block" data-tooltip="${escapeHtml(buildValueTooltipText(p, datasetMeta))}">
             <div class="mv-label">Market Value</div>
             <div class="mv-value">
-              ${valueInfo(p).eligible ? `<span class="mv-currency">${name === "Rob Mosley" ? "€" : "£"}</span>${value}<span class="mv-suffix">m</span>` : `<span class="mv-suffix">Provisional (${valueInfo(p).appearances}/5)</span>`}
+              ${valueInfo(p).eligible ? `<span class="mv-currency">${name === "Rob Mosley" ? "€" : "£"}</span>${value}<span class="mv-suffix">m</span>` : `<span class="mv-suffix">${valueInfo(p).appearances ? `Provisional (${valueInfo(p).appearances}/5)` : "N/A"}</span>`}
             </div>
           </div>
         </div>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Borderville FC Stats</title>
 
-  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/styles.css?v=predictions2" />
   <link rel="icon" href="./images/favicon.png" type="image/png">
 </head>
 <body>
@@ -42,8 +42,22 @@
       <div><p class="fixture-modal__eyebrow">BORDERVILLE · MATCH DAY</p><h2 id="fixture-modal-title">The teams are in</h2><p id="fixture-modal-date" class="fixture-modal__date"></p></div>
       <button type="button" class="fixture-modal__close" aria-label="Close fixture">×</button>
     </div>
+    <section class="fixture-prediction" aria-labelledby="prediction-heading">
+      <h3 id="prediction-heading">Predict the result</h3>
+      <form id="prediction-form">
+        <div class="prediction-scores">
+          <select id="prediction-pink" size="3" aria-label="Predicted Pink goals"></select>
+          <span aria-hidden="true">–</span>
+          <select id="prediction-blue" size="3" aria-label="Predicted Blue goals"></select>
+        </div>
+      </form>
+    </section>
     <div class="fixture-modal__teams" id="fixture-modal-teams"></div>
-    <div class="fixture-prediction"><a id="prediction-link" class="prediction-link" href="/predict">Predict the score</a></div>
+    <div class="fixture-prediction fixture-prediction--footer">
+      <button type="submit" form="prediction-form" id="prediction-save">Save prediction</button>
+      <p id="prediction-status" role="status" aria-live="polite"></p>
+      <div id="prediction-summary" class="prediction-summary" hidden></div>
+    </div>
   </dialog>
 
   <a class="tournoi-cta" id="fixture-link" href="fixture.html" hidden>
@@ -108,6 +122,6 @@
 
 <div id="tooltip" class="ovr-tooltip hidden"></div>
   <script src="./scripts/admin-menu.js"></script>
-<script src="./scripts/upcoming-fixture.js?v=predictions1"></script>
+<script src="./scripts/upcoming-fixture.js?v=predictions2"></script>
 </body>
 </html>

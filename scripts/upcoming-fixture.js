@@ -12,8 +12,6 @@
     if (!response.ok) return;
     const { fixture } = await response.json();
     if (!fixture) return;
-    const link = document.getElementById('prediction-link');
-    if (link) link.href = '/predict?match=' + encodeURIComponent(fixture.id);
     const fixtureLink = document.getElementById('fixture-link');
     if (fixtureLink) { fixtureLink.hidden = false; fixtureLink.addEventListener('click', event => { event.preventDefault(); modal.showModal(); }); }
     date.textContent = new Date(fixture.date + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
@@ -40,5 +38,71 @@
     }
     modal.showModal();
     close.focus();
+    initialisePrediction(fixture.id);
   } catch (_) { /* A missing or unavailable fixture leaves the homepage unchanged. */ }
 })();
+
+async function initialisePrediction(matchId) {
+  const form = document.getElementById('prediction-form');
+  if (!form) return;
+  const pink = document.getElementById('prediction-pink');
+  const blue = document.getElementById('prediction-blue');
+  const save = document.getElementById('prediction-save');
+  const status = document.getElementById('prediction-status');
+  const summary = document.getElementById('prediction-summary');
+  const storageKey = 'borderville-prediction-draft-' + matchId;
+  let loginRequired = false;
+  save.disabled = true;
+  for (const select of [pink, blue]) {
+    for (let i = 0; i <= 30; i++) select.add(new Option(String(i), String(i)));
+    select.value = '0';
+  }
+  try {
+    const draft = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
+    if (draft) { pink.value = draft.pink; blue.value = draft.blue; }
+  } catch (_) { /* A draft is optional. */ }
+
+  function showResult(data) {
+    if (data.submitted) {
+      pink.value = String(data.prediction.pink);
+      blue.value = String(data.prediction.blue);
+      pink.disabled = blue.disabled = true;
+      save.hidden = true;
+      status.textContent = 'Prediction saved';
+      summary.replaceChildren();
+      for (const text of [`Pink win: ${data.summary.pinkPercent}%`, `Blue win: ${data.summary.bluePercent}%`,
+        `Most predicted: ${data.summary.mostPredicted.map(score => `${score.pink}–${score.blue}`).join(', ')}`]) {
+        const item = document.createElement('span'); item.textContent = text; summary.appendChild(item);
+      }
+      summary.hidden = false;
+      try { sessionStorage.removeItem(storageKey); } catch (_) {}
+    } else if (data.closed) {
+      pink.disabled = blue.disabled = true;
+      save.hidden = true;
+      status.textContent = 'Predictions are closed';
+    }
+  }
+  function signIn() {
+    try { sessionStorage.setItem(storageKey, JSON.stringify({ pink: pink.value, blue: blue.value })); } catch (_) {}
+    location.href = '/predict?match=' + encodeURIComponent(matchId);
+  }
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (loginRequired) { signIn(); return; }
+    save.disabled = true; status.textContent = 'Saving…';
+    try {
+      const response = await fetch('/predict/api', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ matchId, pink: Number(pink.value), blue: Number(blue.value) }) });
+      if (response.status === 401 || response.redirected) { signIn(); return; }
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Unable to save your prediction.');
+      showResult(data);
+    } catch (error) { status.textContent = error.message || 'Unable to save your prediction.'; save.disabled = false; }
+  });
+  try {
+    const response = await fetch('/predict/api?match=' + encodeURIComponent(matchId), { cache: 'no-store' });
+    if (response.status === 401 || response.redirected) { loginRequired = true; return; }
+    if (!response.ok) throw new Error('Unable to load predictions.');
+    showResult(await response.json());
+  } catch (_) { loginRequired = true; } finally { save.disabled = false; }
+}

@@ -1,5 +1,4 @@
 import { scorePredictions } from "./score-predictions.mjs";
-import { predictionPage } from "./prediction-page.mjs";
 import { adminNavigation } from "./admin-navigation.mjs";
 import { adminTheme } from "./admin-theme.mjs";
 import { listEditableGames, editGame, deleteGame } from "./game-edit.mjs";
@@ -56,7 +55,7 @@ export default {
       const identity = await hasAdminAccess(request, { ...env, ACCESS_AUDIENCE: env.PREDICTIONS_ACCESS_AUDIENCE });
       if (!identity || typeof identity.email !== 'string' || !identity.email.trim()) return jsonResponse({ error: "Sign in to make a prediction." }, 401);
       if (url.pathname === "/predict/api") return scorePredictions(request, env, identity);
-      if (request.method === "GET") return htmlResponse(predictionPage());
+      if (request.method === "GET") return Response.redirect(new URL("/", request.url), 302);
       return new Response("Not found", { status: 404 });
     }
 

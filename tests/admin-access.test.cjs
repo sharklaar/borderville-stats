@@ -31,7 +31,7 @@ test('admin routes require a valid Access assertion with the configured audience
     assert.equal((await call('/predict', predictionToken, { ...env })).status, 401);
     assert.equal((await call('/predict', await token(), predictionEnv)).status, 401);
     assert.equal((await call('/admin', predictionToken, predictionEnv)).status, 401);
-    assert.equal((await call('/predict', predictionToken, predictionEnv)).status, 200);
+    assert.equal((await call('/predict', predictionToken, predictionEnv)).status, 302);
     const good = await token();
     assert.equal((await (await call('/api/admin/session', good)).json()).authenticated, true);
     const html = await (await call('/admin', good)).text();

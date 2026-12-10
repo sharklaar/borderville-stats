@@ -2202,3 +2202,12 @@ body { scroll-padding-top: 60px; } /* helps anchor links etc */
 }
 
 .prediction-link { display: inline-block; padding: 9px 18px; border-radius: 8px; background: #f2b8d2; color: #15233a; font-weight: bold; text-decoration: none; }
+
+/* Align the score selectors with the two teams. */
+.fixture-prediction { padding: 4px 20px 8px; }
+.fixture-prediction--footer { padding: 6px 20px 12px; }
+.prediction-scores { display: grid; grid-template-columns: 1fr 28px 1fr; gap: 0; align-items: center; }
+.prediction-scores select { justify-self: center; width: 64px; height: 62px; }
+#prediction-save { margin-top: 0; }
+.fixture-prediction p:empty { display: none; }
+@media (max-width: 480px) { .fixture-prediction { padding: 3px 10px 6px; } .fixture-prediction--footer { padding: 6px 10px 10px; } }

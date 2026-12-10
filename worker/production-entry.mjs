@@ -9,7 +9,7 @@ export default {
     if (request.method === 'GET' && path === '/data/aggregated.json') return testSiteStatistics(env);
     const season = path.match(/^\/data\/season-(20\d{2}|2100)\.json$/);
     if (request.method === 'GET' && season && Number(season[1]) >= 2026) return testSiteStatistics(env, Number(season[1]));
-    if (path === '/api/fixtures/upcoming' || path === '/admin' || path.startsWith('/admin/') || path.startsWith('/api/admin/')) return app.fetch(request, env, ctx);
+    if (path === '/predict' || path === '/predict/api' || path === '/api/fixtures/upcoming' || path === '/admin' || path.startsWith('/admin/') || path.startsWith('/api/admin/')) return app.fetch(request, env, ctx);
     // The legacy Airtable and prediction endpoints are not part of this migration.
     if (path.startsWith('/api/') || path === '/match-entry' || path === '/players' || path === '/subs') return new Response('Not found', { status: 404 });
     return env.ASSETS.fetch(request);

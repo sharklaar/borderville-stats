@@ -8,6 +8,8 @@ test('production routing fails closed for admin and blocks old API endpoints', a
   const call = path => worker.fetch(new Request('https://example.test' + path), env);
   assert.equal(await (await call('/')).text(), 'public asset');
   assert.equal((await call('/admin')).status, 401);
+  assert.equal((await call('/predict')).status, 401);
+  assert.equal((await call('/predict/api')).status, 401);
   assert.equal((await call('/api/admin/players')).status, 401);
   assert.equal((await call('/data/aggregated.json')).status, 503);
   assert.equal((await call('/api/players')).status, 404);

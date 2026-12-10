@@ -12,6 +12,10 @@
     if (!response.ok) return;
     const { fixture } = await response.json();
     if (!fixture) return;
+    const link = document.getElementById('prediction-link');
+    if (link) link.href = '/predict?match=' + encodeURIComponent(fixture.id);
+    const fixtureLink = document.getElementById('fixture-link');
+    if (fixtureLink) { fixtureLink.hidden = false; fixtureLink.addEventListener('click', event => { event.preventDefault(); modal.showModal(); }); }
     date.textContent = new Date(fixture.date + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
     for (const side of ['pink', 'blue']) {
       const section = document.createElement('section');

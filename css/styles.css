@@ -2168,3 +2168,37 @@ body { scroll-padding-top: 60px; } /* helps anchor links etc */
   .fixture-modal__team li { font-size: .78rem; gap: 6px; }
   .fixture-modal__photo { width: 30px; height: 30px; flex-basis: 30px; }
 }
+
+/* Compact team sheet and prediction controls */
+.fixture-modal { max-height: min(94dvh, 900px); overflow-y: auto; }
+.fixture-modal__header { padding: 16px 20px 12px; }
+.fixture-modal__header h2 { font-size: clamp(1.35rem, 4vw, 1.8rem); }
+.fixture-modal__eyebrow { margin-bottom: 4px; }
+.fixture-modal__date { margin-top: 4px; font-size: .85rem; }
+.fixture-modal__close { width: 36px; height: 36px; }
+.fixture-modal__teams { padding: 0 20px; gap: 8px; }
+.fixture-modal__team { padding: 10px; }
+.fixture-modal__team h3 { margin-bottom: 7px; font-size: 1rem; }
+.fixture-modal__team ul { gap: 3px; }
+.fixture-modal__team li { font-size: .82rem; gap: 6px; }
+.fixture-modal__photo { width: 26px; height: 26px; flex-basis: 26px; }
+.fixture-prediction { padding: 12px 20px 18px; text-align: center; }
+.fixture-prediction h3 { margin: 0; font-size: 1.05rem; }
+.fixture-prediction p { margin: 4px 0 8px; color: #b8c4d7; font-size: .82rem; }
+.prediction-scores { display: flex; justify-content: center; align-items: center; gap: 14px; }
+.prediction-scores label { display: grid; gap: 3px; font-size: .8rem; font-weight: bold; }
+.prediction-scores select { width: 65px; height: 68px; padding: 3px; border-radius: 8px; font-size: 1.05rem; text-align: center; color: #15233a; background: white; }
+#prediction-save { margin-top: 8px; padding: 8px 18px; border: 0; border-radius: 8px; background: #f2b8d2; color: #15233a; font: inherit; font-weight: bold; cursor: pointer; }
+#prediction-save:disabled { opacity: .6; cursor: default; }
+.prediction-summary { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 18px; font-size: .85rem; }
+.prediction-summary[hidden], .fixture-prediction[hidden] { display: none; }
+@media (max-width: 480px) {
+  .fixture-modal__header { padding: 12px 12px 8px; }
+  .fixture-modal__teams { padding: 0 10px; }
+  .fixture-modal__team { padding: 8px 6px; }
+  .fixture-modal__team li { font-size: .72rem; }
+  .fixture-modal__photo { width: 24px; height: 24px; flex-basis: 24px; }
+  .fixture-prediction { padding: 10px 12px 14px; }
+}
+
+.prediction-link { display: inline-block; padding: 9px 18px; border-radius: 8px; background: #f2b8d2; color: #15233a; font-weight: bold; text-decoration: none; }

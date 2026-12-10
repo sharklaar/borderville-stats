@@ -6,7 +6,7 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[2]
 HTML = ('index.html', 'fixture.html', 'fpl-view.html', 'hall-of-fame.html', 'leaderboards.html', 'results.html', 'rules.html', 'super-secret-subs-page.html', 'tournoi.html', '404.html')
-SCRIPTS = ('season-select.js', 'admin-menu.js', 'app.js', 'fixture-link.js', 'fixture.js', 'fpl-scoring.js', 'fpl-view.js', 'leaderboards.js', 'results.js', 'season-summary.js', 'subs.js', 'upcoming-fixture.js')
+SCRIPTS = ('season-select.js', 'admin-menu.js', 'app.js', 'fixture-link.js', 'fixture.js', 'fpl-scoring.js', 'fpl-view.js', 'leaderboards.js', 'results.js', 'season-summary.js', 'score-prediction.js', 'subs.js', 'upcoming-fixture.js')
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output', type=Path, required=True)
 args = parser.parse_args()

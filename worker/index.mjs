@@ -51,6 +51,8 @@ export default {
       return new Response("Not found", { status: 404 });
     }
 
+    if (url.pathname === "/api/score-predictions") return scorePredictions(request, env);
+
     if (url.pathname === "/predict" || url.pathname === "/predict/api") {
       const identity = await hasAdminAccess(request, { ...env, ACCESS_AUDIENCE: env.PREDICTIONS_ACCESS_AUDIENCE });
       if (!identity || typeof identity.email !== 'string' || !identity.email.trim()) return jsonResponse({ error: "Sign in to make a prediction." }, 401);

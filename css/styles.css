@@ -2211,3 +2211,15 @@ body { scroll-padding-top: 60px; } /* helps anchor links etc */
 #prediction-save { margin-top: 0; }
 .fixture-prediction p:empty { display: none; }
 @media (max-width: 480px) { .fixture-prediction { padding: 3px 10px 6px; } .fixture-prediction--footer { padding: 6px 10px 10px; } }
+
+/* Broadcast-style score wheels */
+.score-wheel { justify-self: center; position: relative; display: grid; grid-template-rows: 16px 38px 16px; width: 72px; overflow: hidden; border: 1px solid #53617a; border-radius: 11px; background: #0a1427; box-shadow: 0 6px 18px #02091780, inset 0 1px 0 #ffffff1a; }
+.score-wheel--pink { border-bottom: 3px solid #f19abe; }
+.score-wheel--blue { border-bottom: 3px solid #8bc8f4; }
+.score-wheel__value { display: grid; place-items: center; background: linear-gradient(135deg,#293951,#17253c); color: white; font-size: 1.7rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.score-wheel__step { display: grid; place-items: center; padding: 0; border: 0; background: #101d31; color: #c4cfdf; font-size: .55rem; cursor: pointer; }
+.score-wheel__step:hover:not(:disabled) { color: white; background: #30415d; }
+.score-wheel__step:disabled { opacity: .3; cursor: default; }
+.score-wheel__step:focus-visible, .score-wheel__select:focus-visible { outline: 2px solid white; outline-offset: -2px; }
+.prediction-scores .score-wheel__select { position: absolute; width: 1px; height: 1px; padding: 0; opacity: 0; overflow: hidden; }
+.prediction-scores > span { font-size: 1.5rem; font-weight: 800; color: #c9d5e5; }

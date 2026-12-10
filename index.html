@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Borderville FC Stats</title>
 
-  <link rel="stylesheet" href="./css/styles.css?v=predictions2" />
+  <link rel="stylesheet" href="./css/styles.css?v=predictions4" />
   <link rel="icon" href="./images/favicon.png" type="image/png">
 </head>
 <body>
@@ -46,9 +46,19 @@
       <h3 id="prediction-heading">Predict the result</h3>
       <form id="prediction-form">
         <div class="prediction-scores">
-          <select id="prediction-pink" size="3" aria-label="Predicted Pink goals"></select>
+          <div class="score-wheel score-wheel--pink">
+            <button type="button" class="score-wheel__step" data-wheel="pink" data-delta="1" aria-label="Increase pink score">▲</button>
+            <output id="score-pink" class="score-wheel__value" aria-live="polite">0</output>
+            <button type="button" class="score-wheel__step" data-wheel="pink" data-delta="-1" aria-label="Decrease pink score">▼</button>
+            <select id="prediction-pink" aria-label="Predicted Pink goals" class="score-wheel__select" aria-hidden="true" tabindex="-1"></select>
+          </div>
           <span aria-hidden="true">–</span>
-          <select id="prediction-blue" size="3" aria-label="Predicted Blue goals"></select>
+          <div class="score-wheel score-wheel--blue">
+            <button type="button" class="score-wheel__step" data-wheel="blue" data-delta="1" aria-label="Increase blue score">▲</button>
+            <output id="score-blue" class="score-wheel__value" aria-live="polite">0</output>
+            <button type="button" class="score-wheel__step" data-wheel="blue" data-delta="-1" aria-label="Decrease blue score">▼</button>
+            <select id="prediction-blue" aria-label="Predicted Blue goals" class="score-wheel__select" aria-hidden="true" tabindex="-1"></select>
+          </div>
         </div>
       </form>
     </section>
@@ -122,6 +132,6 @@
 
 <div id="tooltip" class="ovr-tooltip hidden"></div>
   <script src="./scripts/admin-menu.js"></script>
-<script src="./scripts/upcoming-fixture.js?v=predictions2"></script>
+<script src="./scripts/upcoming-fixture.js?v=predictions4"></script>
 </body>
 </html>

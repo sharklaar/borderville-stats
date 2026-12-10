@@ -50,59 +50,83 @@ async function initialisePrediction(matchId) {
   const save = document.getElementById('prediction-save');
   const status = document.getElementById('prediction-status');
   const summary = document.getElementById('prediction-summary');
-  const storageKey = 'borderville-prediction-draft-' + matchId;
-  let loginRequired = false;
+  let voter;
+  try {
+    voter = localStorage.getItem('borderville-prediction-voter');
+    if (!voter) { voter = crypto.randomUUID(); localStorage.setItem('borderville-prediction-voter', voter); }
+  } catch (_) { status.textContent = 'Enable browser storage to predict.'; save.disabled = true; return; }
   save.disabled = true;
   for (const select of [pink, blue]) {
     for (let i = 0; i <= 30; i++) select.add(new Option(String(i), String(i)));
     select.value = '0';
   }
-  try {
-    const draft = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
-    if (draft) { pink.value = draft.pink; blue.value = draft.blue; }
-  } catch (_) { /* A draft is optional. */ }
+  const wheels = [pink, blue];
+  function updateWheels() {
+    for (const select of wheels) {
+      const side = select.id.endsWith('pink') ? 'pink' : 'blue';
+      document.getElementById('score-' + side).textContent = select.value;
+      for (const button of form.querySelectorAll('[data-wheel="' + side + '"]')) {
+        button.disabled = select.disabled || (button.dataset.delta === '1' ? Number(select.value) >= 30 : Number(select.value) <= 0);
+      }
+    }
+  }
+  for (const select of wheels) {
+    select.addEventListener('change', updateWheels);
+    select.parentElement.addEventListener('wheel', event => {
+      if (select.disabled) return;
+      event.preventDefault();
+      select.value = String(Math.max(0, Math.min(30, Number(select.value) + (event.deltaY < 0 ? 1 : -1))));
+      updateWheels();
+    }, { passive: false });
+  }
+  form.querySelectorAll('[data-wheel]').forEach(button => button.addEventListener('click', () => {
+    const select = button.dataset.wheel === 'pink' ? pink : blue;
+    select.value = String(Math.max(0, Math.min(30, Number(select.value) + Number(button.dataset.delta))));
+    updateWheels();
+  }));
+
+  updateWheels();
 
   function showResult(data) {
     if (data.submitted) {
       pink.value = String(data.prediction.pink);
       blue.value = String(data.prediction.blue);
       pink.disabled = blue.disabled = true;
+      updateWheels();
       save.hidden = true;
       status.textContent = 'Prediction saved';
       summary.replaceChildren();
-      for (const text of [`Pink win: ${data.summary.pinkPercent}%`, `Blue win: ${data.summary.bluePercent}%`,
-        `Most predicted: ${data.summary.mostPredicted.map(score => `${score.pink}–${score.blue}`).join(', ')}`]) {
-        const item = document.createElement('span'); item.textContent = text; summary.appendChild(item);
+      if (data.summary) {
+        for (const text of [`Pink win: ${data.summary.pinkPercent}%`, `Blue win: ${data.summary.bluePercent}%`,
+          `Most predicted: ${data.summary.mostPredicted.map(score => `${score.pink}–${score.blue}`).join(', ')}`]) {
+          const item = document.createElement('span'); item.textContent = text; summary.appendChild(item);
+        }
+        summary.hidden = false;
+      } else {
+        status.textContent = 'Prediction saved · Results appear after 3 predictions';
       }
-      summary.hidden = false;
-      try { sessionStorage.removeItem(storageKey); } catch (_) {}
     } else if (data.closed) {
       pink.disabled = blue.disabled = true;
+      updateWheels();
       save.hidden = true;
       status.textContent = 'Predictions are closed';
     }
   }
-  function signIn() {
-    try { sessionStorage.setItem(storageKey, JSON.stringify({ pink: pink.value, blue: blue.value })); } catch (_) {}
-    location.href = '/predict?match=' + encodeURIComponent(matchId);
-  }
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (loginRequired) { signIn(); return; }
     save.disabled = true; status.textContent = 'Saving…';
     try {
-      const response = await fetch('/predict/api', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      const response = await fetch('/api/score-predictions', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Prediction-Voter': voter },
         body: JSON.stringify({ matchId, pink: Number(pink.value), blue: Number(blue.value) }) });
-      if (response.status === 401 || response.redirected) { signIn(); return; }
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Unable to save your prediction.');
       showResult(data);
     } catch (error) { status.textContent = error.message || 'Unable to save your prediction.'; save.disabled = false; }
   });
   try {
-    const response = await fetch('/predict/api?match=' + encodeURIComponent(matchId), { cache: 'no-store' });
-    if (response.status === 401 || response.redirected) { loginRequired = true; return; }
+    const response = await fetch('/api/score-predictions?match=' + encodeURIComponent(matchId), { cache: 'no-store', headers: { 'X-Prediction-Voter': voter } });
     if (!response.ok) throw new Error('Unable to load predictions.');
     showResult(await response.json());
-  } catch (_) { loginRequired = true; } finally { save.disabled = false; }
+  } catch (_) { status.textContent = 'Unable to load predictions.'; save.disabled = true; return; }
+  save.disabled = false;
 }

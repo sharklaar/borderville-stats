@@ -12,6 +12,7 @@
   "vars": {
     "ACCESS_TEAM_DOMAIN": "restless-bush-59bb.cloudflareaccess.com",
     "ACCESS_AUDIENCE": "2389a0e5f69babc4281f812229b370930438e34d8f50030d2d26dc3befb0a9ef",
+    "PREDICTIONS_UK_ONLY": "true",
     "PREDICTIONS_ACCESS_AUDIENCE": "8b627efeddc1e5a5bf2ca9106dbde56a9f2e93065df59a3e9c029645acc58026",
     "ENABLE_MATCH_WRITES": "production"
   },

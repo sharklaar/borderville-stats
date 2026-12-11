@@ -2,11 +2,12 @@ let ALL_PLAYERS = [];
 let AWARDS_BY_PLAYER_ID = {}; // { [playerId]: [{year, award}] }
 let SEASON_SUMMARY = null;
 let VALUE_HISTORY = new Map();
+let SEASON_POINTS = new Map();
 let VALUE_WINDOW_SIZE = 0;
 
 const UI_STATE = {
   nameQuery: "",
-  statFilter: "all", // all | ovr | goals | ogs | cleanSheets | otfs | motm
+  statFilter: "all",
 };
 
 function num(v) {
@@ -26,7 +27,7 @@ function getCombinedFplPoints(player) {
 function buildValueHistory(data) {
   const year = Number(data?.meta?.year);
   const matches = safeArray(data?.matches)
-    .filter(m => m?.countsForStats !== false && m?.date && Number(m.season) <= year)
+    .filter(m => m?.countsForStats !== false && m?.date && fplMatchSeason(m) <= year)
     .sort((a, b) => b.date.localeCompare(a.date) || String(a.id).localeCompare(String(b.id)));
   const window = matches.slice(0, 15);
   const history = new Map();
@@ -527,6 +528,7 @@ async function loadAggregated() {
   const statSelect = document.getElementById("statFilter");
 
   try {
+    status.hidden = false;
     status.textContent = "Fetching aggregated stats…";
 
     const [resAgg, resHof] = await Promise.all([
@@ -548,6 +550,10 @@ async function loadAggregated() {
 
     ALL_PLAYERS = Object.values(payload?.players ?? {}).filter(p => !p?.meta?.excluded);
     ({ history: VALUE_HISTORY, windowSize: VALUE_WINDOW_SIZE } = buildValueHistory(payload));
+    SEASON_POINTS = new Map(buildFplTable(payload).map(({ id, total, apps }) => [
+      id, { totalPoints: total, ppg: total / apps }
+    ]));
+    UI_STATE.statFilter = statSelect?.value || "all";
 
     // Build awards map (safe even if hofPayload null)
     AWARDS_BY_PLAYER_ID = buildAwardsByPlayerId(ALL_PLAYERS, hofPayload);
@@ -556,7 +562,7 @@ async function loadAggregated() {
     if (nameInput) {
       nameInput.addEventListener("input", () => {
         UI_STATE.nameQuery = (nameInput.value ?? "").trim().toLowerCase();
-        applyFiltersAndRender(cards, status, payload.meta);
+        applyFiltersAndRender(cards, payload.meta);
       });
     }
 
@@ -564,7 +570,7 @@ async function loadAggregated() {
     if (statSelect) {
       statSelect.addEventListener("change", () => {
         UI_STATE.statFilter = statSelect.value || "all";
-        applyFiltersAndRender(cards, status, payload.meta);
+        applyFiltersAndRender(cards, payload.meta);
       });
     }
 
@@ -573,7 +579,8 @@ async function loadAggregated() {
     initCardFlip();
     initAwardsToggle();
 
-    applyFiltersAndRender(cards, status, payload.meta);
+    applyFiltersAndRender(cards, payload.meta);
+    status.hidden = true;
   } catch (err) {
     console.error(err);
     status.textContent = "Failed to load aggregated stats (check console).";
@@ -583,7 +590,7 @@ async function loadAggregated() {
 // -----------------------------
 // Sorting / filtering
 // -----------------------------
-function applyFiltersAndRender(cardsEl, statusEl, meta) {
+function applyFiltersAndRender(cardsEl, meta) {
   const q = UI_STATE.nameQuery;
   const mode = UI_STATE.statFilter;
 
@@ -598,10 +605,6 @@ function applyFiltersAndRender(cardsEl, statusEl, meta) {
     ? ALL_PLAYERS.slice()
     : ALL_PLAYERS.filter((p) => getSearchHaystack(p).includes(q));
 
-  // Helpers for FPL points sorting
-const getRawPoints = (p) => getRawFplPoints(p);
-const getCombinedPoints = (p) => getCombinedFplPoints(p);
-
   // 2) Stat filter / sort
   if (mode === "ovr" || mode === "all") {
   list.sort((a, b) => {
@@ -609,8 +612,8 @@ const getCombinedPoints = (p) => getCombinedFplPoints(p);
     const br = valueInfo(b).eligible ? getPointsPerGame(b) : -Infinity;
     if (br !== ar) return br - ar;
 
-    const ac = getCombinedPoints(a);
-    const bc = getCombinedPoints(b);
+    const ac = getCombinedFplPoints(a);
+    const bc = getCombinedFplPoints(b);
     if (bc !== ac) return bc - ac;
 
     const ag = a?.stats?.goals ?? 0;
@@ -629,7 +632,10 @@ const getCombinedPoints = (p) => getCombinedFplPoints(p);
     const bn = (b?.name ?? "").toLowerCase();
     return an.localeCompare(bn);
   });
-} else if (mode !== "all") {
+} else if (mode === "totalPoints" || mode === "ppg") {
+    const getStat = (p) => SEASON_POINTS.get(p.id)?.[mode] ?? (mode === "totalPoints" ? 0 : -Infinity);
+    list.sort((a, b) => getStat(b) - getStat(a) || a.name.localeCompare(b.name));
+  } else {
     const getStat = (p) => {
       const s = p?.stats ?? {};
       if (mode === "motm2026") return s.motm2026 ?? 0;
@@ -653,14 +659,6 @@ const getCombinedPoints = (p) => getCombinedFplPoints(p);
   // Render
   cardsEl.innerHTML = "";
   renderPlayers(list, cardsEl, meta);
-
-  // Status text
-  const base = `Showing ${list.length} of ${ALL_PLAYERS.length} players`;
-  const bits = [];
-  if (q) bits.push(`name: "${q}"`);
-  if (mode === "ovr") bits.push(`sorted: value / last 15 club games`);
-  else if (mode !== "all") bits.push(`filter: ${mode} > 0`);
-  statusEl.textContent = bits.length ? `${base} (${bits.join(", ")})` : base;
 }
 
 // -----------------------------
@@ -687,7 +685,7 @@ function renderPlayers(players, cardsEl, datasetMeta) {
     const subs = s.subs ?? 0;
     const hasLegendCard = num(capsAll) >= 200;
 
-    const rawPoints = getRawFplPoints(p);
+    const seasonPoints = SEASON_POINTS.get(p.id);
     const value = rawPointsToValueMillions(getPointsPerGame(p));
 
     const position = playerMeta.position ?? "—";
@@ -769,6 +767,14 @@ function renderPlayers(players, cardsEl, datasetMeta) {
         </div>
 
         <div class="stats-columns">
+          <div class="stat-item">
+            <div class="value">${seasonPoints?.totalPoints ?? 0}</div>
+            <div class="label">Total Points</div>
+          </div>
+          <div class="stat-item">
+            <div class="value">${fmtRate(seasonPoints?.ppg)}</div>
+            <div class="label">PPG</div>
+          </div>
           <div class="stat-col">
             <div class="stat-item">
               <div class="value">${goals}</div>

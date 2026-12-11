@@ -139,6 +139,43 @@ body  { font-family: inherit; }
   box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
 }
 
+.season-picker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  margin: 14px 0 18px;
+  padding: 4px 4px 4px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.season-picker__select {
+  min-width: 96px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid #775999;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #49246a, #30234f);
+  color: #fff;
+  color-scheme: dark;
+  font: inherit;
+  cursor: pointer;
+}
+
+.season-picker__select:hover {
+  border-color: #bc9ce7;
+}
+
+.season-picker__select:focus-visible {
+  outline: 2px solid #c6a7f2;
+  outline-offset: 2px;
+}
+
 .status {
   padding: 10px 14px;
   border: 1px solid var(--border);
@@ -256,8 +293,8 @@ body  { font-family: inherit; }
   /* final intended badge canvas */
   position: relative;
   width: 320px;
-  aspect-ratio: 3 / 4;
-  background: url("../images/card-background.jpeg") center/contain no-repeat;
+  aspect-ratio: 16 / 23;
+  background: url("../images/card-background.jpeg") center/100% 100% no-repeat;
   border-radius: 0;
   overflow: hidden;
   box-shadow: 0 14px 40px rgba(0,0,0,0.35);
@@ -1062,10 +1099,8 @@ body { scroll-padding-top: 60px; } /* helps anchor links etc */
   font-size: 0.6rem !important;
 }
 
-/* Green pills: left column 4th = CAPS, right column 4th = SUBS
-   (because your JS renders them in fixed order) */
-.stat-col:first-child .stat-item:nth-child(4),
-.stat-col:last-child  .stat-item:nth-child(4){
+/* Green pills for caps and subs at the bottom of each column. */
+.stat-col .stat-item:nth-child(4){
   background: linear-gradient(90deg, var(--pill-green-b), var(--pill-green-a));
   border: 1px solid rgba(255,255,255,0.22);
 }
@@ -1102,8 +1137,7 @@ body { scroll-padding-top: 60px; } /* helps anchor links etc */
 .form-strip,
 .form-badge{ pointer-events: auto; } /* overrides overlay pointer-events behaviour if needed */
 
-.stat-col:first-child .stat-item:nth-child(4),
-.stat-col:last-child  .stat-item:nth-child(4){
+.stat-col .stat-item:nth-child(4){
   padding: 7px 10px 6px !important;
 }
 
@@ -1940,12 +1974,7 @@ body { scroll-padding-top: 60px; } /* helps anchor links etc */
 }
 
 /* Keep caps and subs visually distinct but within the gold theme */
-.card.card--legend
-  .stat-col:first-child
-  .stat-item:nth-child(4),
-.card.card--legend
-  .stat-col:last-child
-  .stat-item:nth-child(4) {
+.card.card--legend .stat-col .stat-item:nth-child(4) {
   background: linear-gradient(
     135deg,
     #fff4b6,

@@ -39,9 +39,13 @@ function buildRoleMaps(match) {
   return { getTeam, getRole };
 }
 
+function fplMatchSeason(match) {
+  return Number(match?.season ?? match?.date?.slice(0, 4));
+}
+
 function buildFplTable(data) {
   const players = data?.players || {};
-  const matches = safeArray(data?.matches).filter(m => m?.countsForStats !== false && (data?.meta?.year == null || m.season === data.meta.year));
+  const matches = safeArray(data?.matches).filter(m => m?.countsForStats !== false && (data?.meta?.year == null || fplMatchSeason(m) === Number(data.meta.year)));
   const goals = safeArray(data?.goals);
   const byId = {};
 

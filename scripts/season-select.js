@@ -9,10 +9,11 @@ function showSeasonSelector(data) {
   const main = document.querySelector('main');
   if (!main) return;
   const label = document.createElement('label');
-  label.style.cssText = 'display:flex;align-items:center;gap:.6rem;margin:1rem 0;font-weight:600';
+  label.className = 'season-picker';
   label.textContent = 'Season';
   const select = document.createElement('select');
   select.id = 'seasonView';
+  select.className = 'season-picker__select';
   select.setAttribute('aria-label', 'Select season');
   for (const year of seasons) select.add(new Option(String(year), String(year)));
   select.value = String(data.meta.year);

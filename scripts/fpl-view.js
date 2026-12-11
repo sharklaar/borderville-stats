@@ -168,6 +168,12 @@ async function init() {
       throw new Error('aggregated.json does not yet include FPL role fields. Re-run the updated aggregate.js first.');
     }
 
+    const weights = fplWeightsForSeason(data.meta?.year);
+    document.querySelectorAll('[data-fpl-weight]').forEach(cell => {
+      const points = weights[cell.dataset.fplWeight];
+      cell.textContent = points > 0 ? `+${points}` : String(points);
+    });
+
     const rows = buildFplTable(data);
     FPL_STATE.rows = rows;
     renderSummary(rows);

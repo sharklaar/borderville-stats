@@ -1,6 +1,8 @@
 // scripts/calculateOverallScore.js
 "use strict";
 
+const { fplWeightsForSeason } = require("./fpl-scoring");
+
 function clamp(n, min, max) {
   return Math.max(min, Math.min(max, n));
 }
@@ -15,6 +17,7 @@ function asNumber(v) {
  * Uses actual match roles rather than listed player position.
  */
 function computeSeasonRaw({
+  season,
   roleApps,
   roleWins,
   roleGoals,
@@ -44,22 +47,23 @@ function computeSeasonRaw({
   const goalsDEF = asNumber(roleGoals?.DEF);
   const goalsOTHER = asNumber(roleGoals?.OTHER);
 
+  const weights = fplWeightsForSeason(season);
   return (
-    playedSeason +
-    ((winsGK + winsDEF) * 5) +
-    (winsOTHER * 3) +
-    (goalsGK * 9) +
-    (goalsDEF * 5) +
-    (goalsOTHER * 3) +
-    (asNumber(assists) * 2) +
-    (asNumber(cleanSheets) * 8) +
-    (asNumber(concededExactlyOneMatches) * 4) +
-    (asNumber(concededExactlyTwoMatches) * 3) +
-    (asNumber(concededExactlyThreeMatches) * 2) +
-    (asNumber(motm) * 3) +
-    asNumber(motmCaptain) +
-    (asNumber(ogs) * -2) +
-    (asNumber(otfs) * -1)
+    playedSeason * weights.APP +
+    ((winsGK + winsDEF) * (weights.WIN_ALL + weights.WIN_BONUS_DEF_GK)) +
+    (winsOTHER * weights.WIN_ALL) +
+    (goalsGK * weights.GOAL_GK) +
+    (goalsDEF * weights.GOAL_DEF) +
+    (goalsOTHER * weights.GOAL_OTHER) +
+    (asNumber(assists) * weights.ASSIST) +
+    (asNumber(cleanSheets) * weights.CS_DEF_GK) +
+    (asNumber(concededExactlyOneMatches) * weights.CONCEDE_1_DEF_GK) +
+    (asNumber(concededExactlyTwoMatches) * weights.CONCEDE_2_DEF_GK) +
+    (asNumber(concededExactlyThreeMatches) * weights.CONCEDE_3_DEF_GK) +
+    (asNumber(motm) * weights.MOTM) +
+    (asNumber(motmCaptain) * weights.CAPTAIN_MOTM_BONUS) +
+    (asNumber(ogs) * weights.OG) +
+    (asNumber(otfs) * weights.OTF)
   );
 }
 

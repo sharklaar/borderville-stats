@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Borderville FC Stats – Points view</title>
   <link rel="stylesheet" href="./css/styles.css?v=season-picker1" />
-  <link rel="stylesheet" href="./css/fpl-view.css?v=points4" />
+  <link rel="stylesheet" href="./css/fpl-view.css?v=points5" />
   <link rel="icon" href="./images/favicon.png" type="image/png">
 </head>
 <body>
@@ -39,29 +39,29 @@
   <section class="fpl-rules">
     <h2>Scoring</h2>
     <div class="fpl-rules-grid">
-      <div class="fpl-rule"><strong>Appearance</strong><span>+1</span></div>
-      <div class="fpl-rule"><strong>Goal (GK)</strong><span>+9</span></div>
-      <div class="fpl-rule"><strong>Goal (DEF)</strong><span>+5</span></div>
-      <div class="fpl-rule"><strong>Goal (MID/FWD)</strong><span>+3</span></div>
-      <div class="fpl-rule"><strong>Assist</strong><span>+2</span></div>
-      <div class="fpl-rule"><strong>Clean sheet (GK/DEF)</strong><span>+8</span></div>
-      <div class="fpl-rule"><strong>Concede exactly 1 (GK/DEF)</strong><span>+4</span></div>
-      <div class="fpl-rule"><strong>Concede exactly 2 (GK/DEF)</strong><span>+3</span></div>
-      <div class="fpl-rule"><strong>Concede exactly 3 (GK/DEF)</strong><span>+2</span></div>
-      <div class="fpl-rule"><strong>Win</strong><span>+3</span></div>
-      <div class="fpl-rule"><strong>Extra win bonus (GK/DEF)</strong><span>+2</span></div>
-      <div class="fpl-rule"><strong>MOTM</strong><span>+3</span></div>
-      <div class="fpl-rule"><strong>MOTM as captain</strong><span>+1</span></div>
-      <div class="fpl-rule"><strong>OTF</strong><span>-1</span></div>
-      <div class="fpl-rule"><strong>Own goal</strong><span>-2</span></div>
+      <div class="fpl-rule"><strong>Appearance</strong><span data-fpl-weight="APP">+1</span></div>
+      <div class="fpl-rule"><strong>Goal (GK)</strong><span data-fpl-weight="GOAL_GK">+9</span></div>
+      <div class="fpl-rule"><strong>Goal (DEF)</strong><span data-fpl-weight="GOAL_DEF">+5</span></div>
+      <div class="fpl-rule"><strong>Goal (MID/FWD)</strong><span data-fpl-weight="GOAL_OTHER">+3</span></div>
+      <div class="fpl-rule"><strong>Assist</strong><span data-fpl-weight="ASSIST">+2</span></div>
+      <div class="fpl-rule"><strong>Clean sheet (GK/DEF)</strong><span data-fpl-weight="CS_DEF_GK">+8</span></div>
+      <div class="fpl-rule"><strong>Concede exactly 1 (GK/DEF)</strong><span data-fpl-weight="CONCEDE_1_DEF_GK">+4</span></div>
+      <div class="fpl-rule"><strong>Concede exactly 2 (GK/DEF)</strong><span data-fpl-weight="CONCEDE_2_DEF_GK">+3</span></div>
+      <div class="fpl-rule"><strong>Concede exactly 3 (GK/DEF)</strong><span data-fpl-weight="CONCEDE_3_DEF_GK">+2</span></div>
+      <div class="fpl-rule"><strong>Win</strong><span data-fpl-weight="WIN_ALL">+3</span></div>
+      <div class="fpl-rule"><strong>Extra win bonus (GK/DEF)</strong><span data-fpl-weight="WIN_BONUS_DEF_GK">+2</span></div>
+      <div class="fpl-rule"><strong>MOTM</strong><span data-fpl-weight="MOTM">+3</span></div>
+      <div class="fpl-rule"><strong>MOTM as captain</strong><span data-fpl-weight="CAPTAIN_MOTM_BONUS">+1</span></div>
+      <div class="fpl-rule"><strong>OTF</strong><span data-fpl-weight="OTF">-1</span></div>
+      <div class="fpl-rule"><strong>Own goal</strong><span data-fpl-weight="OG">-2</span></div>
     </div>
     <p class="fpl-note">PPG = points per appearance. C1, C2 and C3 = matches conceding exactly 1, 2 and 3 goals respectively. Click a column heading to sort. Roles are taken from match roles, not a player's default listed position.</p>
   </section>
   <section class="smallprint"><p>Last updated: <span id="lastUpdated">unknown</span></p></section>
 </main>
 <script src="./scripts/season-select.js?v=season2"></script>
-<script src="./scripts/fpl-scoring.js?v=points5"></script>
-  <script src="./scripts/fpl-view.js?v=points3"></script>
+<script src="./scripts/fpl-scoring.js?v=points6"></script>
+  <script src="./scripts/fpl-view.js?v=points4"></script>
   <script src="./scripts/admin-menu.js"></script>
 </body>
 </html>

@@ -39,7 +39,7 @@ function buildValueHistory(data) {
     }
   }
   for (const match of window) {
-    const rows = buildFplTable({ players: data.players, matches: [match], goals: data.goals });
+    const rows = buildFplTable({ players: data.players, matches: [match], goals: data.goals }, year);
     for (const row of rows) {
       const entry = history.get(row.id);
       if (entry) entry.points += row.total;
@@ -467,7 +467,7 @@ function buildValueTooltipText(player, meta) {
   const goalsOTHER = num(roleGoals.OTHER);
 
   const assists = num(s.assists);
-  const cleanSheets = num(s.fantasyCleanSheets);
+  const cleanSheets = num(Number(meta?.year) === 2026 ? s.cleanSheets : s.fantasyCleanSheets);
   const concede1 = num(s.concededExactlyOneMatches2026);
   const concede2 = num(s.concededExactlyTwoMatches2026);
   const concede3 = num(s.concededExactlyThreeMatches2026);
@@ -490,25 +490,33 @@ function buildValueTooltipText(player, meta) {
   lines.push("• Missed games count as zero; the window carries across seasons.");
   lines.push("");
   lines.push("FPL scoring breakdown:");
-  lines.push(`• Appearances: ${fmtSigned(totalApps)}  (${totalApps} × 1)`);
-  lines.push(`• DEF/GK wins: ${fmtSigned((winsGK + winsDEF) * 5)}  (${winsGK + winsDEF} × 5)`);
-  lines.push(`• Outfield wins: ${fmtSigned(winsOTHER * 3)}  (${winsOTHER} × 3)`);
-  lines.push(`• GK goals: ${fmtSigned(goalsGK * 9)}  (${goalsGK} × 9)`);
-  lines.push(`• DEF goals: ${fmtSigned(goalsDEF * 5)}  (${goalsDEF} × 5)`);
-  lines.push(`• Outfield goals: ${fmtSigned(goalsOTHER * 3)}  (${goalsOTHER} × 3)`);
-  lines.push(`• Assists: ${fmtSigned(assists * 2)}  (${assists} × 2)`);
-  lines.push(`• Clean sheets: ${fmtSigned(cleanSheets * 8)}  (${cleanSheets} × 8)`);
-  lines.push(`• Concede exactly 1: ${fmtSigned(concede1 * 4)}  (${concede1} × 4)`);
-  lines.push(`• Concede exactly 2: ${fmtSigned(concede2 * 3)}  (${concede2} × 3)`);
-  lines.push(`• Concede exactly 3: ${fmtSigned(concede3 * 2)}  (${concede3} × 2)`);
-  lines.push(`• MOTM: ${fmtSigned(motm * 3)}  (${motm} × 3)`);
-  lines.push(`• Captain MOTM bonus: ${fmtSigned(captainMotm)}  (${captainMotm} × 1)`);
-  lines.push(`• OTFs: ${fmtSigned(otfs * -1)}  (${otfs} × -1)`);
-  lines.push(`• OGs: ${fmtSigned(ogs * -2)}  (${ogs} × -2)`);
-  lines.push(`= Raw FPL points: ${rawSeason.toFixed(2)}`);
+  const weights = fplWeightsForSeason(meta?.year);
+  let breakdownTotal = 0;
+  const addPoints = (label, count, weight) => {
+    if (!weight) return;
+    const points = count * weight;
+    breakdownTotal += points;
+    lines.push(`• ${label}: ${fmtSigned(points)}  (${count} × ${weight})`);
+  };
+  addPoints("Appearances", totalApps, weights.APP);
+  addPoints("DEF/GK wins", winsGK + winsDEF, weights.WIN_ALL + weights.WIN_BONUS_DEF_GK);
+  addPoints("Outfield wins", winsOTHER, weights.WIN_ALL);
+  addPoints("GK goals", goalsGK, weights.GOAL_GK);
+  addPoints("DEF goals", goalsDEF, weights.GOAL_DEF);
+  addPoints("Outfield goals", goalsOTHER, weights.GOAL_OTHER);
+  addPoints("Assists", assists, weights.ASSIST);
+  addPoints("Clean sheets", cleanSheets, weights.CS_DEF_GK);
+  addPoints("Concede exactly 1", concede1, weights.CONCEDE_1_DEF_GK);
+  addPoints("Concede exactly 2", concede2, weights.CONCEDE_2_DEF_GK);
+  addPoints("Concede exactly 3", concede3, weights.CONCEDE_3_DEF_GK);
+  addPoints("MOTM", motm, weights.MOTM);
+  addPoints("Captain MOTM bonus", captainMotm, weights.CAPTAIN_MOTM_BONUS);
+  addPoints("OTFs", otfs, weights.OTF);
+  addPoints("OGs", ogs, weights.OG);
+  lines.push(`= Raw FPL points: ${breakdownTotal.toFixed(2)}`);
   if (penalty > 0) {
     lines.push(`• Inactivity penalty: -${penalty.toFixed(2)}  (playedLast10 ${playedLast10}, season ${totalApps}/${matchesSeason})`);
-    lines.push(`= Combined: ${combined.toFixed(2)}`);
+    lines.push(`= Combined: ${(breakdownTotal - penalty).toFixed(2)}`);
   }
   return lines.join("\n");
 }
@@ -531,8 +539,9 @@ async function loadAggregated() {
     status.hidden = false;
     status.textContent = "Fetching aggregated stats…";
 
+    const seasonOptions = { currentByDefault: true };
     const [resAgg, resHof] = await Promise.all([
-      fetch(seasonDataUrl(), { cache: "no-store" }),
+      fetch(seasonDataUrl(seasonOptions), { cache: "no-store" }),
       fetch("./data/hall-of-fame.json", { cache: "no-store" })
     ]);
     if (!resAgg.ok) throw new Error(`aggregated.json HTTP ${resAgg.status}`);
@@ -540,7 +549,7 @@ async function loadAggregated() {
     const hofPayload = resHof.ok ? await resHof.json() : null;
 
     const payload = await resAgg.json();
-    showSeasonSelector(payload);
+    showSeasonSelector(payload, seasonOptions);
     if (statSelect) { statSelect.querySelector('[value="motm2026"]').textContent = `MOTM (${payload.meta.year})`; statSelect.querySelector('[value="caps2026"]').textContent = `Caps (${payload.meta.year})`; }
 
     const generatedAt = payload?.meta?.generatedAt ?? null;

@@ -486,7 +486,11 @@ function aggregateRecords({ players: playersRaw, matches: matchesRaw, goals: goa
       [pinkGA, m.pinkDefs, m.pinkGK, m.pink],
     ]) {
       const field = ({ 0: 'fantasyCleanSheets', 1: 'concededExactlyOneMatches2026', 2: 'concededExactlyTwoMatches2026', 3: 'concededExactlyThreeMatches2026' })[conceded];
-      if (field) for (const pid of new Set([...asArray(defs), keeper].filter(id => id && asArray(players).includes(id)))) {
+      // The 2026 aggregate counts listed defensive roles for one- and two-goal concessions.
+      const countListedRoles = YEAR === 2026 && (conceded === 1 || conceded === 2);
+      if (field) for (const pid of new Set([...asArray(defs), keeper].filter(id =>
+        id && (countListedRoles || asArray(players).includes(id))
+      ))) {
         ensurePlayer(outPlayers, pid).stats[field]++;
       }
     }
@@ -661,12 +665,14 @@ function aggregateRecords({ players: playersRaw, matches: matchesRaw, goals: goa
   const combinedByPlayerId = {};
 
   for (const [pid, p] of Object.entries(outPlayers)) {
-    const s = p.stats;    const inputs = {
+    const s = p.stats;
+    const inputs = {
+      season: YEAR,
       roleApps: s.fantasyRoleApps,
       roleWins: s.fantasyRoleWins,
       roleGoals: s.fantasyRoleGoals,
       assists: s.assists,
-      cleanSheets: s.fantasyCleanSheets,
+      cleanSheets: YEAR === 2026 ? s.cleanSheets : s.fantasyCleanSheets,
       conceded: s.conceded2026,
       concededExactlyOneMatches: s.concededExactlyOneMatches2026,
       concededExactlyTwoMatches: s.concededExactlyTwoMatches2026,

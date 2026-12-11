@@ -274,6 +274,32 @@
 }
 
 @media (max-width: 720px) {
+  .fpl-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .fpl-summary-card {
+    padding: 8px 10px;
+    border-radius: 12px;
+  }
+
+  .fpl-summary-card__label {
+    margin-bottom: 4px;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+  }
+
+  .fpl-summary-card__value {
+    font-size: 1.3rem;
+  }
+
+  .fpl-summary-card__sub {
+    margin-top: 3px;
+    font-size: 0.8rem;
+  }
+
   .fpl-panel,
   .fpl-rules {
     padding: 14px;

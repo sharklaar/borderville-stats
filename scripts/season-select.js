@@ -1,9 +1,16 @@
 // Keep the selected season while navigating between statistics pages.
-function seasonDataUrl() {
-  const season = sessionStorage.getItem('bordervilleSeason');
-  return /^20\d{2}$|^2100$/.test(season || '') ? `./data/season-${season}.json` : './data/aggregated.json';
+function seasonDataUrl({ currentByDefault = false } = {}) {
+  const season = currentByDefault
+    ? new URLSearchParams(location.search).get('season')
+    : sessionStorage.getItem('bordervilleSeason');
+  if (/^20\d{2}$|^2100$/.test(season || '')) {
+    if (currentByDefault) sessionStorage.setItem('bordervilleSeason', season);
+    return `./data/season-${season}.json`;
+  }
+  if (currentByDefault) sessionStorage.removeItem('bordervilleSeason');
+  return './data/aggregated.json';
 }
-function showSeasonSelector(data) {
+function showSeasonSelector(data, { currentByDefault = false } = {}) {
   const seasons = data?.meta?.availableSeasons;
   if (!Array.isArray(seasons) || !seasons.length || document.getElementById('seasonView')) return;
   const main = document.querySelector('main');
@@ -17,7 +24,16 @@ function showSeasonSelector(data) {
   select.setAttribute('aria-label', 'Select season');
   for (const year of seasons) select.add(new Option(String(year), String(year)));
   select.value = String(data.meta.year);
-  select.addEventListener('change', () => { sessionStorage.setItem('bordervilleSeason', select.value); location.reload(); });
+  select.addEventListener('change', () => {
+    if (currentByDefault) {
+      const url = new URL(location.href);
+      url.searchParams.set('season', select.value);
+      location.assign(url);
+    } else {
+      sessionStorage.setItem('bordervilleSeason', select.value);
+      location.reload();
+    }
+  });
   label.appendChild(select);
   main.prepend(label);
 }

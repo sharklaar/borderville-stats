@@ -87,3 +87,19 @@ test('awards two points for conceding exactly three in a defensive role', () => 
   assert.equal(row.concede3, 1);
   assert.equal(row.total, 3);
 });
+
+test('uses 2026 points weights and keeps 2027 scoring for matches assigned to 2027', () => {
+  const fixtures = [
+    { id: 'old', date: '2026-12-01' },
+    { id: 'current', date: '2026-12-08', season: 2027 },
+  ].map(game => match(game.id, { ...game, pinkGoals: 3, blueGoals: 3, winningTeam: 'DRAW' }));
+  const goals = fixtures.map(game => ({ matchId: game.id, scorerId: 'a', assistId: 'b' }));
+  const data = { players, matches: fixtures, goals };
+
+  for (const [year, defenderTotal, assisterTotal, pairTotal] of [[2026, 7, 4, 11], [2027, 8, 5, 13]]) {
+    const rows = c.buildFplTable({ ...data, meta: { year } });
+    assert.equal(rows.find(row => row.id === 'a').total, defenderTotal);
+    assert.equal(rows.find(row => row.id === 'b').total, assisterTotal);
+    assert.equal(c.rankDefensivePartners(fixtures, goals, players, new Set([year === 2026 ? 'old' : 'current']))[0].points, pairTotal);
+  }
+});

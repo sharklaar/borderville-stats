@@ -327,7 +327,7 @@ async function main() {
 
   const playersById = data.players || {};
   const meta = data.meta || {};
-  const matches = (data.matches || []).filter(m => m.season === data.meta?.year);
+  const matches = (data.matches || []).filter(m => fplMatchSeason(m) === Number(data.meta?.year));
   const goals = data.goals || [];
 
   const lastUpdatedEl = $("lastUpdated");

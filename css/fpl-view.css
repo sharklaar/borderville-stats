@@ -6,6 +6,10 @@
   letter-spacing: 0.01em;
 }
 
+.fpl-controls[hidden] {
+  display: none;
+}
+
 .fpl-summary {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -238,17 +242,23 @@
 }
 
 .fpl-rules {
-  margin-top: 20px;
-  padding: 18px;
+  margin-bottom: 14px;
+  padding: 14px 18px;
 }
 
-.fpl-rules h2 {
-  margin: 0 0 14px;
-  font-size: 1.15rem;
+.fpl-rules summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.fpl-rules summary:focus-visible {
+  outline: 2px solid #4f0d63;
+  outline-offset: 4px;
 }
 
 .fpl-rules-grid {
   display: grid;
+  margin-top: 14px;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 10px;
 }

@@ -180,8 +180,6 @@ async function init() {
     renderTable(rows);
     wireControls();
 
-    if (status) status.textContent = `Points view ready · ${rows.length} players`;
-
     const lastUpdated = document.getElementById('lastUpdated');
     if (lastUpdated) {
       lastUpdated.textContent = data?.meta?.generatedAt
@@ -198,6 +196,8 @@ async function init() {
         links.classList.toggle('is-open');
       });
     }
+
+    if (status) status.closest(".fpl-controls")?.setAttribute("hidden", "");
   } catch (err) {
     console.error(err);
     if (status) status.textContent = `Unable to load Points view: ${err.message}`;

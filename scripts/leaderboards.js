@@ -364,9 +364,6 @@ async function main() {
     renderRows($("lbNegativeSubs"), negRows);
     const arrearsEl = $("arrearsTotal");
     if (arrearsEl) arrearsEl.textContent = `£${totalArrears}`;
-
-    const filterLabel = monthKey === "ALL" ? "Whole season" : labelForMonthKey(monthKey);
-    setStatus(`Loaded • Filter: ${filterLabel}`);
   }
 
   wireMonthFilter(monthKeys, renderFor);
@@ -375,6 +372,8 @@ async function main() {
   const select = $("monthFilter");
   if (select) select.value = "ALL";
   renderFor("ALL");
+  const status = $("status");
+  if (status) status.hidden = true;
 }
 
 main();

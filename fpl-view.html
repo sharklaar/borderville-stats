@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Borderville FC Stats – Points view</title>
   <link rel="stylesheet" href="./css/styles.css?v=season-picker1" />
-  <link rel="stylesheet" href="./css/fpl-view.css?v=points5" />
+  <link rel="stylesheet" href="./css/fpl-view.css?v=points7" />
   <link rel="icon" href="./images/favicon.png" type="image/png">
 </head>
 <body>
@@ -24,20 +24,10 @@
 <main class="container fpl-page">
   <section class="controls fpl-controls"><div class="status" id="fplStatus">Loading FPL data…</div></section>
   <section class="fpl-summary" id="fplSummary"></section>
-  <section class="fpl-panel">
-    <div class="fpl-toolbar">
-      <input id="fplSearch" type="text" placeholder="Search players…" autocomplete="off" spellcheck="false" />
-      <div class="fpl-position-filters" id="fplPositionFilters"><button type="button" class="is-active" data-pos="ALL">All</button><button type="button" data-pos="GK">GK</button><button type="button" data-pos="DEF">DEF</button><button type="button" data-pos="MID">MID</button><button type="button" data-pos="FWD">FWD</button></div>
-    </div>
-    <div class="fpl-table-wrap">
-      <table class="fpl-table">
-        <thead><tr><th class="col-rank">#</th><th scope="col"><button type="button" data-sort="name">Player</button></th><th scope="col"><button type="button" data-sort="position">POS</button></th><th scope="col"><button type="button" data-sort="apps">APPS</button></th><th scope="col"><button type="button" data-sort="ppg">PPG</button></th><th scope="col"><button type="button" data-sort="wins">W</button></th><th scope="col"><button type="button" data-sort="goals">G</button></th><th scope="col"><button type="button" data-sort="assists">A</button></th><th scope="col"><button type="button" data-sort="cleanSheets">CS</button></th><th scope="col"><button type="button" data-sort="concede1">C1</button></th><th scope="col"><button type="button" data-sort="concede2">C2</button></th><th scope="col"><button type="button" data-sort="concede3">C3</button></th><th scope="col"><button type="button" data-sort="motm">MOM</button></th><th scope="col"><button type="button" data-sort="otf">OTF</button></th><th scope="col" aria-sort="descending"><button type="button" data-sort="total">PTS</button></th></tr></thead>
-        <tbody id="fplTableBody"><tr><td colspan="15" class="fpl-empty">Loading…</td></tr></tbody>
-      </table>
-    </div>
-  </section>
-  <section class="fpl-rules">
-    <h2>Scoring</h2>
+  <details class="fpl-rules">
+    <summary>How are the stats calculated?</summary>
+    <p class="fpl-note"><strong>Total Points</strong> adds up the points earned in matches that count for stats in the selected season. <strong>PPG</strong> is Total Points divided by appearances in those matches.</p>
+    <p class="fpl-note">Goal and defensive points use the role played in each match. C1, C2 and C3 count appearances as a goalkeeper or defender when their team conceded exactly one, two or three goals.</p>
     <div class="fpl-rules-grid">
       <div class="fpl-rule"><strong>Appearance</strong><span data-fpl-weight="APP">+1</span></div>
       <div class="fpl-rule"><strong>Goal (GK)</strong><span data-fpl-weight="GOAL_GK">+9</span></div>
@@ -55,13 +45,24 @@
       <div class="fpl-rule"><strong>OTF</strong><span data-fpl-weight="OTF">-1</span></div>
       <div class="fpl-rule"><strong>Own goal</strong><span data-fpl-weight="OG">-2</span></div>
     </div>
-    <p class="fpl-note">PPG = points per appearance. C1, C2 and C3 = matches conceding exactly 1, 2 and 3 goals respectively. Click a column heading to sort. Roles are taken from match roles, not a player's default listed position.</p>
+  </details>
+  <section class="fpl-panel">
+    <div class="fpl-toolbar">
+      <input id="fplSearch" type="text" placeholder="Search players…" autocomplete="off" spellcheck="false" />
+      <div class="fpl-position-filters" id="fplPositionFilters"><button type="button" class="is-active" data-pos="ALL">All</button><button type="button" data-pos="GK">GK</button><button type="button" data-pos="DEF">DEF</button><button type="button" data-pos="MID">MID</button><button type="button" data-pos="FWD">FWD</button></div>
+    </div>
+    <div class="fpl-table-wrap">
+      <table class="fpl-table">
+        <thead><tr><th class="col-rank">#</th><th scope="col"><button type="button" data-sort="name">Player</button></th><th scope="col"><button type="button" data-sort="position">POS</button></th><th scope="col"><button type="button" data-sort="apps">APPS</button></th><th scope="col"><button type="button" data-sort="ppg">PPG</button></th><th scope="col"><button type="button" data-sort="wins">W</button></th><th scope="col"><button type="button" data-sort="goals">G</button></th><th scope="col"><button type="button" data-sort="assists">A</button></th><th scope="col"><button type="button" data-sort="cleanSheets">CS</button></th><th scope="col"><button type="button" data-sort="concede1">C1</button></th><th scope="col"><button type="button" data-sort="concede2">C2</button></th><th scope="col"><button type="button" data-sort="concede3">C3</button></th><th scope="col"><button type="button" data-sort="motm">MOM</button></th><th scope="col"><button type="button" data-sort="otf">OTF</button></th><th scope="col" aria-sort="descending"><button type="button" data-sort="total">PTS</button></th></tr></thead>
+        <tbody id="fplTableBody"><tr><td colspan="15" class="fpl-empty">Loading…</td></tr></tbody>
+      </table>
+    </div>
   </section>
   <section class="smallprint"><p>Last updated: <span id="lastUpdated">unknown</span></p></section>
 </main>
 <script src="./scripts/season-select.js?v=season2"></script>
 <script src="./scripts/fpl-scoring.js?v=points6"></script>
-  <script src="./scripts/fpl-view.js?v=points4"></script>
+  <script src="./scripts/fpl-view.js?v=points5"></script>
   <script src="./scripts/admin-menu.js"></script>
 </body>
 </html>

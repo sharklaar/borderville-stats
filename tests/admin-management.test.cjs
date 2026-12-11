@@ -14,12 +14,16 @@ test('player and payment changes preserve records and reject stale updates', {sk
  const pid='11111111-1111-4111-8111-111111111111',payment='22222222-2222-4222-8222-222222222222';
  const p={id:pid,version:null,name:'Sam Wheat',nicknames:'Sam',position:'DEF',excluded:false};
  assert.equal((await adminManagement(req(p,'https://other.example'),env,'players')).status,403);
+ for (const position of ['', '6/8/10', 'Striker', ['DEF']]) {
+  assert.equal((await adminManagement(req({...p,position}),env,'players')).status,400);
+ }
  assert.equal((await adminManagement(req(p),env,'players')).status,200);
  let player=(await (await adminManagement(get(),env,'players')).json()).players[0];
  const money={id:payment,version:null,playerId:pid,date:'2026-12-03',amountPaid:20,subsAdded:5,notes:'',voided:false};
  assert.equal((await adminManagement(req({...money,date:'2026-02-30'}),env,'payments')).status,400);
  assert.equal((await adminManagement(req(money),env,'payments')).status,200);
- assert.equal((await adminManagement(req({...p,version:player.version,excluded:true}),env,'players')).status,200);
+ assert.equal((await adminManagement(req({...p,version:player.version,position:'MID',excluded:true}),env,'players')).status,200);
+ assert.equal((await (await adminManagement(get(),env,'players')).json()).players[0].position,'MID');
  assert.equal((await adminManagement(req({...p,version:player.version,name:'Stale'}),env,'players')).status,409);
  assert.equal(db.prepare('SELECT player_id FROM payments').get().player_id,pid);
  let record=(await (await adminManagement(get(),env,'payments')).json()).payments[0];

@@ -1,4 +1,11 @@
 import { adminWriteAllowed } from "./admin-write-guard.mjs";
+
+export const playerPositions = Object.freeze({
+  GK: "GK",
+  DEF: "Defender",
+  MID: "Midfield",
+  FWD: "Forward",
+});
 // Administration is available only behind Access and only writes to the isolated test DB.
 const reply = (value, status = 200) => Response.json(value, {status, headers:{'Cache-Control':'no-store'}});
 const validId = x => typeof x === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);
@@ -21,13 +28,14 @@ export async function adminManagement(req, env, resource, role) {
   if (req.method !== 'POST' || !adminWriteAllowed(req,env)) return reply({error:'Admin writes are unavailable'},403);
   const b=await readBody(req); if (!validId(b.id)) return reply({error:'Invalid record ID.'},400);
   if (resource === 'players') {
-   if (!text(b.name,120) || !b.name.trim() || !text(b.nicknames,200) || !text(b.position,40) || typeof b.excluded !== 'boolean') return reply({error:'Check the player details.'},400);
+   if (!text(b.name,120) || !b.name.trim() || !text(b.nicknames,200) || typeof b.excluded !== 'boolean') return reply({error:'Check the player details.'},400);
+   if (typeof b.position !== "string" || !Object.hasOwn(playerPositions, b.position)) return reply({error:'Choose GK, Defender, Midfield or Forward.'},400);
    const duplicate=await db.prepare('SELECT id FROM players WHERE lower(trim(name))=lower(?) AND id<>?').bind(b.name.trim(),b.id).first();
    if(duplicate)return reply({error:'A player with this name already exists. Check removed players too.'},409);
    const existing=await db.prepare('SELECT name,source_json FROM players WHERE id=?').bind(b.id).first();
    if (existing && b.version !== existing.source_json) return reply({error:'This player changed. Reload before saving.'},409);
    if (!existing && b.version !== null) return reply({error:'Player not found.'},409);
-   const f=existing?JSON.parse(existing.source_json):{}; Object.assign(f,{Name:b.name.trim(),Nicknames:b.nicknames.trim(),Position:b.position.trim(),Excluded:b.excluded?'checked':''});
+   const f=existing?JSON.parse(existing.source_json):{}; Object.assign(f,{Name:b.name.trim(),Nicknames:b.nicknames.trim(),Position:b.position,Excluded:b.excluded?'checked':''});
    if(existing) { const result=await db.prepare('UPDATE players SET name=?,source_json=? WHERE id=? AND source_json=?').bind(f.Name,JSON.stringify(f),b.id,b.version).run(); if(result.meta.changes!==1)return reply({error:'This player changed. Reload before saving.'},409); }
    else await db.prepare('INSERT INTO players (id,name,source_row,source_json) VALUES (?,?,0,?)').bind(b.id,f.Name,JSON.stringify(f)).run();
    return reply({ok:true});

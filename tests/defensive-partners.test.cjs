@@ -55,12 +55,12 @@ test('shared scorer applies match roles, results and events to player totals', (
     ],
   };
   const rows = c.buildFplTable(data);
-  assert.deepEqual(Array.from(rows, row => row.id), ['keeper', 'defender', 'forward', 'opponent']);
+  assert.deepEqual(Array.from(rows, row => row.id), ['defender', 'keeper', 'forward', 'opponent']);
   const byId = Object.fromEntries(Array.from(rows, row => [row.id, row]));
   // Keeper: appearance 1 + win 5 + clean sheet 8 + goalkeeper goal 9.
   assert.equal(byId.keeper.total, 23);
-  // Defender: appearance 1 + win 5 + clean sheet 8 + goal 5 + MOTM 3 + captain 1 - OTF 1.
-  assert.equal(byId.defender.total, 22);
+  // Defender: appearance 1 + win 5 + clean sheet 8 + goal 5 + MOTM 5 + captain 1 - OTF 1.
+  assert.equal(byId.defender.total, 24);
   assert.equal(byId.defender.captainMotm, 1);
   // Forward: appearance 1 + win 3 + goal 3 + assist 2; the friendly does not count.
   assert.equal(byId.forward.total, 9);
@@ -92,11 +92,11 @@ test('uses 2026 points weights and keeps 2027 scoring for matches assigned to 20
   const fixtures = [
     { id: 'old', date: '2026-12-01' },
     { id: 'current', date: '2026-12-08', season: 2027 },
-  ].map(game => match(game.id, { ...game, pinkGoals: 3, blueGoals: 3, winningTeam: 'DRAW' }));
+  ].map(game => match(game.id, { ...game, pinkGoals: 3, blueGoals: 3, winningTeam: 'DRAW', motmIds: ['a'] }));
   const goals = fixtures.map(game => ({ matchId: game.id, scorerId: 'a', assistId: 'b' }));
   const data = { players, matches: fixtures, goals };
 
-  for (const [year, defenderTotal, assisterTotal, pairTotal] of [[2026, 7, 4, 11], [2027, 8, 5, 13]]) {
+  for (const [year, defenderTotal, assisterTotal, pairTotal] of [[2026, 10, 4, 14], [2027, 13, 5, 18]]) {
     const rows = c.buildFplTable({ ...data, meta: { year } });
     assert.equal(rows.find(row => row.id === 'a').total, defenderTotal);
     assert.equal(rows.find(row => row.id === 'b').total, assisterTotal);

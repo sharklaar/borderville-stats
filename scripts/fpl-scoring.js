@@ -11,7 +11,7 @@ const FPL_WEIGHTS = {
   CONCEDE_3_DEF_GK: 2,
   WIN_ALL: 3,
   WIN_BONUS_DEF_GK: 2,
-  MOTM: 3,
+  MOTM: 5,
   CAPTAIN_MOTM_BONUS: 1,
   OTF: -1,
   OG: -2,
@@ -19,6 +19,7 @@ const FPL_WEIGHTS = {
 
 const FPL_WEIGHTS_2026 = {
   ...FPL_WEIGHTS,
+  MOTM: 3,
   GOAL_GK: 10,
   GOAL_DEF: 6,
   GOAL_OTHER: 4,
